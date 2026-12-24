@@ -32,7 +32,7 @@
       "stadium_capacity": 52719,
       "stadium_surface": "grass",
       "referee": "Stuart Attwell",
-      "attendance": null,
+      "attendance": 0,
       "home_manager": "Matthias Jaissle",
       "away_manager": "Enzo Maresca",
       "h2h": {
@@ -44,6 +44,7 @@
         "home": "WWLWW",
         "away": "DLDWW"
       },
+      "lineup_type": "predicted",
       "lineups": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-2-3-1",
@@ -53,6 +54,23 @@
         "away_subs": [],
         "home_missing_players": ["Ewen Jaouen", "Amar Dedić", "Valentino Livramento", "Yoane Wissa"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 5,
+        "description": "Partly Cloudy",
+        "wind_speed": 6,
+        "wind_direction": "WSW",
+        "humidity": 84,
+        "precipitation": 0,
+        "cloud_cover": 46
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -87,9 +105,9 @@
       "stadium_capacity": 52769,
       "stadium_surface": "grass",
       "referee": "Chris Kavanagh",
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 6,
         "draws": 8,
@@ -99,15 +117,33 @@
         "home": "LDLWL",
         "away": "DLDWW"
       },
+      "lineup_type": "unavailable",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Christian Nørgaard"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 7,
+        "description": "Showers",
+        "wind_speed": 7,
+        "wind_direction": "WSW",
+        "humidity": 79,
+        "precipitation": 0.2,
+        "cloud_cover": 70
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -141,10 +177,10 @@
       "venue_lng": -2.200409174,
       "stadium_capacity": 61470,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 20,
         "draws": 5,
@@ -154,15 +190,33 @@
         "home": "DLDWW",
         "away": "WDDLL"
       },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Lucá Williams-Barnett", "Tosin Adarabioyo", "Sávio", "Mykhaylo Mudryk", "Xavi Simons", "Wilson Odobert"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 6,
+        "description": "Showers",
+        "wind_speed": 4,
+        "wind_direction": "WSW",
+        "humidity": 87,
+        "precipitation": 0.2,
+        "cloud_cover": 77
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -196,10 +250,10 @@
       "venue_lng": -1.572278738,
       "stadium_capacity": 37645,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 1,
         "draws": 1,
@@ -209,15 +263,33 @@
         "home": "WLWDW",
         "away": "DLDWW"
       },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Anton Stach", "Gabriel Gudmundsson", "Jean-Mattéo Bahoya", "Brenden Aaronson", "Mateo Joseph"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 6,
+        "description": "Showers",
+        "wind_speed": 5,
+        "wind_direction": "WSW",
+        "humidity": 91,
+        "precipitation": 0.2,
+        "cloud_cover": 70
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -251,25 +323,46 @@
       "venue_lng": -3.521153033,
       "stadium_capacity": 8830,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 0,
         "draws": 0,
         "awayWins": 1
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -303,25 +396,46 @@
       "venue_lng": -3.002691341,
       "stadium_capacity": 52769,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 6,
         "draws": 8,
         "awayWins": 21
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Christian Nørgaard"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -355,25 +469,46 @@
       "venue_lng": -2.200409174,
       "stadium_capacity": 61470,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 6,
         "draws": 2,
         "awayWins": 2
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Chris Wood", "James McAtee", "Nicolás Domínguez", "Nicolò Savona"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -407,21 +542,46 @@
       "venue_lng": 2.81494081,
       "stadium_capacity": 41233,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Odsonne Édouard", "Maik Nawrocki"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -455,25 +615,46 @@
       "venue_lng": -0.083642006,
       "stadium_capacity": 32176,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 4,
         "draws": 4,
         "awayWins": 13
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Lewis Dunk", "Malick Junior Yalcouyé", "Zadok Yohanna", "Evan Ferguson", "Kaoru Mitoma", "Stefanos Tzimas"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -507,25 +688,46 @@
       "venue_lng": -2.200409174,
       "stadium_capacity": 61470,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 2,
         "draws": 1,
         "awayWins": 3
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Nuno Santos"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -559,25 +761,46 @@
       "venue_lng": -2.200409174,
       "stadium_capacity": 61470,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 23,
         "draws": 11,
         "awayWins": 12
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Bukayo Saka"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -611,25 +834,46 @@
       "venue_lng": -2.200409174,
       "stadium_capacity": 61470,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 21,
         "draws": 8,
         "awayWins": 6
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Christian Nørgaard"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -663,25 +907,46 @@
       "venue_lng": -0.221647024,
       "stadium_capacity": 29589,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 0,
         "draws": 3,
         "awayWins": 21
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Joshua King", "Hugo Larsson", "Ryan Sessegnon", "Oscar Bobb", "Emile Smith Rowe", "Benjamin Lecomte"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -715,25 +980,46 @@
       "venue_lng": -0.066229079,
       "stadium_capacity": 62850,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 13,
         "draws": 5,
         "awayWins": 20
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Lucá Williams-Barnett", "Tosin Adarabioyo", "Sávio", "Mykhaylo Mudryk", "Xavi Simons", "Wilson Odobert"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -767,25 +1053,46 @@
       "venue_lng": -2.200409174,
       "stadium_capacity": 61470,
       "stadium_surface": "grass",
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
       "h2h": {
         "homeWins": 30,
         "draws": 4,
         "awayWins": 4
       },
-      "pregame_form": null,
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Amar Dedić", "Daniel Burn", "Valentino Livramento", "Ewen Jaouen"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -813,27 +1120,52 @@
       },
       "score": "0 - 0",
       "venue": "The MKM Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Oli McBurnie", "Ryan Giles", "Elliot Stroud", "Tim Iroegbunam", "Hidemasa Morita", "Matt Targett", "Eliot Matazo"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -861,27 +1193,52 @@
       },
       "score": "0 - 0",
       "venue": "Etihad Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Christian Nørgaard"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -909,27 +1266,52 @@
       },
       "score": "0 - 0",
       "venue": "Coventry Building Society Arena",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Taiwo Awoniyi", "Josh Eccles", "Haji Wright"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -957,27 +1339,52 @@
       },
       "score": "0 - 0",
       "venue": "Etihad Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1005,27 +1412,52 @@
       },
       "score": "0 - 0",
       "venue": "Vitality Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Juanlu Sánchez", "Alex Tóth", "Julián Araujo"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1053,27 +1485,52 @@
       },
       "score": "0 - 0",
       "venue": "Etihad Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Ben Chilwell", "Jørgen Strand Larsen", "Jean-Philippe Mateta", "Cheick Oumar Doucouré", "Honest Ahanor", "Quinten Timber", "Tyrick Mitchell", "Ismaïla Sarr", "Chadi Riad"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1101,27 +1558,52 @@
       },
       "score": "0 - 0",
       "venue": "Stamford Bridge",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Emanuel Emegha", "Aaron Anselmino", "Jorrel Hato", "Reece James"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1149,27 +1631,52 @@
       },
       "score": "0 - 0",
       "venue": "Etihad Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Jannik Schuster", "Callum Wilson", "Aaron Hickey", "Nathan Collins", "Rico Henry"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1197,27 +1704,52 @@
       },
       "score": "0 - 0",
       "venue": "Etihad Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Wataru Endo", "Virgil van Dijk", "Ryan Gravenberch", "Hugo Ekitiké", "Conor Bradley", "Giovanni Leoni"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1245,27 +1777,52 @@
       },
       "score": "0 - 0",
       "venue": "Portman Road",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Leif Davis", "Darnell Furlong", "Exequiel Palacios"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1293,27 +1850,52 @@
       },
       "score": "0 - 0",
       "venue": "Etihad Stadium",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Mateo Kovačić"],
         "away_missing_players": ["Leon Goretzka", "Victor Nilsson Lindelöf", "Amadou Onana"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1341,27 +1923,52 @@
       },
       "score": "0 - 0",
       "venue": "Stadium of Light",
-      "venue_city": null,
-      "venue_country": null,
-      "venue_lat": null,
-      "venue_lng": null,
-      "stadium_capacity": null,
-      "stadium_surface": null,
-      "referee": null,
-      "attendance": null,
-      "home_manager": null,
-      "away_manager": null,
-      "h2h": null,
-      "pregame_form": null,
+      "venue_city": "",
+      "venue_country": "",
+      "venue_lat": 0,
+      "venue_lng": 0,
+      "stadium_capacity": 0,
+      "stadium_surface": "",
+      "referee": "",
+      "attendance": 0,
+      "home_manager": "",
+      "away_manager": "",
+      "h2h": {
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0
+      },
+      "pregame_form": {
+        "home": "",
+        "away": ""
+      },
+      "lineup_type": "standard",
       "lineups": {
-        "home_formation": null,
-        "away_formation": null,
+        "home_formation": "",
+        "away_formation": "",
         "home_players": [],
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": ["Brian Brobbey", "Alan Browne", "Wilson Isidor", "Chemsdine Talbi", "Enzo Le Fée", "Granit Xhaka", "Daniel Ballard", "Romaine Mundle"],
         "away_missing_players": ["Mateo Kovačić"]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     }
   ]
