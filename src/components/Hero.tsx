@@ -48,8 +48,8 @@ export default function Hero({ initialSummary, initialNextDerby }: HeroProps) {
             The Manchester <span className="hero-accent">Derby</span>
           </h1>
           <p className="hero-sub">
-            Every meeting between the two clubs, the head-to-head record, and what comes next
-            for both teams — from 1881 to the next kick-off.
+            Every Manchester City vs Manchester United meeting, the head-to-head record, and what comes next for
+            both teams — from 1881 to the next kick-off.
           </p>
           <div className="hero-actions">
             <a className="btn" href="#archive">Explore every derby </a>

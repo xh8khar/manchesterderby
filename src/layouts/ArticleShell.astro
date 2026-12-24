@@ -20,6 +20,7 @@ interface Props {
   updated?: string;
   faqs?: Faq[];
   related?: Array<{ href: string; label: string }>;
+  breadcrumbs?: Array<{ href?: string; label: string }>;
 }
 
 const {
@@ -33,7 +34,8 @@ const {
   published = '2026-12-24',
   updated = '2026-12-24',
   faqs = [],
-  related = []
+  related = [],
+  breadcrumbs
 } = Astro.props;
 
 const articleLd = {
@@ -61,7 +63,7 @@ const faqLd = faqs.length ? {
 
 <Layout title={pageTitle || `${title} | ${config.site.name}`} description={description} canonical={canonical}>
   <div class="page-container">
-    <Breadcrumbs items={[
+    <Breadcrumbs items={breadcrumbs ?? [
       { href: '/', label: 'Derby History' },
       { href: '/articles/', label: 'Guides & Stories' },
       { label: title }

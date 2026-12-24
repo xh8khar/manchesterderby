@@ -1,0 +1,129 @@
+---
+import ArticleShell from '../layouts/ArticleShell.astro';
+import { formatDate, venueOf } from '../lib/format';
+import { getUpcomingDerby } from '../lib/server-data';
+
+const nextDerby = await getUpcomingDerby();
+const nextDate = nextDerby ? formatDate(nextDerby.kickoff_utc, 'longDate', 'UTC') : 'the next confirmed date';
+const nextVenue = nextDerby ? venueOf(nextDerby) : 'the confirmed venue';
+const nextMatchup = nextDerby
+  ? `${nextDerby.home.name} vs ${nextDerby.away.name}`
+  : 'Manchester City vs Manchester United';
+
+const description = `Manchester United vs Manchester City tickets for the next derby: how sale dates work, official clubs' ticket links, typical prices, away allocation, hospitality and how to avoid unofficial sellers.`;
+
+const faqs = [
+  {
+    q: 'How much are Manchester derby tickets?',
+    a: 'Ticket prices depend on the venue, stand, category and competition. Standard adult seats for recent Premier League derbies have generally fallen in the £30–£70 range, while hospitality packages cost several hundred pounds. Manchester City release prices to members first, and Manchester United price differently for home and away fixtures. Always check the official club ticketing pages for the exact price of the next match.'
+  },
+  {
+    q: 'How do I get Manchester United vs Manchester City tickets?',
+    a: 'Tickets are sold only by the two clubs. City sell home matches through mancity.com/tickets, while United sell their home fixtures and away allocations through manutd.com. Most derby tickets go to season-ticket holders and members first; any remaining seats go on general sale. Check the official club pages for sale dates and eligibility.'
+  },
+  {
+    q: 'When do Manchester derby tickets go on sale?',
+    a: 'Sale dates are announced by the home club, usually several weeks before kick-off. Members and season-ticket holders get priority windows, followed by general sale if any tickets remain. Because the next derby is a high-demand fixture, it is common for tickets to sell out during the member window.'
+  },
+  {
+    q: 'How many away tickets do Manchester City and Manchester United get?',
+    a: 'Premier League away allocations are capped at around 3,000 tickets, or 10% of capacity for smaller grounds. Both clubs distribute away tickets through their own loyalty and membership schemes, so away tickets are rarely available on general sale.'
+  },
+  {
+    q: 'Are there cheap Manchester derby tickets?',
+    a: 'Genuine cheap tickets are rare for a Manchester derby. Official options include junior and concession prices, lower-category seats, and occasional returned tickets released through the clubs. Be very cautious of any third-party seller offering tickets far below face value — these are frequently fraudulent.'
+  },
+  {
+    q: 'Does Manchester Derby sell tickets?',
+    a: 'No. Manchester Derby is an independent fan site and does not sell, resell or facilitate tickets for any match. We only explain how the official club ticketing processes work and link to the clubs.'
+  }
+];
+
+const related = [
+  { href: '/next-derby/', label: 'Next Derby Preview' },
+  { href: '/where-to-watch-manchester-derby/', label: 'Where to Watch' },
+  { href: '/articles/manchester-derby-stadiums/', label: 'Stadiums Guide' }
+];
+
+const meta = 'Ticketing guide · Updated for the 2026–27 season';
+---
+
+<ArticleShell
+  title="Manchester Derby Tickets: Prices, Sale Dates & Official Channels"
+  pageTitle="Manchester Derby Tickets — Prices, Sale Dates & Official Links | Manchester Derby"
+  description={description}
+  eyebrow="Ticketing guide"
+  lead="Looking for Manchester United vs Manchester City tickets? This guide explains who sells them, how sale windows work, what prices to expect, how the away allocation is distributed, and how to avoid ticket scams."
+  meta={meta}
+  faqs={faqs}
+  related={related}
+  breadcrumbs={[
+    { href: '/', label: 'Derby History' },
+    { label: 'Manchester Derby Tickets' }
+  ]}
+>
+  <h2>Next Manchester derby tickets</h2>
+  <p>
+    The next scheduled derby is <strong>{nextMatchup}</strong> at <strong>{nextVenue}</strong> on {nextDate}.
+    Tickets for this fixture are sold by the two clubs, not by this site. Demand is always high, so the safest
+    route is to check the official ticketing pages early and register for membership if you do not already have
+    one.
+  </p>
+  <ul>
+    <li><strong>Manchester City home tickets:</strong> <a href="https://www.mancity.com/tickets" rel="nofollow noopener" target="_blank">mancity.com/tickets</a></li>
+    <li><strong>Manchester United home tickets:</strong> <a href="https://www.manutd.com/en/tickets" rel="nofollow noopener" target="_blank">manutd.com/en/tickets</a></li>
+  </ul>
+  <p>
+    The <a href="/next-derby/">next derby preview</a> updates automatically from our fixture feed whenever the date,
+    kick-off time or venue changes.
+  </p>
+
+  <h2>How Manchester derby ticket sales work</h2>
+  <p>
+    Both clubs prioritise season-ticket holders and official members. For a home derby, the typical order is:
+  </p>
+  <ol>
+    <li>Season-ticket holders and premium members get a priority window.</li>
+    <li>Other official members can apply or buy during a member sale.</li>
+    <li>Any remaining tickets go to general sale, often within hours for a derby.</li>
+    <li>Returned or resold tickets may appear through the club’s official resale platform.</li>
+  </ol>
+  <p>
+    For away fixtures, the home club sends an allocation to the visiting club, which distributes tickets through
+    its own loyalty scheme. Premier League away allocations are usually around 3,000 seats and rarely reach
+    general sale.
+  </p>
+
+  <h2>Manchester derby ticket prices</h2>
+  <p>
+    There is no single ticket price for a Manchester derby. The cost depends on the home club, the stand, whether
+    the seat is adult or concession, and the competition. As a rough guide, standard adult seats for recent
+    Premier League derbies have commonly cost between £30 and £70, with premium seats and hospitality priced much
+    higher. Cup matches can be cheaper, although the same membership priority usually applies.
+  </p>
+  <p>
+    Manchester City and Manchester United both publish full price categories on their official ticketing pages
+    when a fixture goes on sale. If you are buying for a family or group, look for junior, over-65 and concession
+    categories, and check whether membership fees still make the total cheaper than a general-sale ticket.
+  </p>
+
+  <h2>Hospitality and official resale</h2>
+  <p>
+    Both clubs offer hospitality packages that include a seat, food and lounge access; these are sold directly by
+    the clubs and cost several hundred pounds per person. Official resale platforms are the other legitimate route
+    when a match is sold out. Only use the resale service linked from the club’s own ticketing site, and never
+    send money to individuals advertising tickets on social media.
+  </p>
+
+  <h2>How to avoid Manchester derby ticket scams</h2>
+  <ul>
+    <li>Buy only from the official club websites or an official club resale platform.</li>
+    <li>Treat unusually cheap tickets, screenshots of QR codes, and pressure to pay by bank transfer as red flags.</li>
+    <li>Check the seat details on the official club confirmation, not just a screenshot from a seller.</li>
+    <li>Remember that tickets are usually digital and may be restricted to the named buyer’s account.</li>
+  </ul>
+  <p>
+    Manchester Derby is an independent fan resource. We do not sell tickets, take payments, or endorse
+    unofficial sellers.
+  </p>
+</ArticleShell>

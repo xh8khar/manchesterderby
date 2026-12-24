@@ -1,0 +1,117 @@
+---
+import ArticleShell from '../layouts/ArticleShell.astro';
+import LocalTime from '../components/LocalTime';
+import { formatDate, venueOf } from '../lib/format';
+import { getUpcomingDerby } from '../lib/server-data';
+
+const nextDerby = await getUpcomingDerby();
+const nextDate = nextDerby ? formatDate(nextDerby.kickoff_utc, 'longDate', 'UTC') : 'the next confirmed date';
+const nextVenue = nextDerby ? venueOf(nextDerby) : 'the confirmed venue';
+
+const description = 'Where to watch the Manchester derby: TV channels in the UK and USA, streaming options, kick-off times, radio, highlights, and how to find official coverage in your country.';
+
+const faqs = [
+  {
+    q: 'What channel is the Manchester derby on?',
+    a: 'In the UK, Premier League derbies are usually shown on Sky Sports or TNT Sports, with highlights on BBC Match of the Day. In the USA, Premier League matches are typically on NBC, USA Network or Peacock, with Spanish-language coverage on Telemundo and Universo. Coverage varies by country and fixture, so check the official Premier League listings before kick-off.'
+  },
+  {
+    q: 'How to watch the Manchester derby live in the UK?',
+    a: 'UK viewers need a Sky Sports or TNT Sports subscription (or a day pass where available) to watch the live match, or a subscription to a streaming service that carries the relevant channel. BBC iPlayer shows Match of the Day highlights after the game. Kick-off times can be moved for TV, so confirm the final time on the official club or league site.'
+  },
+  {
+    q: 'Where can I watch the Manchester derby in the USA?',
+    a: 'In the United States, English-language coverage is usually on NBC or USA Network, streaming on Peacock, while Spanish-language coverage is on Telemundo or Universo. Select fixtures are shown on other NBCUniversal channels, so check the official schedule for the exact broadcast for the next derby.'
+  },
+  {
+    q: 'Where to watch the Manchester derby for free?',
+    a: 'There is no legal free live stream of a Manchester derby in most countries. Free-to-air highlights may be available through official broadcasters such as BBC Match of the Day in the UK, and clubs publish highlights on their own channels after the match. Avoid unofficial streams — they are illegal, unreliable and often carry malware.'
+  },
+  {
+    q: 'What time is the Manchester derby?',
+    a: `The next derby is listed for ${nextDate} at ${nextVenue}. Kick-off times are shown in UTC on our fixture pages and are converted to your local time on the next derby page. Broadcast picks can still change the time, so check the official clubs closer to the match.`
+  },
+  {
+    q: 'Are there Manchester derby highlights?',
+    a: 'Yes. Official highlights are normally published by the broadcaster (for example BBC Match of the Day in the UK) and by both clubs on their websites and YouTube channels shortly after full time. This site is an independent fan resource and does not host or link to illegal streams.'
+  }
+];
+
+const related = [
+  { href: '/next-derby/', label: 'Next Derby Preview' },
+  { href: '/manchester-derby-tickets/', label: 'Tickets Guide' },
+  { href: '/articles/manchester-derby-stadiums/', label: 'Stadiums & Travel' }
+];
+
+const meta = 'TV & streaming guide · Updated for the 2026–27 season';
+---
+
+<ArticleShell
+  title="Where to Watch the Manchester Derby: TV, Streaming & Kick-off Times"
+  pageTitle="Where to Watch the Manchester Derby — TV Channel & Streaming Guide | Manchester Derby"
+  description={description}
+  eyebrow="Watch guide"
+  lead="Want to watch Manchester City vs Manchester United live? Here is how to find the Manchester derby on TV and streaming in the UK, USA and around the world, plus radio, highlights and official broadcast advice."
+  meta={meta}
+  faqs={faqs}
+  related={related}
+  breadcrumbs={[
+    { href: '/', label: 'Derby History' },
+    { label: 'Where to Watch the Manchester Derby' }
+  ]}
+>
+  <h2>When is the next Manchester derby?</h2>
+  <p>
+    The next derby is scheduled for <strong>{nextDate}</strong> at <strong>{nextVenue}</strong>.
+    {nextDerby && (
+      <>
+        In UTC the match is listed for {formatDate(nextDerby.kickoff_utc, 'datetime', 'UTC')}; your local time is{' '}
+        <LocalTime iso={nextDerby.kickoff_utc} mode="datetime" client:load />.
+      </>
+    )}
+    Broadcast selections can move the kick-off time, so check the official club and league listings in the days
+    before the match.
+  </p>
+
+  <h2>What channel is the Manchester derby on in the UK?</h2>
+  <p>
+    In the UK, live Premier League matches are broadcast by <strong>Sky Sports</strong> and
+    <strong>TNT Sports</strong>. Which one shows a particular derby depends on the broadcast pick. You will need
+    a subscription to the relevant provider, or a short-term pass if you only want one match, and you must be in
+    the UK to use UK streaming apps.
+  </p>
+  <ul>
+    <li><strong>Live TV / stream:</strong> Sky Sports or TNT Sports, depending on the fixture.</li>
+    <li><strong>Highlights:</strong> BBC Match of the Day on Saturday nights, or BBC iPlayer after the match.</li>
+    <li><strong>Radio:</strong> BBC Radio Manchester and national talk stations usually carry commentary.</li>
+  </ul>
+
+  <h2>How to watch the Manchester derby in the USA</h2>
+  <p>
+    US coverage of the Premier League is split across NBCUniversal’s channels. Most derbies are shown on
+    <strong>NBC</strong> or <strong>USA Network</strong>, with live streaming on <strong>Peacock</strong>.
+    Spanish-language broadcasts are typically on <strong>Telemundo</strong> or <strong>Universo</strong>. Check
+    NBC’s official Premier League schedule for the exact channel for the next fixture.
+  </p>
+
+  <h2>Where to watch the derby around the world</h2>
+  <p>
+    Every country sells Premier League rights to a local broadcaster — for example Optus Sport in Australia,
+    DAZN in several markets, and Star Sports or Disney+ Hotstar in parts of Asia. The easiest way to find the
+    official option is to search the Premier League website’s “broadcasters” page for your country, or look at
+    the fixture listings on both club websites.
+  </p>
+  <p>
+    If you do not have a subscription, an official pub showing the match is often the best option. Many
+    supporters also follow the match on radio or the official club matchday services. Manchester Derby is an
+    independent fan site: we do not host streams, provide broadcast links, or promote unofficial services.
+  </p>
+
+  <h2>Manchester derby highlights and matchday coverage</h2>
+  <p>
+    Official highlights are released shortly after full time — usually through the host broadcaster’s highlights
+    show and through both clubs’ own websites and YouTube channels. Our <a href="/next-derby/">next derby preview</a>
+    updates the date, time and venue from the fixture feed, and the <a href="/past-matches/">past matches archive</a>
+    has results, line-ups and match details for every recent derby.
+  </p>
+</ArticleShell>

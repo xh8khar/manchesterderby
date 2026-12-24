@@ -21,6 +21,73 @@ function parseServerMatch(serverMatch: string | null): Match | null {
   }
 }
 
+function InfoIcon({ name }: { name: 'clock' | 'trophy' | 'pin' | 'users' | 'ref' | 'calendar' }) {
+  const common = {
+    width: 18,
+    height: 18,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true
+  };
+  if (name === 'clock') {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+    );
+  }
+  if (name === 'trophy') {
+    return (
+      <svg {...common}>
+        <path d="M8 21h8" />
+        <path d="M12 17v4" />
+        <path d="M7 4h10v4a5 5 0 0 1-10 0V4z" />
+        <path d="M7 6H4a3 3 0 0 0 3 3" />
+        <path d="M17 6h3a3 3 0 0 1-3 3" />
+      </svg>
+    );
+  }
+  if (name === 'pin') {
+    return (
+      <svg {...common}>
+        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+    );
+  }
+  if (name === 'users') {
+    return (
+      <svg {...common}>
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3 20a6 6 0 0 1 12 0" />
+        <circle cx="17" cy="9" r="2.5" />
+        <path d="M16 14.5a5 5 0 0 1 5 5.5" />
+      </svg>
+    );
+  }
+  if (name === 'ref') {
+    return (
+      <svg {...common}>
+        <path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M3 10h18" />
+      <path d="M8 3v4" />
+      <path d="M16 3v4" />
+    </svg>
+  );
+}
+
 export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) {
   const [match, setMatch] = useState<Match | null>(() => parseServerMatch(serverMatch));
   const [notFound, setNotFound] = useState(false);
@@ -70,23 +137,17 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
     backLabel = 'Back to derby history';
   }
 
-  const infoItems: Array<{ label: string; value: string }> = [
-    {
-      label: 'Competition',
-      value: `${match.league}${match.round ? ` · Round ${match.round}` : ''}`
-    },
-    {
-      label: 'Venue',
-      value: [venueOf(match), match.venue_city, match.venue_country].filter(Boolean).join(', ')
-    }
-  ];
-  if (match.referee) infoItems.push({ label: 'Referee', value: match.referee });
-  if (match.attendance) {
-    const capacity = match.stadium_capacity ? ` of ${Number(match.stadium_capacity).toLocaleString('en-US')}` : '';
-    infoItems.push({ label: 'Attendance', value: `${Number(match.attendance).toLocaleString('en-US')}${capacity}` });
-  }
-  if (match.home_manager) infoItems.push({ label: `${shortName(match.home)} manager`, value: match.home_manager });
-  if (match.away_manager) infoItems.push({ label: `${shortName(match.away)} manager`, value: match.away_manager });
+  const venueName = venueOf(match);
+  const venueLocation = [match.venue_city, match.venue_country].filter(Boolean).join(', ');
+  const attendance = Number(match.attendance) || 0;
+  const capacity = Number(match.stadium_capacity) || 0;
+  const attendancePct = attendance && capacity ? Math.min(100, Math.round((attendance / capacity) * 100)) : 0;
+  const roundLabel = match.round
+    ? /^\d+$/.test(match.round)
+      ? `Matchday ${match.round}`
+      : `${match.round.charAt(0).toUpperCase()}${match.round.slice(1)}`
+    : '';
+  const hasManagers = Boolean(match.home_manager || match.away_manager);
 
   const form = match.pregame_form || {};
   const hasForm = Boolean(form.home || form.away);
@@ -131,21 +192,83 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
 
         <div className="m-body">
           <section>
-            <h3 className="m-section-title">Match info</h3>
-            <div className="m-grid">
-              <div className="m-info">
-                <div className="m-info-label">Kick-off (local time)</div>
-                <div className="m-info-value">
-                  <LocalTime iso={match.kickoff_utc} mode="datetime" />
+            <div className="m-section-head">
+              <h3 className="m-section-title">Match info</h3>
+              {match.league_logo && <img className="m-section-logo" src={match.league_logo} alt="" />}
+            </div>
+            <div className="m-facts">
+              <div className="m-fact m-fact--time">
+                <span className="m-fact-icon"><InfoIcon name="clock" /></span>
+                <div className="m-fact-body">
+                  <span className="m-fact-label">Kick-off · local time</span>
+                  <strong className="m-fact-value">
+                    <LocalTime iso={match.kickoff_utc} mode="datetime" />
+                  </strong>
                 </div>
               </div>
-              {infoItems.map((item, index) => (
-                <div className="m-info" key={`${item.label}-${index}`}>
-                  <div className="m-info-label">{item.label}</div>
-                  <div className="m-info-value">{item.value}</div>
+              <div className="m-fact">
+                <span className="m-fact-icon"><InfoIcon name="trophy" /></span>
+                <div className="m-fact-body">
+                  <span className="m-fact-label">Competition</span>
+                  <strong className="m-fact-value">{match.league}</strong>
+                  {roundLabel && <span className="m-fact-sub">{roundLabel}</span>}
                 </div>
-              ))}
+              </div>
+              <div className="m-fact">
+                <span className="m-fact-icon"><InfoIcon name="pin" /></span>
+                <div className="m-fact-body">
+                  <span className="m-fact-label">Venue</span>
+                  <strong className="m-fact-value">{venueName}</strong>
+                  {venueLocation && <span className="m-fact-sub">{venueLocation}</span>}
+                </div>
+              </div>
+              {attendance > 0 && (
+                <div className="m-fact m-fact--attendance">
+                  <span className="m-fact-icon"><InfoIcon name="users" /></span>
+                  <div className="m-fact-body">
+                    <span className="m-fact-label">Attendance</span>
+                    <strong className="m-fact-value">{attendance.toLocaleString('en-US')}</strong>
+                    {capacity > 0 && (
+                      <span className="m-fact-sub">
+                        of {capacity.toLocaleString('en-US')} capacity · {attendancePct}% full
+                      </span>
+                    )}
+                    {capacity > 0 && (
+                      <div className="m-attend-bar" aria-hidden="true">
+                        <span style={{ width: `${attendancePct}%` }} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+              {match.referee && (
+                <div className="m-fact">
+                  <span className="m-fact-icon"><InfoIcon name="ref" /></span>
+                  <div className="m-fact-body">
+                    <span className="m-fact-label">Referee</span>
+                    <strong className="m-fact-value">{match.referee}</strong>
+                  </div>
+                </div>
+              )}
             </div>
+            {hasManagers && (
+              <div className="m-bosses">
+                {[
+                  { side: 'home' as const, team: match.home, key: homeKey, manager: match.home_manager },
+                  { side: 'away' as const, team: match.away, key: awayKey, manager: match.away_manager }
+                ]
+                  .filter((item) => Boolean(item.manager))
+                  .map((item) => (
+                    <div className={`m-boss${item.key ? ` m-boss--${item.key}` : ''}`} key={item.side}>
+                      <img src={item.team.logo} alt="" />
+                      <div>
+                        <span>Manager · {item.team.name}</span>
+                        <strong>{item.manager}</strong>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
           </section>
 
           {hasForm && (
@@ -204,18 +327,29 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
           {potm && potm.name && (
             <section>
               <h3 className="m-section-title">Player of the match</h3>
-              <div className="m-info">
-                <div className="m-info-value">{potm.name}</div>
-                {(() => {
-                  const extras = [
-                    potm.team ? `Team: ${potm.team}` : '',
-                    potm.rating ? `Rating: ${potm.rating}` : '',
-                    potm.minutes_played ? `Minutes: ${potm.minutes_played}` : ''
-                  ].filter(Boolean);
-                  return extras.length ? (
-                    <div className="m-info-label" style={{ margin: '6px 0 0' }}>{extras.join(' · ')}</div>
-                  ) : null;
-                })()}
+              <div className="m-potm">
+                <span className="m-potm-star" aria-hidden="true">★</span>
+                <div className="m-potm-main">
+                  <span className="m-potm-kicker">Star of the match</span>
+                  <strong>{potm.name}</strong>
+                  {potm.team && <span className="m-potm-team">{potm.team}</span>}
+                </div>
+                {(potm.rating || potm.minutes_played) && (
+                  <div className="m-potm-stats">
+                    {potm.rating && (
+                      <div>
+                        <strong>{potm.rating}</strong>
+                        <span>Rating</span>
+                      </div>
+                    )}
+                    {potm.minutes_played && (
+                      <div>
+                        <strong>{potm.minutes_played}&prime;</strong>
+                        <span>Minutes</span>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </section>
           )}

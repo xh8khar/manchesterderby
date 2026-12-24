@@ -7,6 +7,7 @@ import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
 import { TEAMS } from '../lib/constants';
 import { outcomeForTeam } from '../lib/derby';
+import { formatDate, venueOf } from '../lib/format';
 import { getFixtures, getPastMatchesForTeam } from '../lib/server-data';
 import { GROUP_LABELS, getSquad, squadSize } from '../lib/squad';
 
@@ -27,8 +28,21 @@ for (const match of pastMatches) {
   else losses += 1;
 }
 
-const title = `Manchester City — Fixtures & Past Results | ${config.site.name}`;
-const description = 'Manchester City upcoming fixtures and every past Manchester City result, including the next Manchester derby.';
+const latest = pastMatches[0];
+const latestIsHome = latest ? Number(latest.home.team_id) === teamInfo.id : false;
+const latestOpponent = latest ? (latestIsHome ? latest.away.name : latest.home.name) : '';
+const latestScore = latest ? `${latestIsHome ? latest.home.score : latest.away.score}–${latestIsHome ? latest.away.score : latest.home.score}` : '';
+const latestDate = latest ? formatDate(latest.kickoff_utc, 'longDate', 'UTC') : '';
+const latestResult = latest
+  ? Number(latestIsHome ? latest.home.score : latest.away.score) > Number(latestIsHome ? latest.away.score : latest.home.score)
+    ? 'Won'
+    : Number(latestIsHome ? latest.home.score : latest.away.score) < Number(latestIsHome ? latest.away.score : latest.home.score)
+      ? 'Lost'
+      : 'Drew'
+  : '';
+
+const title = `Manchester City Results, Fixtures & Last Game — Man City | ${config.site.name}`;
+const description = 'Manchester City (Man City) last game, score, upcoming fixtures, squad and every past result in the archive — including the next Manchester derby.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
 ---
 
@@ -53,6 +67,14 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
         <div><strong>{draws}</strong><span>Draws</span></div>
         <div><strong>{losses}</strong><span>Losses</span></div>
       </div>
+      {latest && (
+        <div class="club-latest">
+          <span class="club-latest-label">Last game</span>
+          <strong>{latestResult} {latestScore} vs {latestOpponent}</strong>
+          <span>{latestDate} · {latest.league} · {venueOf(latest)}</span>
+          <a href={`/match/${latest.match_id}/`}>Match details</a>
+        </div>
+      )}
       <a class="club-switch" href="/man-united/">Manchester United hub </a>
     </header>
     <section class="squad-section squad-section--city" aria-labelledby="city-squad-title">

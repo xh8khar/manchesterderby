@@ -16,8 +16,8 @@ export const ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'manchester-derby-records',
-    title: 'Manchester Derby Records, Stats and Head-to-Head Explained',
-    description: 'The all-time head-to-head, biggest wins, record crowds, hat-tricks, formation trends and the numbers behind the modern era.',
+    title: 'Manchester Derby Stats & Records: Top Scorers, Head-to-Head & Biggest Wins',
+    description: 'All-time head-to-head, top scorers, most Premier League minutes, biggest wins, record crowds, hat-tricks and archive leaders.',
     category: 'Stats',
     readTime: '7 min read'
   },
@@ -37,9 +37,9 @@ export const ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'manchester-derby-guide',
-    title: 'A First-Timer\'s Guide to the Manchester Derby',
-    description: 'Why City vs United matters, how the rivalry evolved, the phrases you will hear, and how to follow the fixture using our archive.',
+    title: 'Manchester Derby Rivalry Guide: City vs United Differences & Rivals',
+    description: 'Who City and United rival, the differences between the clubs, chants, Derbyshire mix-ups and how the Manchester derby took its modern shape.',
     category: 'Guide',
-    readTime: '7 min read'
+    readTime: '8 min read'
   }
 ];

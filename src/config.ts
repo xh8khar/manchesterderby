@@ -4,9 +4,9 @@ export const config = {
   base: '',
   site: {
     name: 'Manchester Derby',
-    tagline: 'Man City vs Man United — History, Head-to-Head & Fixtures',
+    tagline: 'Man Utd vs Man City — Scores, Head-to-Head & Next Derby',
     url: SITE_URL,
-    description: 'Every Manchester City vs Manchester United derby, head-to-head records, and upcoming fixtures for both clubs.',
+    description: 'Manchester City vs Manchester United (Man Utd vs Man City): every derby score, the head-to-head record, next kick-off time, tickets and TV guide.',
     ogLocale: 'en_US',
     twitterCard: 'summary',
     robots: 'follow, index',
@@ -59,7 +59,9 @@ export const config = {
           { href: '/articles/manchester-derby-records/', label: 'Records & Stats' },
           { href: '/articles/players-who-played-for-both-clubs/', label: 'Crossing the Divide' },
           { href: '/articles/manchester-derby-stadiums/', label: 'Stadiums Guide' },
-          { href: '/articles/manchester-derby-guide/', label: 'First-Timer\'s Guide' }
+          { href: '/articles/manchester-derby-guide/', label: 'First-Timer\'s Guide' },
+          { href: '/manchester-derby-tickets/', label: 'Derby Tickets Guide' },
+          { href: '/where-to-watch-manchester-derby/', label: 'Where to Watch' }
         ]
       },
       {
