@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import javascriptObfuscator from 'vite-plugin-javascript-obfuscator';
 
@@ -12,7 +11,7 @@ export default defineConfig({
   build: {
     format: 'directory'
   },
-  integrations: [react(), sitemap()],
+  integrations: [react()],
   vite: {
     plugins: [
       process.env.NODE_ENV === 'production' && javascriptObfuscator({
