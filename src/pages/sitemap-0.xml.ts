@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { config } from '../config';
+import { ARTICLES } from '../lib/articles';
 import { getAllMatches } from '../lib/server-data';
 
 const SITE = config.site.url.replace(/\/$/, '');
@@ -24,6 +25,9 @@ export const GET: APIRoute = async () => {
   for (const file of pageFiles) {
     const url = pageUrl(file);
     if (url) staticUrls.add(url);
+  }
+  for (const article of ARTICLES) {
+    staticUrls.add(`/articles/${article.slug}/`);
   }
 
   const matches = await getAllMatches();

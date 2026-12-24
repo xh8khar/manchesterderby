@@ -271,11 +271,8 @@ const jsonLd = {
       {nextDerby && (
         <div class="next-matchup">
           <div class="next-team next-team--city">
-            <img src={TEAMS.city.logo} alt="Manchester City crest" width="64" height="64" />
-            <div>
-              <span>Home</span>
-              <strong>{nextDerby.home.name}</strong>
-            </div>
+            <img src={nextDerby.home.logo || TEAMS.city.logo} alt="" width="64" height="64" />
+            <strong>{shortName(nextDerby.home)}</strong>
           </div>
           <div class="next-vs">
             <span>{nextCompetition}</span>
@@ -283,11 +280,8 @@ const jsonLd = {
             <small>{nextRound}</small>
           </div>
           <div class="next-team next-team--united next-team--away">
-            <div>
-              <span>Away</span>
-              <strong>{nextDerby.away.name}</strong>
-            </div>
-            <img src={TEAMS.united.logo} alt="Manchester United crest" width="64" height="64" />
+            <strong>{shortName(nextDerby.away)}</strong>
+            <img src={nextDerby.away.logo || TEAMS.united.logo} alt="" width="64" height="64" />
           </div>
         </div>
       )}

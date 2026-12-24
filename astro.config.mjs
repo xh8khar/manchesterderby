@@ -12,6 +12,7 @@ export default defineConfig({
     format: 'directory'
   },
   integrations: [react()],
+  devToolbar: { enabled: false },
   vite: {
     plugins: [
       process.env.NODE_ENV === 'production' && javascriptObfuscator({

@@ -7,7 +7,7 @@ import { config } from '../../config';
 import { ARTICLES } from '../../lib/articles';
 
 const title = `Manchester Derby Guides & Stories | ${config.site.name}`;
-const description = 'In-depth guides and stories about the Manchester derby: classic matches, records, shared players, stadiums, and a first-timer\'s guide to City vs United.';
+const description = 'In-depth guides and stories about the Manchester derby, plus visitor guides for seeing City vs United live: accommodation, transport, pubs, food, tickets and matchday tips.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
 ---
 
@@ -19,7 +19,7 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
       <h1>Guides &amp; <span class="grad-text">Stories</span></h1>
       <p class="page-hero-sub">
         {ARTICLES.length} original features on the rivalry — from the matches and records to the people,
-        stadiums, and culture behind City vs United.
+        stadiums, culture and practical visitor guides for seeing City vs United live.
       </p>
     </header>
     <section class="stories-list" aria-label="All guides and stories">

@@ -726,7 +726,7 @@ main {
 
 .hero-sub {
   margin: 24px 0 0;
-  max-width: 50ch;
+  max-width: 100%;
   color: var(--muted);
   font-size: clamp(1rem, 1.4vw, 1.1rem);
   line-height: 1.7;
@@ -1817,7 +1817,7 @@ main {
 
 .home-story p {
   margin: 0;
-  max-width: 68ch;
+  max-width: 100%;
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.75;
@@ -1950,11 +1950,28 @@ main {
 }
 
 .ac-index {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--paper);
   font-family: var(--font-cond);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--faint);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.article-card-link:hover .ac-index {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .article-card-link h3 {
@@ -1964,6 +1981,8 @@ main {
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
 }
 
 .article-card-link p {
@@ -2006,7 +2025,15 @@ main {
 }
 
 .is-featured .ac-index {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--city);
+}
+
+.article-card-link.is-featured:hover .ac-index {
+  border-color: var(--city);
+  background: var(--city);
+  color: var(--ink);
 }
 
 .is-featured .pill {
@@ -2016,7 +2043,7 @@ main {
 }
 
 .is-featured h3 {
-  max-width: 22ch;
+  max-width: 100%;
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   line-height: 1.08;
   letter-spacing: -0.032em;
@@ -2024,7 +2051,7 @@ main {
 }
 
 .is-featured p {
-  max-width: 54ch;
+  max-width: 100%;
   color: #aab6c6;
   font-size: 0.96rem;
 }
@@ -2123,7 +2150,7 @@ main {
 
 .club-hero-sub {
   margin: 12px 0 0;
-  max-width: 52ch;
+  max-width: 100%;
   color: rgba(255, 255, 255, 0.8);
   font-size: 0.95rem;
   line-height: 1.65;
@@ -2259,7 +2286,7 @@ main {
 
 .page-hero-sub {
   margin: 16px 0 0;
-  max-width: 62ch;
+  max-width: 100%;
   color: var(--muted);
   font-size: 1.02rem;
   line-height: 1.7;
@@ -2317,7 +2344,7 @@ main {
 
 .page-note p {
   margin: 0 0 12px;
-  max-width: 78ch;
+  max-width: 100%;
   color: var(--muted);
   font-size: 0.96rem;
   line-height: 1.78;
@@ -2949,6 +2976,10 @@ main {
   color: var(--united-deep);
 }
 
+.lineup-tabs {
+  margin-bottom: 14px;
+}
+
 .m-lineups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3436,19 +3467,25 @@ main {
 
 .article-hero h1 {
   margin: 0;
-  max-width: 22ch;
-  font-size: clamp(2rem, 5vw, 3.3rem);
+  max-width: 100%;
+  font-size: clamp(1.85rem, 4.4vw, 3rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  text-wrap: wrap;
 }
 
 .article-lead {
   margin: 18px 0 0;
-  max-width: 68ch;
+  max-width: 100%;
   color: #39424e;
   font-size: clamp(1rem, 1.5vw, 1.12rem);
   line-height: 1.72;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
 }
 
 .article-meta {
@@ -3472,9 +3509,9 @@ main {
 }
 
 .prose {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: clamp(24px, 4vw, 44px) clamp(20px, 4.5vw, 52px) clamp(28px, 4vw, 48px);
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(24px, 4vw, 44px) clamp(22px, 4.5vw, 52px) clamp(28px, 4vw, 48px);
 }
 
 .prose h2 {
@@ -4840,13 +4877,14 @@ p, li {
 
 .next-team strong {
   display: block;
-  margin-top: 2px;
+  min-width: 0;
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 2.2vw, 1.45rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.025em;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .next-team--city strong {
@@ -5197,30 +5235,47 @@ p, li {
 
 @media (max-width: 600px) {
   .next-matchup {
-    gap: 10px;
-    padding: 16px 12px;
+    gap: 8px;
+    padding: 14px 10px;
   }
 
   .next-team {
-    gap: 8px;
+    gap: 7px;
   }
 
   .next-team img {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
   }
 
   .next-team strong {
-    font-size: 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.1;
+  }
+
+  .next-vs {
+    max-width: 82px;
   }
 
   .next-vs span,
   .next-vs small {
-    font-size: 0.6rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    white-space: normal;
+    line-height: 1.15;
   }
 
   .next-vs strong {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+  }
+
+  .next-derby-page .page-hero-sub time {
+    white-space: normal;
+  }
+
+  .next-derby-page .page-hero-stats strong {
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
   }
 
   .boss-grid {

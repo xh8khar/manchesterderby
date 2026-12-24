@@ -1,3 +1,5 @@
+import { VISITOR_GUIDES } from './visitor-guides';
+
 export interface ArticleMeta {
   slug: string;
   title: string;
@@ -6,11 +8,11 @@ export interface ArticleMeta {
   readTime: string;
 }
 
-export const ARTICLES: ArticleMeta[] = [
+const CORE_ARTICLES: ArticleMeta[] = [
   {
     slug: 'famous-manchester-derby-matches',
     title: 'Ten Classic Manchester Derbies That Defined the Rivalry',
-    description: 'From Denis Law\'s back-heel and Owen\'s 95th-minute winner to the 6–1 at Old Trafford and two Wembley cup finals — the matches every fan remembers.',
+    description: "From Denis Law's back-heel and Owen's 95th-minute winner to the 6–1 at Old Trafford and two Wembley cup finals — the matches every fan remembers.",
     category: 'Matches',
     readTime: '8 min read'
   },
@@ -43,3 +45,13 @@ export const ARTICLES: ArticleMeta[] = [
     readTime: '8 min read'
   }
 ];
+
+const VISITOR_ARTICLES: ArticleMeta[] = VISITOR_GUIDES.map((guide) => ({
+  slug: guide.slug,
+  title: guide.title,
+  description: guide.description,
+  category: guide.category,
+  readTime: '9 min read'
+}));
+
+export const ARTICLES: ArticleMeta[] = [...CORE_ARTICLES, ...VISITOR_ARTICLES];

@@ -101,6 +101,7 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
   const [notFound, setNotFound] = useState(false);
   const [activeStatGroup, setActiveStatGroup] = useState(0);
   const [activeEventSide, setActiveEventSide] = useState<'all' | 'home' | 'away'>('all');
+  const [activeLineupTab, setActiveLineupTab] = useState<'starters' | 'subs' | 'missing'>('starters');
 
   useEffect(() => {
     let cancelled = false;
@@ -344,15 +345,36 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
             </section>
           )}
 
-          {hasLineupData ? (
-            <section>
-              <h3 className="m-section-title">{finished ? 'Line-ups' : 'Squads & availability'}</h3>
-              <div className="m-lineups">
-                <LineupCard team={match.home} side="home" keyName={homeKey} lineups={lineups} finished={finished} />
-                <LineupCard team={match.away} side="away" keyName={awayKey} lineups={lineups} finished={finished} />
-              </div>
-            </section>
-          ) : !finished ? (
+          {hasLineupData ? (() => {
+            const lineupTabs: Array<{ value: 'starters' | 'subs' | 'missing'; label: string }> = [
+              { value: 'starters', label: finished ? 'Starting XI' : 'Players' },
+              { value: 'subs', label: 'Substitutes' },
+              { value: 'missing', label: 'Unavailable' }
+            ];
+            return (
+              <section>
+                <h3 className="m-section-title">{finished ? 'Line-ups' : 'Squads & availability'}</h3>
+                <div className="m-stat-tabs lineup-tabs" role="tablist" aria-label="Line-ups by category">
+                  {lineupTabs.map((tab) => (
+                    <button
+                      key={tab.value}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeLineupTab === tab.value}
+                      className={`m-stat-tab${activeLineupTab === tab.value ? ' is-active' : ''}`}
+                      onClick={() => setActiveLineupTab(tab.value)}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="m-lineups">
+                  <LineupCard team={match.home} side="home" keyName={homeKey} lineups={lineups} finished={finished} tab={activeLineupTab} />
+                  <LineupCard team={match.away} side="away" keyName={awayKey} lineups={lineups} finished={finished} tab={activeLineupTab} />
+                </div>
+              </section>
+            );
+          })() : !finished ? (
             <div className="m-note">Line-ups will be confirmed closer to kick-off.</div>
           ) : null}
 
@@ -538,13 +560,15 @@ function LineupCard({
   side,
   keyName,
   lineups,
-  finished
+  finished,
+  tab
 }: {
   team: TeamSide;
   side: 'home' | 'away';
   keyName: ReturnType<typeof teamKey>;
   lineups: Lineups;
   finished: boolean;
+  tab: 'starters' | 'subs' | 'missing';
 }) {
   const players = lineups[`${side}_players`] ?? [];
   const subs = lineups[`${side}_subs`] ?? [];
@@ -564,39 +588,51 @@ function LineupCard({
 
       {!hasAny && <div className="m-note">No lineup information yet.</div>}
 
-      {players.length > 0 && (
+      {hasAny && tab === 'starters' && (
         <>
           <div className="lineup-subtitle">{finished ? 'Starting XI' : 'Players'}</div>
-          <ol className="player-list">
-            {players.map((name, index) => (
-              <li key={`${name}-${index}`}>
-                <span className="num">{index + 1}</span>
-                {name}
-              </li>
-            ))}
-          </ol>
+          {players.length > 0 ? (
+            <ol className="player-list">
+              {players.map((name, index) => (
+                <li key={`${name}-${index}`}>
+                  <span className="num">{index + 1}</span>
+                  {name}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div className="m-note">No starting players listed.</div>
+          )}
         </>
       )}
 
-      {subs.length > 0 && (
+      {hasAny && tab === 'subs' && (
         <>
           <div className="lineup-subtitle">Substitutes</div>
-          <ul className="player-list player-list--subs">
-            {subs.map((name, index) => (
-              <li key={`${name}-${index}`}>{name}</li>
-            ))}
-          </ul>
+          {subs.length > 0 ? (
+            <ul className="player-list player-list--subs">
+              {subs.map((name, index) => (
+                <li key={`${name}-${index}`}>{name}</li>
+              ))}
+            </ul>
+          ) : (
+            <div className="m-note">No substitutes listed.</div>
+          )}
         </>
       )}
 
-      {missing.length > 0 && (
+      {hasAny && tab === 'missing' && (
         <>
           <div className="lineup-subtitle">Unavailable</div>
-          <ul className="player-list player-list--missing">
-            {missing.map((name, index) => (
-              <li key={`${name}-${index}`}>{name}</li>
-            ))}
-          </ul>
+          {missing.length > 0 ? (
+            <ul className="player-list player-list--missing">
+              {missing.map((name, index) => (
+                <li key={`${name}-${index}`}>{name}</li>
+              ))}
+            </ul>
+          ) : (
+            <div className="m-note">No unavailable players listed.</div>
+          )}
         </>
       )}
     </div>

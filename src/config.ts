@@ -61,7 +61,8 @@ export const config = {
           { href: '/articles/manchester-derby-stadiums/', label: 'Stadiums Guide' },
           { href: '/articles/manchester-derby-guide/', label: 'First-Timer\'s Guide' },
           { href: '/manchester-derby-tickets/', label: 'Derby Tickets Guide' },
-          { href: '/where-to-watch-manchester-derby/', label: 'Where to Watch' }
+          { href: '/where-to-watch-manchester-derby/', label: 'Where to Watch' },
+          { href: '/articles/best-accommodation-manchester-derby/', label: 'Visiting Manchester' }
         ]
       },
       {

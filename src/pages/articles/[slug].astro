@@ -1,0 +1,51 @@
+---
+import ArticleShell from '../../layouts/ArticleShell.astro';
+import { GUIDE_DETAILS } from '../../lib/visitor-guide-details';
+import { VISITOR_GUIDES, type VisitorGuide } from '../../lib/visitor-guides';
+
+export function getStaticPaths() {
+  return VISITOR_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+interface Props {
+  guide: VisitorGuide;
+}
+
+const { guide } = Astro.props;
+const details = GUIDE_DETAILS[guide.slug];
+const blocks = details ? [...guide.blocks, ...details.blocks] : guide.blocks;
+const faqs = details ? [...guide.faqs, ...details.faqs] : guide.faqs;
+---
+
+<ArticleShell
+  title={guide.title}
+  pageTitle={guide.pageTitle}
+  description={guide.description}
+  eyebrow={guide.eyebrow}
+  lead={guide.lead}
+  meta={guide.meta}
+  faqs={faqs}
+  related={guide.related}
+>
+  {blocks.map((block) => {
+    if (block.type === 'h2') return <h2 set:html={block.html} />;
+    if (block.type === 'h3') return <h3 set:html={block.html} />;
+    if (block.type === 'p') return <p set:html={block.html} />;
+    if (block.type === 'note') return <p class="m-note" set:html={block.html} />;
+    if (block.type === 'ul') {
+      return (
+        <ul>
+          {(block.items ?? []).map((item) => <li set:html={item} />)}
+        </ul>
+      );
+    }
+    return (
+      <ol>
+        {(block.items ?? []).map((item) => <li set:html={item} />)}
+      </ol>
+    );
+  })}
+</ArticleShell>

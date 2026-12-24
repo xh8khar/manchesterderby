@@ -185,6 +185,7 @@ export const GET: APIRoute = async () => {
     `- [Manchester derby stats and records](${SITE}/articles/manchester-derby-records/): All-time top scorers, archive leaders, biggest wins and head-to-head records.`,
     `- [Manchester derby rivalry guide](${SITE}/articles/manchester-derby-guide/): Rivals, club differences, chants and common Derbyshire mix-ups.`,
     `- [Guides and stories](${SITE}/articles/): Features on classic derbies, records, shared players, stadiums and first-time guides.`,
+    `- [Manchester derby visitor guides](${SITE}/articles/best-accommodation-manchester-derby/): Practical guides for visiting supporters — accommodation, transport, pubs, food, stadium tours, airport transfers, family and budget tips.`,
     '',
     '## Data notes',
     '',
