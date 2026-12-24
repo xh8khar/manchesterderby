@@ -24,6 +24,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -44,15 +48,89 @@
         "home": "LWDLL",
         "away": "WDDDW"
       },
+      "lineup_type": "lastStarting11",
       "lineups": {
         "home_formation": "4-2-3-1",
         "away_formation": "3-4-2-1",
-        "home_players": ["Senne Lammens", "Noussair Mazraoui", "Harry Maguire", "Luke Shaw", "Diogo Dalot", "Andrey Santos", "Kobbie Mainoo", "Bryan Mbeumo", "Bruno Fernandes", "Mason Mount", "Marcus Rashford"],
-        "away_players": ["Matz Sels", "Jair Cunha", "Nikola Milenković", "Ousmane Diomande", "Daniel Muñoz", "Xaver Schlager", "Ibrahim Sangaré", "Luca Netz", "Dan Ndoye", "Morgan Gibbs-White", "Liam Delap"],
-        "home_subs": ["Karl Darlow", "Ayden Heaven", "Reece Munro", "Youri Tielemans", "Amad Diallo", "Joshua Zirkzee", "Matheus Cunha", "Patrick Dorgu", "Shea Lacey"],
-        "away_subs": ["John Victor", "Steven Benda", "Grady McDonnell", "Neco Williams", "Ola Aina", "Ryan Yates", "Arnaud Kalimuendo-Muinga", "Callum Hudson-Odoi", "Igor Jesus"],
-        "home_missing_players": ["Matthijs de Ligt", "Lisandro Martínez", "Leny Yoro", "Carlos Baleba", "Manuel Ugarte", "Benjamin Šeško"],
-        "away_missing_players": ["Nicolò Savona", "James McAtee", "Nicolás Domínguez", "Chris Wood"]
+        "home_players": [
+          "Senne Lammens",
+          "Noussair Mazraoui",
+          "Harry Maguire",
+          "Luke Shaw",
+          "Diogo Dalot",
+          "Andrey Santos",
+          "Kobbie Mainoo",
+          "Bryan Mbeumo",
+          "Bruno Fernandes",
+          "Mason Mount",
+          "Marcus Rashford"
+        ],
+        "away_players": [
+          "Matz Sels",
+          "Jair Cunha",
+          "Nikola Milenković",
+          "Ousmane Diomande",
+          "Daniel Muñoz",
+          "Xaver Schlager",
+          "Ibrahim Sangaré",
+          "Luca Netz",
+          "Dan Ndoye",
+          "Morgan Gibbs-White",
+          "Liam Delap"
+        ],
+        "home_subs": [
+          "Karl Darlow",
+          "Ayden Heaven",
+          "Reece Munro",
+          "Youri Tielemans",
+          "Amad Diallo",
+          "Joshua Zirkzee",
+          "Matheus Cunha",
+          "Patrick Dorgu",
+          "Shea Lacey"
+        ],
+        "away_subs": [
+          "John Victor",
+          "Steven Benda",
+          "Grady McDonnell",
+          "Neco Williams",
+          "Ola Aina",
+          "Ryan Yates",
+          "Arnaud Kalimuendo-Muinga",
+          "Callum Hudson-Odoi",
+          "Igor Jesus"
+        ],
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Lisandro Martínez",
+          "Leny Yoro",
+          "Carlos Baleba",
+          "Manuel Ugarte",
+          "Benjamin Šeško"
+        ],
+        "away_missing_players": [
+          "Nicolò Savona",
+          "James McAtee",
+          "Nicolás Domínguez",
+          "Chris Wood"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 9,
+        "description": "Light Rain",
+        "wind_speed": 5,
+        "wind_direction": "WSW",
+        "humidity": 86,
+        "precipitation": 0.2,
+        "cloud_cover": 98
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -79,6 +157,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -99,6 +181,7 @@
         "home": "LWDLL",
         "away": "WLDLD"
       },
+      "lineup_type": "unavailable",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -106,8 +189,41 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Brian Brobbey", "Alan Browne", "Wilson Isidor", "Chemsdine Talbi", "Enzo Le Fée", "Granit Xhaka", "Daniel Ballard", "Romaine Mundle"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Brian Brobbey",
+          "Alan Browne",
+          "Wilson Isidor",
+          "Chemsdine Talbi",
+          "Enzo Le Fée",
+          "Granit Xhaka",
+          "Daniel Ballard",
+          "Romaine Mundle"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 4,
+        "description": "Showers",
+        "wind_speed": 3,
+        "wind_direction": "WSW",
+        "humidity": 87,
+        "precipitation": 0.2,
+        "cloud_cover": 60
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -134,6 +250,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "American Express Stadium",
       "venue_city": "Falmer, East Sussex",
       "venue_country": "England",
@@ -154,6 +274,7 @@
         "home": "DDWDW",
         "away": "LWDLL"
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -161,8 +282,39 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Lewis Dunk", "Malick Junior Yalcouyé", "Zadok Yohanna", "Evan Ferguson", "Kaoru Mitoma", "Stefanos Tzimas"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Lewis Dunk",
+          "Malick Junior Yalcouyé",
+          "Zadok Yohanna",
+          "Evan Ferguson",
+          "Kaoru Mitoma",
+          "Stefanos Tzimas"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 9,
+        "description": "Few Showers",
+        "wind_speed": 8,
+        "wind_direction": "WSW",
+        "humidity": 84,
+        "precipitation": 0.1,
+        "cloud_cover": 77
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -189,6 +341,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -209,6 +365,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -216,8 +373,37 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Amar Dedić", "Daniel Burn", "Valentino Livramento", "Ewen Jaouen"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Amar Dedić",
+          "Daniel Burn",
+          "Valentino Livramento",
+          "Ewen Jaouen"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 7,
+        "description": "Showers",
+        "wind_speed": 4,
+        "wind_direction": "WSW",
+        "humidity": 90,
+        "precipitation": 0.32,
+        "cloud_cover": 81
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -244,6 +430,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Stamford Bridge",
       "venue_city": "London",
       "venue_country": "England",
@@ -264,6 +454,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -271,8 +462,37 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Emanuel Emegha", "Aaron Anselmino", "Jorrel Hato", "Reece James"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Emanuel Emegha",
+          "Aaron Anselmino",
+          "Jorrel Hato",
+          "Reece James"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -299,6 +519,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Villa Park",
       "venue_city": "Birmingham",
       "venue_country": "England",
@@ -319,6 +543,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -326,8 +551,36 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Leon Goretzka", "Victor Nilsson Lindelöf", "Amadou Onana"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Leon Goretzka",
+          "Victor Nilsson Lindelöf",
+          "Amadou Onana"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -354,6 +607,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -374,6 +631,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -381,8 +639,39 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Aleksandar Pavlović", "Konrad Laimer", "Jamal Musiala", "Harry Kane", "Manuel Neuer", "Ismael Saibari"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Aleksandar Pavlović",
+          "Konrad Laimer",
+          "Jamal Musiala",
+          "Harry Kane",
+          "Manuel Neuer",
+          "Ismael Saibari"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -409,6 +698,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -429,6 +722,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -436,8 +730,39 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Wataru Endo", "Virgil van Dijk", "Ryan Gravenberch", "Hugo Ekitiké", "Conor Bradley", "Giovanni Leoni"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Wataru Endo",
+          "Virgil van Dijk",
+          "Ryan Gravenberch",
+          "Hugo Ekitiké",
+          "Conor Bradley",
+          "Giovanni Leoni"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -464,6 +789,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Estadio de la Cerámica",
       "venue_city": "Villarreal",
       "venue_country": "Spain",
@@ -484,6 +813,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -491,8 +821,37 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Tajon Buchanan", "Renato Veiga", "Nathan Saliba", "Alassane Diatta"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Tajon Buchanan",
+          "Renato Veiga",
+          "Nathan Saliba",
+          "Alassane Diatta"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -519,6 +878,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Gtech Community Stadium",
       "venue_city": "Brentford, Middlesex",
       "venue_country": "England",
@@ -539,6 +902,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -546,8 +910,38 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Jannik Schuster", "Callum Wilson", "Aaron Hickey", "Nathan Collins", "Rico Henry"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Jannik Schuster",
+          "Callum Wilson",
+          "Aaron Hickey",
+          "Nathan Collins",
+          "Rico Henry"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -574,6 +968,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -594,6 +992,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -601,8 +1000,37 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Emanuel Emegha", "Aaron Anselmino", "Jorrel Hato", "Reece James"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Emanuel Emegha",
+          "Aaron Anselmino",
+          "Jorrel Hato",
+          "Reece James"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -629,6 +1057,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -649,6 +1081,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -656,8 +1089,39 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Lewis Dunk", "Malick Junior Yalcouyé", "Zadok Yohanna", "Evan Ferguson", "Kaoru Mitoma", "Stefanos Tzimas"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Lewis Dunk",
+          "Malick Junior Yalcouyé",
+          "Zadok Yohanna",
+          "Evan Ferguson",
+          "Kaoru Mitoma",
+          "Stefanos Tzimas"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -684,6 +1148,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "City Ground, Nottingham",
       "venue_city": "",
       "venue_country": "",
@@ -704,6 +1172,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -711,8 +1180,37 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Chris Wood", "James McAtee", "Nicolás Domínguez", "Nicolò Savona"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Chris Wood",
+          "James McAtee",
+          "Nicolás Domínguez",
+          "Nicolò Savona"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -739,6 +1237,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "",
       "venue_country": "",
@@ -759,6 +1261,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -766,8 +1269,34 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Bukayo Saka"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Bukayo Saka"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -794,6 +1323,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Stadium of Light",
       "venue_city": "",
       "venue_country": "",
@@ -814,6 +1347,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -821,8 +1355,41 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Brian Brobbey", "Alan Browne", "Wilson Isidor", "Chemsdine Talbi", "Enzo Le Fée", "Granit Xhaka", "Daniel Ballard", "Romaine Mundle"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Brian Brobbey",
+          "Alan Browne",
+          "Wilson Isidor",
+          "Chemsdine Talbi",
+          "Enzo Le Fée",
+          "Granit Xhaka",
+          "Daniel Ballard",
+          "Romaine Mundle"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -849,6 +1416,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "",
       "venue_country": "",
@@ -869,6 +1440,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -876,8 +1448,34 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Christian Nørgaard"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Christian Nørgaard"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -904,6 +1502,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -924,6 +1526,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -931,8 +1534,34 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -959,6 +1588,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "",
       "venue_country": "",
@@ -979,6 +1612,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -986,8 +1620,40 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Oli McBurnie", "Ryan Giles", "Elliot Stroud", "Tim Iroegbunam", "Hidemasa Morita", "Matt Targett", "Eliot Matazo"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Oli McBurnie",
+          "Ryan Giles",
+          "Elliot Stroud",
+          "Tim Iroegbunam",
+          "Hidemasa Morita",
+          "Matt Targett",
+          "Eliot Matazo"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1014,6 +1680,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Portman Road",
       "venue_city": "",
       "venue_country": "",
@@ -1034,6 +1704,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -1041,8 +1712,36 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Leif Davis", "Darnell Furlong", "Exequiel Palacios"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Leif Davis",
+          "Darnell Furlong",
+          "Exequiel Palacios"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1069,6 +1768,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "",
       "venue_country": "",
@@ -1089,6 +1792,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -1096,8 +1800,42 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Ben Chilwell", "Jørgen Strand Larsen", "Jean-Philippe Mateta", "Cheick Oumar Doucouré", "Honest Ahanor", "Quinten Timber", "Tyrick Mitchell", "Ismaïla Sarr", "Chadi Riad"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Ben Chilwell",
+          "Jørgen Strand Larsen",
+          "Jean-Philippe Mateta",
+          "Cheick Oumar Doucouré",
+          "Honest Ahanor",
+          "Quinten Timber",
+          "Tyrick Mitchell",
+          "Ismaïla Sarr",
+          "Chadi Riad"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1124,6 +1862,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Coventry Building Society Arena",
       "venue_city": "",
       "venue_country": "",
@@ -1144,6 +1886,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -1151,8 +1894,36 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Taiwo Awoniyi", "Josh Eccles", "Haji Wright"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Taiwo Awoniyi",
+          "Josh Eccles",
+          "Haji Wright"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1179,6 +1950,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Vitality Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1199,6 +1974,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -1206,8 +1982,36 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Juanlu Sánchez", "Alex Tóth", "Julián Araujo"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Juanlu Sánchez",
+          "Alex Tóth",
+          "Julián Araujo"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1234,6 +2038,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "",
       "venue_country": "",
@@ -1254,6 +2062,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -1261,8 +2070,38 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Anton Stach", "Gabriel Gudmundsson", "Jean-Mattéo Bahoya", "Brenden Aaronson", "Mateo Joseph"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Anton Stach",
+          "Gabriel Gudmundsson",
+          "Jean-Mattéo Bahoya",
+          "Brenden Aaronson",
+          "Mateo Joseph"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1289,6 +2128,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Tottenham Hotspur Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1309,6 +2152,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -1316,8 +2160,39 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Lucá Williams-Barnett", "Tosin Adarabioyo", "Sávio", "Mykhaylo Mudryk", "Xavi Simons", "Wilson Odobert"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Lucá Williams-Barnett",
+          "Tosin Adarabioyo",
+          "Sávio",
+          "Mykhaylo Mudryk",
+          "Xavi Simons",
+          "Wilson Odobert"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     },
     {
@@ -1344,6 +2219,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Old Trafford",
       "venue_city": "",
       "venue_country": "",
@@ -1364,6 +2243,7 @@
         "home": "",
         "away": ""
       },
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -1371,8 +2251,39 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"],
-        "away_missing_players": ["Joshua King", "Hugo Larsson", "Ryan Sessegnon", "Oscar Bobb", "Emile Smith Rowe", "Benjamin Lecomte"]
+        "home_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ],
+        "away_missing_players": [
+          "Joshua King",
+          "Hugo Larsson",
+          "Ryan Sessegnon",
+          "Oscar Bobb",
+          "Emile Smith Rowe",
+          "Benjamin Lecomte"
+        ]
+      },
+      "events": [],
+      "stats": {},
+      "weather": {
+        "temperature": 0,
+        "description": "",
+        "wind_speed": 0,
+        "wind_direction": "",
+        "humidity": 0,
+        "precipitation": 0,
+        "cloud_cover": 0
+      },
+      "player_of_the_match": {
+        "name": "",
+        "team": "",
+        "rating": 0,
+        "minutes_played": 0
       }
     }
   ]
