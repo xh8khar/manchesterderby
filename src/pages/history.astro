@@ -1,0 +1,343 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+
+const title = `Manchester Derby History — The Complete Story of City vs United | ${config.site.name}`;
+const description = 'The story of the Manchester derby, from St Mark\'s against Newton Heath in 1881 to the modern title races: origins, famous matches, records, shared players, managers, and fan culture.';
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+
+const faqs = [
+  {
+    q: 'When was the first Manchester derby?',
+    a: 'The first meeting took place on 12 November 1881, when St Mark\'s (West Gorton), the club that became Manchester City, hosted Newton Heath LYR, the club that became Manchester United. Newton Heath won 3–0 in what local reports described as a pleasant, low-key game between two young sides.'
+  },
+  {
+    q: 'How many times have Manchester City and Manchester United met?',
+    a: 'As of 13 September 2026 there had been 199 competitive Manchester derbies. Manchester United had won 81, Manchester City 63, and 55 had been drawn. The overall tally is much larger if wartime and friendly matches are included.'
+  },
+  {
+    q: 'Which club has the better derby record?',
+    a: 'Manchester United lead the all-time competitive head-to-head with 81 wins to City\'s 63, with 55 draws. City have, however, had the better of the modern era: they won the 2023 FA Cup final, finished above United in most seasons after 2011, and claimed the 2011–12 title with a famous 1–0 home derby win over United.'
+  },
+  {
+    q: 'What is the biggest win in a Manchester derby?',
+    a: 'The biggest official league win is 6–1 to Manchester City, achieved away at Old Trafford twice: on 23 January 1926 and again on 23 October 2011. Both clubs have also won 5–0 once, City in 1955 and United in 1994. A 7–1 United win in 1941 was a wartime league match and is not counted as an official derby record.'
+  },
+  {
+    q: 'Which players have played for both Manchester clubs?',
+    a: 'Notable names include Billy Meredith, Sandy Turnbull, Herbert Burgess, and Jimmy Bannister, who moved from City to United in 1906; Denis Law, who became a United legend before scoring the back-heel that helped relegate City\'s rivals in 1974; Peter Schmeichel, Andy Cole, Brian Kidd, Carlos Tevez, and Jadon Sancho. On the touchline, Matt Busby played for City and managed United, while Ernest Mangnall is the only man to have managed both clubs.'
+  },
+  {
+    q: 'Where is the Manchester derby played?',
+    a: 'Manchester City play at the Etihad Stadium in east Manchester, while Manchester United play at Old Trafford, around four miles (6.4 km) to the west. Old Trafford is actually in the borough of Trafford rather than the city of Manchester itself, a fact City supporters enjoy pointing out.'
+  }
+];
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'The Manchester Derby: More Than Ninety Minutes',
+  description,
+  datePublished: '2026-09-13',
+  dateModified: '2026-12-24',
+  author: { '@type': 'Organization', name: config.site.name },
+  publisher: { '@type': 'Organization', name: config.site.name },
+  mainEntityOfPage: canonical
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+};
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'The Derby Story' }]} />
+    <article class="article-card">
+      <header class="article-hero">
+        <p class="eyebrow">City vs United — a rivalry built in Manchester</p>
+        <h1>The Manchester Derby: <span class="grad-text">More Than Ninety Minutes</span></h1>
+        <p class="article-lead">
+          Few fixtures in world football carry as much local weight as Manchester City against Manchester United.
+          Two clubs from the same city, separated by roughly four miles, have been arguing over bragging rights
+          since the Victorian era. For much of that history the argument was friendly enough — supporters would
+          watch one club one week and the other the next — but over the past sixty years it has grown into one of
+          the most watched, most discussed, and most emotional rivalries in the game.
+        </p>
+        <p class="article-meta">Updated for the 2026–27 season · All-time facts reflect the record as of 13 September 2026</p>
+      </header>
+
+      <div class="prose">
+        <p>
+          The bare numbers frame the story. Across 199 competitive meetings, United have won 81, City have won 63,
+          and 55 have ended level. Between them the clubs have collected 106 major honours, 68 for United and 38 for
+          City. They were the first two English clubs — and the first cross-city rivals anywhere in the world — to
+          complete a continental treble, United in 1999 and City in 2023. Yet the derby is never just a table of
+          statistics. It is a conversation about identity, class, luck, money, and who really owns Manchester.
+        </p>
+
+        <h2>Origins: 1881 and the making of two clubs</h2>
+        <p>
+          The first meeting came on 12 November 1881 at West Gorton, where St Mark's took on Newton Heath LYR.
+          St Mark's would later become Ardwick and then Manchester City; Newton Heath would become Manchester
+          United. Newton Heath won 3–0, and the <em>Ashton Reporter</em> filed a gentle review of a pleasant game
+          with no sense that anything historic had happened. At the time both were simply two of many young clubs
+          in a rapidly growing industrial city.
+        </p>
+        <p>
+          As the 1880s wore on, the two sides grew faster than their neighbours. Between 1888 and 1893, the
+          Manchester Cup was won by either Newton Heath or Ardwick every year. Both spent time in the Football
+          Alliance, a short-lived alternative to the Football League, and both applied unsuccessfully for league
+          election before finally joining in 1892 — Newton Heath into the First Division, Ardwick into the second.
+          The first Football League meeting arrived in the 1894–95 season, Newton Heath winning 5–2 at Hyde Road.
+        </p>
+        <p>
+          The first top-flight derby in December 1906 was a bigger occasion by far. City won 3–0 at Hyde Road and
+          gate receipts topped £1,000, an enormous sum at the time. It was a match that exposed the competitive
+          tension that still defines the fixture: recent history, current form, and local pride all on the line.
+        </p>
+
+        <h2>Scandal, transfers, and the first great United side</h2>
+        <p>
+          City were crowned FA Cup winners in 1904, but their early success came with a financial scandal. The club
+          was found to have made off-balance-sheet payments to players, and seventeen players were suspended, the
+          core of the 1904 cup-winning team among them. When the bans ended in January 1907, four players —
+          Jimmy Bannister, Herbert Burgess, Billy Meredith, and Sandy Turnbull — moved to United. Contrary to the
+          hostility of the modern market, the transfers were largely welcomed as helping a fellow Manchester club.
+          They helped United win their first league championship in 1908, and the following season Turnbull became
+          the first player sent off in a derby.
+        </p>
+
+        <h2>Floodlights and a changing rivalry</h2>
+        <p>
+          The rivalry has a longer history under the lights than most realise. The first floodlit Manchester derby
+          took place on 26 February 1889 at Belle Vue Athletic Ground, where wells electric lamps drew a crowd of
+          10,000 to watch Newton Heath beat Ardwick 3–2 in aid of the Hyde Coal Mine disaster. The first
+          <em>competitive</em> floodlit derby came in the 1956 FA Charity Shield, played at Maine Road because
+          Old Trafford still had no permanent lights. By then, too, Manchester fans had lost the habit of
+          watching both clubs: after the Second World War, choosing one side became a matter of identity.
+        </p>
+
+        <h2>The 1970s: hard tackles, red cards, and Denis Law</h2>
+        <p>
+          The 1970s gave the derby some of its most vivid images. In December 1970 a tackle from United's George
+          Best broke the leg of City defender Glyn Pardoe and almost cost him the limb. A year later, after a
+          chaotic 3–3 draw, City forward Francis Lee accused Best of diving and made his point by throwing himself
+          theatrically to the floor in front of the referee. In the first derby of 1973–74, Mike Doyle and Lou
+          Macari were both sent off at Maine Road in a 0–0 draw and refused to leave the field, forcing the referee
+          to take both teams back to the dressing room until they accepted their dismissals.
+        </p>
+        <p>
+          The return fixture at Old Trafford on the penultimate day of the same season produced the fixture's
+          defining moment. United were fighting relegation, and the game was scoreless after 80 minutes when City's
+          Francis Lee slipped the ball towards Denis Law with his back to goal. Law, formerly the darling of Old
+          Trafford, back-heeled it past Alex Stepney. United fans invaded the pitch and the match was abandoned, but
+          the result stood — and it could not save United from the drop anyway. It was Law's final league
+          appearance, and he walked off with his head down rather than celebrating.
+        </p>
+
+        <h2>United's long grip: the 1980s and 1990s</h2>
+        <p>
+          The 1980s offered mixed fortunes: United won the FA Cup in 1983 while City were relegated, and Alex
+          Ferguson took charge at Old Trafford in November 1986. City's most memorable afternoon of the decade came
+          in September 1989, when a newly promoted side thrashed United 5–1 at Maine Road — a result that would
+          prove to be their last derby win for 13 years.
+        </p>
+        <p>
+          The 1990s were largely one-way traffic. United went unbeaten in league derbies throughout the decade, a
+          run that featured the emergence of Ryan Giggs, whose first senior goal made the difference at Old Trafford
+          in May 1991, and the arrival of Eric Cantona, who made his debut in the December 1992 derby and went on to
+          score eight goals against City. In 1993–94 City led 2–0 at Maine Road only for Cantona to inspire a 3–2
+          United comeback; Andrei Kanchelskis then scored a hat-trick in a 5–0 win in November 1994. Peter
+          Schmeichel added a curious footnote to the era: United were unbeaten in the ten derbies he kept goal in,
+          and after moving across the city he helped City beat United at Maine Road and draw at Old Trafford.
+        </p>
+
+        <h2>2002: the last derby at Maine Road</h2>
+        <p>
+          The new millennium opened with a flashpoint in April 2001, when Roy Keane was sent off at Old Trafford for
+          a knee-high challenge on Alf-Inge Haaland — a feud that had begun in 1997 and which Keane later admitted,
+          in his autobiography, was intended to hurt the Norwegian. The match finished 1–1.
+        </p>
+        <p>
+          The most emotional afternoon of the era came on 9 November 2002, when Kevin Keegan's City won the final
+          derby at Maine Road 3–1. Shaun Goater scored his 100th and 101st goals for the club, the first derby win
+          in 13 years, and City followed it up with a 1–1 draw at Old Trafford — their first league season unbeaten
+          by United since 1991–92. The following campaign brought the first derby at the new City of Manchester
+          Stadium, a 4–1 win with goals from Robbie Fowler, Jon Macken, Trevor Sinclair, and Shaun Wright-Phillips.
+        </p>
+
+        <h2>From noisy neighbours to champions</h2>
+        <p>
+          City's 2008 takeover and the arrival of Carlos Tevez from United in 2009 changed the temperature again.
+          City unveiled a billboard reading “Welcome to Manchester” at the top of Deansgate; Sir Alex Ferguson
+          replied that City were a small club with a small mentality, and later christened them the noisy
+          neighbours. The 2009–10 season delivered two League Cup semi-final legs and an Old Trafford classic that
+          Ferguson called the best derby of all time. City equalised three times before Michael Owen scored a
+          95th-minute winner in a 4–3 United victory, a match later voted the greatest Premier League game at the
+          league's 20 Seasons Awards.
+        </p>
+        <p>
+          The 2010–11 season swung the story towards the blue half. Wayne Rooney's spectacular bicycle kick decided
+          the Old Trafford league game, but City won the FA Cup semi-final 1–0 through Yaya Touré's goal and went
+          on to lift the trophy. That set up a Community Shield derby at Wembley, where United recovered from 2–0
+          down to win 3–2. Then came 23 October 2011: City won 6–1 at Old Trafford, matching a 6–1 scoreline from
+          1926 and handing United their heaviest home defeat to their rivals. On 30 April 2012, Vincent Kompany's
+          header earned a 1–0 win at the City of Manchester Stadium; City went on to win the title on goal
+          difference, matching their 1967–68 achievement of pipping United to the championship.
+        </p>
+
+        <h2>Pep, José, and the title-race years</h2>
+        <p>
+          The 2012–13 season brought one of the cruellest late twists in derby history, Robin van Persie's deflected
+          92nd-minute free kick giving United a 3–2 win. The following season City replied with a 4–1 home win and
+          then a third consecutive win at Old Trafford. Both clubs changed managers in 2016, with Pep Guardiola and
+          José Mourinho arriving in the same summer. City won 2–1 at Old Trafford in September 2016, and the
+          fixture hardened into a genuine title-race clash: in April 2018 City led 2–0 at half-time with the
+          chance to seal the league, only for a Paul Pogba brace and a Chris Smalling goal to give United a 3–2
+          win and delay the party.
+        </p>
+        <p>
+          When the derby has mattered most, it has often produced the unexpected. United won 2–1 at Old Trafford
+          in March 2020 — their first league double over City since 2009–10 — in what turned out to be the last
+          home game with fans before the pandemic. City took both League Cup semi-final meetings in 2020 and 2021,
+          and in March 2021 United won 2–0 away at City, their second successive league win there for the first
+          time since 2010. City responded with a 2–0 win at Old Trafford and a 4–1 home victory in 2021–22, both
+          featuring braces from Kevin De Bruyne and Riyad Mahrez.
+        </p>
+
+        <h2>The 2020s: hat-tricks, cup finals, and a treble</h2>
+        <p>
+          2 October 2022 produced the most goals ever seen in a Manchester derby. Phil Foden and Erling Haaland
+          both scored hat-tricks in a 6–3 City win at the Etihad Stadium, a match that felt like a statement of
+          the new order. United replied at home in January 2023 with a 2–1 win, but the season belonged to City.
+          The 2023 FA Cup final at Wembley was the first Manchester derby ever to be decided in a major cup final,
+          and İlkay Gündoğan scored after 12 seconds — the fastest goal in an FA Cup final — as City won 2–1 and
+          went on to complete the treble, 24 years after United had done the same.
+        </p>
+        <p>
+          The clubs returned to Wembley for the 2023–24 FA Cup final, the first time the same two sides had met in
+          consecutive FA Cup finals since 1885. This time United won 2–1, reversing the scoreline of a year
+          earlier. City had won 3–0 at Old Trafford and 3–1 at home in the league that season. In 2025–26 City
+          beat United 3–0 at home on 14 September 2025 with a Foden goal and a Haaland brace; on 17 January 2026,
+          United answered with a 2–0 home win through Bryan Mbeumo and Patrick Dorgu in Michael Carrick's first
+          game back in charge, ending City's 13-match unbeaten run.
+        </p>
+
+        <h2>The derby by the numbers</h2>
+        <div class="fact-grid">
+          <div class="fact">
+            <span class="fact-value">199</span>
+            <span class="fact-label">Competitive meetings (to 13 Sep 2026)</span>
+          </div>
+          <div class="fact fact--united">
+            <span class="fact-value">81</span>
+            <span class="fact-label">Manchester United wins</span>
+          </div>
+          <div class="fact fact--city">
+            <span class="fact-value">63</span>
+            <span class="fact-label">Manchester City wins</span>
+          </div>
+          <div class="fact">
+            <span class="fact-value">55</span>
+            <span class="fact-label">Draws</span>
+          </div>
+          <div class="fact">
+            <span class="fact-value">78,000</span>
+            <span class="fact-label">Record attendance, 20 Sep 1947</span>
+          </div>
+          <div class="fact">
+            <span class="fact-value">106</span>
+            <span class="fact-label">Combined major honours (68 United, 38 City)</span>
+          </div>
+        </div>
+        <p>
+          The record books are full of symmetry and surprise. City's 6–1 in 2011 was the same score as their 1926
+          win at Old Trafford; both clubs have recorded one 5–0 win; eight different players have scored hat-tricks
+          in competitive derbies; and the 2022 6–3 remains the highest-scoring meeting. The record crowd of 78,000
+          came at Maine Road in September 1947 while Old Trafford was still being repaired after wartime bombing.
+          Five times the clubs have finished first and second in the league — 1967–68, 2011–12, 2012–13, 2017–18,
+          and 2020–21 — and they have met in seven cup semi-finals, five in the League Cup and two in the FA Cup.
+        </p>
+
+        <h2>Players and managers who crossed the divide</h2>
+        <p>
+          Direct transfers between the clubs are rare now that both compete for the biggest prizes, which makes the
+          ones that did happen all the more memorable. Denis Law's place in the story is unique: a City player
+          before and after his eleven years at United, he scored at Old Trafford in 1974 in a manner that summed up
+          how awkward the fixture can be for those who have worn both shirts. Brian Kidd played for both clubs and
+          later served as assistant manager at each. Peter Schmeichel, Andy Cole, and Andrei Kanchelskis all
+          finished their careers in sky blue after winning trophies in red. Carlos Tevez crossed in 2009 and became
+          a City favourite; Jadon Sancho, once a City academy prospect, joined United from Borussia Dortmund in
+          2021.
+        </p>
+        <p>
+          The dugout has its own crossovers. Matt Busby made over 200 appearances for City in the 1920s and 1930s
+          and won an FA Cup medal in 1934, then built the modern Manchester United after the Second World War.
+          Steve Coppell played more than 300 games for United before a 32-day spell as City manager in 1996 — still
+          the shortest in the club's history. Ernest Mangnall is the only man to manage both clubs: he won United's
+          first national trophies, including the league title in 1908 and the FA Cup in 1909, and later moved to
+          City; his final match in charge of United was a derby, which his new club won 1–0.
+        </p>
+
+        <h2>Fans, banter, and what the derby means</h2>
+        <p>
+          Ask a City fan about United and the word “arrogance” will often come up; ask a United fan about City and
+          the phrase “oil money” is never far behind. The teasing is part of the ritual. City supporters like to
+          point out that Old Trafford sits in Trafford rather than Manchester proper, while United fans enjoy
+          calling City's stadium the Emptyhad and mocking the local pronunciation of the club's name. The “noisy
+          neighbours” jibe from the Ferguson years has been reclaimed by City fans as a badge of honour. There is
+          real edge in all of it, but also a shared civic pride: Manchester sees itself as a football city in the
+          way Madrid and Milan do, and the rivalry has helped make both clubs global institutions.
+        </p>
+        <p>
+          That global reach was underlined in July 2017, when the two sides met in Houston for the first
+          Manchester derby staged outside the United Kingdom. United won 2–0 in front of 67,401 spectators at the
+          International Champions Cup. The rivalry has also grown on the women's side. Manchester City Women had
+          been in the top division since 2014; Manchester United Women joined the FA Women's Super League in
+          2019 after winning promotion in their first season, and the two professional sides met on the opening
+          weekend of the 2019–20 campaign.
+        </p>
+        <p>
+          Traditions like these are why the Manchester derby remains appointment viewing even in seasons when the
+          title race is elsewhere. Form goes out of the window, reputations are made in a single afternoon, and the
+          result is argued over until the next meeting. St Mark's and Newton Heath could hardly have imagined any
+          of it when they kicked off on a November afternoon in 1881.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="article-cta">
+          <p>
+            Want the numbers behind the story? Browse every derby result, City and United's full match archives,
+            and the next fixture between the two clubs.
+          </p>
+          <div class="article-cta-links">
+            <a class="btn" href="/">Derby History &amp; Head-to-Head</a>
+            <a class="btn btn--ghost" href="/man-city/">Man City Matches</a>
+            <a class="btn btn--ghost" href="/man-united/">Man United Matches</a>
+            <a class="btn btn--ghost" href="/past-matches/">All Past Matches</a>
+            <a class="btn btn--ghost" href="/articles/">Guides &amp; Stories</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Layout>

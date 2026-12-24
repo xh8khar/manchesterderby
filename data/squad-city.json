@@ -1,0 +1,210 @@
+{
+  "source": "https://www.fotmob.com/teams/8456/squad",
+  "teamId": 8456,
+  "teamName": "Manchester City",
+  "season": "2026/27",
+  "coach": {
+    "id": 34000,
+    "name": "Enzo Maresca",
+    "age": 46,
+    "country": "Italy",
+    "image": "https://images.fotmob.com/image_resources/playerimages/34000.png"
+  },
+  "groups": [
+    {
+      "key": "keepers",
+      "players": [
+        {
+          "id": 618878,
+          "name": "Gianluigi Donnarumma",
+          "age": 27,
+          "country": "Italy",
+          "image": "https://images.fotmob.com/image_resources/playerimages/618878.png"
+        },
+        {
+          "id": 363357,
+          "name": "Marcus Bettinelli",
+          "age": 34,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/363357.png"
+        },
+        {
+          "id": 245555,
+          "name": "Gerónimo Rulli",
+          "age": 34,
+          "country": "Argentina",
+          "image": "https://images.fotmob.com/image_resources/playerimages/245555.png"
+        }
+      ]
+    },
+    {
+      "key": "defenders",
+      "players": [
+        {
+          "id": 614006,
+          "name": "Rúben Dias",
+          "age": 29,
+          "country": "Portugal",
+          "image": "https://images.fotmob.com/image_resources/playerimages/614006.png"
+        },
+        {
+          "id": 844425,
+          "name": "Marc Guéhi",
+          "age": 26,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/844425.png"
+        },
+        {
+          "id": 933845,
+          "name": "Rayan Aït-Nouri",
+          "age": 25,
+          "country": "Algeria",
+          "image": "https://images.fotmob.com/image_resources/playerimages/933845.png"
+        },
+        {
+          "id": 1580952,
+          "name": "Vitor Reis",
+          "age": 20,
+          "country": "Brazil",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1580952.png"
+        },
+        {
+          "id": 1070712,
+          "name": "Joško Gvardiol",
+          "age": 24,
+          "country": "Croatia",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1070712.png"
+        },
+        {
+          "id": 955529,
+          "name": "Matheus Nunes",
+          "age": 28,
+          "country": "Portugal",
+          "image": "https://images.fotmob.com/image_resources/playerimages/955529.png"
+        },
+        {
+          "id": 1300526,
+          "name": "Nico O'Reilly",
+          "age": 21,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1300526.png"
+        },
+        {
+          "id": 1362998,
+          "name": "Abdukodir Khusanov",
+          "age": 22,
+          "country": "Uzbekistan",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1362998.png"
+        },
+        {
+          "id": 1288450,
+          "name": "Rico Lewis",
+          "age": 22,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1288450.png"
+        },
+        {
+          "id": 1187225,
+          "name": "Josh Wilson-Esbrand",
+          "age": 23,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1187225.png"
+        }
+      ]
+    },
+    {
+      "key": "midfielders",
+      "players": [
+        {
+          "id": 1089691,
+          "name": "Elliot Anderson",
+          "age": 24,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1089691.png"
+        },
+        {
+          "id": 239219,
+          "name": "Mateo Kovačić",
+          "age": 32,
+          "country": "Croatia",
+          "image": "https://images.fotmob.com/image_resources/playerimages/239219.png"
+        },
+        {
+          "id": 1104053,
+          "name": "Rayan Cherki",
+          "age": 23,
+          "country": "France",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1104053.png"
+        },
+        {
+          "id": 1137705,
+          "name": "Enzo Fernández",
+          "age": 25,
+          "country": "Argentina",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1137705.png"
+        },
+        {
+          "id": 1561552,
+          "name": "Ayyoub Bouaddi",
+          "age": 19,
+          "country": "Morocco",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1561552.png"
+        }
+      ]
+    },
+    {
+      "key": "attackers",
+      "players": [
+        {
+          "id": 965764,
+          "name": "Iliman Ndiaye",
+          "age": 26,
+          "country": "Senegal",
+          "image": "https://images.fotmob.com/image_resources/playerimages/965764.png"
+        },
+        {
+          "id": 737066,
+          "name": "Erling Haaland",
+          "age": 26,
+          "country": "Norway",
+          "image": "https://images.fotmob.com/image_resources/playerimages/737066.png"
+        },
+        {
+          "id": 942368,
+          "name": "Jérémy Doku",
+          "age": 24,
+          "country": "Belgium",
+          "image": "https://images.fotmob.com/image_resources/playerimages/942368.png"
+        },
+        {
+          "id": 1721789,
+          "name": "Allan",
+          "age": 22,
+          "country": "Brazil",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1721789.png"
+        },
+        {
+          "id": 933576,
+          "name": "Antoine Semenyo",
+          "age": 26,
+          "country": "Ghana",
+          "image": "https://images.fotmob.com/image_resources/playerimages/933576.png"
+        },
+        {
+          "id": 815006,
+          "name": "Phil Foden",
+          "age": 26,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/815006.png"
+        },
+        {
+          "id": 1680328,
+          "name": "Ryan McAidoo",
+          "age": 18,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1680328.png"
+        }
+      ]
+    }
+  ]
+}

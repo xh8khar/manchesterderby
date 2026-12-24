@@ -1,0 +1,78 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+
+const title = `Terms & Disclaimer | ${config.site.name}`;
+const description = 'Terms of use and disclaimer for Manchester Derby, including independence from clubs and competitions and the accuracy of match data.';
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Terms & Disclaimer' }]} />
+    <article class="article-card">
+      <header class="article-hero">
+        <p class="eyebrow">Using this site</p>
+        <h1>Terms &amp; <span class="grad-text">Disclaimer</span></h1>
+        <p class="article-lead">
+          By using Manchester Derby you agree to these simple terms. They cover what this site is, how accurate
+          the information is, and how the content may be used.
+        </p>
+        <p class="article-meta">Last updated: 24 December 2026</p>
+      </header>
+      <div class="prose">
+        <h2>Information only</h2>
+        <p>
+          This site provides general information about Manchester City, Manchester United, and the Manchester
+          derby: results, fixtures, line-ups, statistics, and historical articles. It is provided for information
+          and entertainment only. All content is provided “as is” and without warranties of any kind, express or
+          implied.
+        </p>
+
+        <h2>Accuracy</h2>
+        <p>
+          We aim to keep scores, dates, venues, and records correct, but match data comes from third-party sources
+          and historical records can differ between providers. Kick-off times are converted to your local time
+          zone and may change at short notice. Always check official club or competition channels for the latest
+          fixture details before making plans.
+        </p>
+
+        <h2>No affiliation</h2>
+        <p>
+          Manchester Derby is an independent fan resource. It is not affiliated with, endorsed by, or connected to
+          Manchester City Football Club, Manchester United Football Club, the Premier League, The Football
+          Association, UEFA, or any other competition organiser. Club crests, competition marks, and names are the
+          property of their respective owners and are used for identification and informational purposes only.
+        </p>
+
+        <h2>Use of content</h2>
+        <p>
+          You may read, share, and link to pages on this site for personal, non-commercial use. Please do not
+          republish substantial parts of our original writing or scrape the site in a way that harms its
+          availability. Short quotations with a link back to the source page are welcome.
+        </p>
+
+        <h2>External links</h2>
+        <p>
+          Pages may link to external websites, such as official club sites or third-party privacy and advertising
+          settings pages. We are not responsible for the content, availability, or privacy practices of those
+          sites.
+        </p>
+
+        <h2>Limitation of liability</h2>
+        <p>
+          To the fullest extent permitted by law, Manchester Derby is not liable for any loss or damage arising
+          from use of, or reliance on, the information on this site.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about these terms can be sent to
+          <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>. See also our
+          <a href="/privacy-policy/">privacy policy</a>.
+        </p>
+      </div>
+    </article>
+  </div>
+</Layout>

@@ -1,0 +1,26 @@
+---
+import { ARTICLES, type ArticleMeta } from '../lib/articles';
+
+interface Props {
+  items?: ArticleMeta[];
+}
+
+const { items = ARTICLES } = Astro.props;
+---
+
+<div class="article-grid">
+  {items.map((article, index) => (
+    <a
+      class={`article-card-link${index === 0 ? ' is-featured' : ''}`}
+      href={`/articles/${article.slug}/`}
+    >
+      <div class="ac-top">
+        <span class="ac-index">{String(index + 1).padStart(2, '0')}</span>
+        <span class="pill">{article.category}</span>
+      </div>
+      <h3>{article.title}</h3>
+      <p>{article.description}</p>
+      <span class="article-read">{article.readTime} </span>
+    </a>
+  ))}
+</div>

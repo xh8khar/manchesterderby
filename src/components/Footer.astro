@@ -1,0 +1,28 @@
+---
+import { config } from '../config';
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">
+        <span class="footer-mark" aria-hidden="true">MD</span>
+        <span>Manchester <em>Derby</em></span>
+      </p>
+      <p class="footer-desc">{config.footer.description}</p>
+    </div>
+    <div class="footer-groups">
+      {config.footer.groups.map((group) => (
+        <div class="footer-links" key={group.heading}>
+          <p class="footer-heading">{group.heading}</p>
+          <ul>
+            {group.links.map((link) => (
+              <li key={link.href}><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="footer-copy">{config.footer.copyright}</p>
+</footer>

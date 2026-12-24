@@ -1,0 +1,649 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LocalTime from '../components/LocalTime';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+import { TEAMS } from '../lib/constants';
+import { cityOutcome, computeSummary, scoreline, shortName, teamKey } from '../lib/derby';
+import { formatDate, seasonOf, venueOf } from '../lib/format';
+import { getDerbies, getUpcomingDerby } from '../lib/server-data';
+import { getSquad } from '../lib/squad';
+import type { Match } from '../lib/types';
+
+const [derbies, nextDerby] = await Promise.all([getDerbies(), getUpcomingDerby()]);
+const summary = computeSummary(derbies);
+
+const archiveTotal = Math.max(1, summary.total);
+const pct = (value: number) => `${Math.max(0, (value / archiveTotal) * 100).toFixed(2)}%`;
+const goalTotal = summary.cityGoals + summary.unitedGoals;
+const goalsPerGame = (goalTotal / archiveTotal).toFixed(2);
+const cityForm = summary.recent.join('-') || '—';
+const unitedForm = summary.recent.map((result) => (result === 'W' ? 'L' : result === 'L' ? 'W' : 'D')).join('-') || '—';
+
+const cityCoach = getSquad('city').coach;
+const unitedCoach = getSquad('united').coach;
+const cityManager = cityCoach?.name || 'To be confirmed';
+const unitedManager = unitedCoach?.name || 'To be confirmed';
+
+let cityCleanSheets = 0;
+let unitedCleanSheets = 0;
+for (const match of derbies) {
+  const { home, away } = scoreline(match);
+  const cityHome = Number(match.home.team_id) === TEAMS.city.id;
+  const cityConceded = cityHome ? away : home;
+  const unitedConceded = cityHome ? home : away;
+  if (cityConceded === 0) cityCleanSheets += 1;
+  if (unitedConceded === 0) unitedCleanSheets += 1;
+}
+
+function venueGroup(match: Match): string {
+  const venue = venueOf(match).toLowerCase();
+  if (/etihad|city of manchester/.test(venue)) return 'Etihad Stadium';
+  if (/old trafford/.test(venue)) return 'Old Trafford';
+  if (/wembley/.test(venue)) return 'Wembley Stadium';
+  return 'Other venues';
+}
+
+const venueOrder = ['Etihad Stadium', 'Old Trafford', 'Wembley Stadium', 'Other venues'];
+const venueRows = venueOrder.map((label) => {
+  const matches = derbies.filter((match) => venueGroup(match) === label);
+  const row = { label, matches: matches.length, cityWins: 0, draws: 0, unitedWins: 0, cityGoals: 0, unitedGoals: 0 };
+  for (const match of matches) {
+    const { home, away } = scoreline(match);
+    const cityHome = Number(match.home.team_id) === TEAMS.city.id;
+    row.cityGoals += cityHome ? home : away;
+    row.unitedGoals += cityHome ? away : home;
+    const outcome = cityOutcome(match);
+    if (outcome === 'W') row.cityWins += 1;
+    else if (outcome === 'L') row.unitedWins += 1;
+    else row.draws += 1;
+  }
+  return row;
+});
+
+const etihadRow = venueRows.find((row) => row.label === 'Etihad Stadium')!;
+const recentMeetings = derbies.slice(0, 8);
+const lastMeeting = derbies[0];
+
+const totalGoals = (match: Match) => scoreline(match).home + scoreline(match).away;
+const margin = (match: Match) => Math.abs(scoreline(match).home - scoreline(match).away);
+const biggestWin = [...derbies].sort((a, b) => margin(b) - margin(a))[0];
+const highestScoring = [...derbies].sort((a, b) => totalGoals(b) - totalGoals(a))[0];
+
+const scoreLabel = (match: Match) =>
+  `${shortName(match.home)} ${match.home.score}–${match.away.score} ${shortName(match.away)}`;
+const dateShort = (match: Match) =>
+  `${formatDate(match.kickoff_utc, 'shortDate', 'UTC')} ${formatDate(match.kickoff_utc, 'year', 'UTC')}`;
+const dateLong = (match: Match) => formatDate(match.kickoff_utc, 'longDate', 'UTC');
+
+const lastOutcome = lastMeeting ? cityOutcome(lastMeeting) : null;
+const lastOutcomeText =
+  lastOutcome === 'W' ? 'Manchester City won' : lastOutcome === 'L' ? 'Manchester United won' : 'The points were shared';
+const lastScore = lastMeeting ? scoreline(lastMeeting) : { home: 0, away: 0 };
+const lastCityIsHome = lastMeeting ? Number(lastMeeting.home.team_id) === TEAMS.city.id : true;
+const lastCityScore = lastCityIsHome ? lastScore.home : lastScore.away;
+const lastUnitedScore = lastCityIsHome ? lastScore.away : lastScore.home;
+const lastMeetingSummary = lastMeeting
+  ? `${lastOutcomeText} ${lastCityScore}–${lastUnitedScore} at ${venueOf(lastMeeting)}`
+  : '';
+
+const utcTime = (iso: string) =>
+  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }).format(new Date(iso));
+const roundText = (round: string | undefined) => {
+  if (!round) return '';
+  return /^\d+$/.test(round) ? `matchday ${round}` : round;
+};
+const roundLabel = (round: string | undefined) => {
+  if (!round) return '';
+  return /^\d+$/.test(round) ? `Matchday ${round}` : `${round.charAt(0).toUpperCase()}${round.slice(1)}`;
+};
+
+const nextDateLong = nextDerby
+  ? formatDate(nextDerby.kickoff_utc, 'longDate', 'UTC')
+  : 'a date to be confirmed';
+const nextDateShort = nextDerby
+  ? `${formatDate(nextDerby.kickoff_utc, 'shortDate', 'UTC')} ${formatDate(nextDerby.kickoff_utc, 'year', 'UTC')}`
+  : 'TBC';
+const nextTimeUtc = nextDerby ? utcTime(nextDerby.kickoff_utc) : 'TBC';
+const nextVenue = nextDerby ? venueOf(nextDerby) : 'Venue to be confirmed';
+const nextCompetition = nextDerby?.league || 'Competition to be confirmed';
+const nextRound = nextDerby?.round ? `Matchday ${nextDerby.round}` : 'Round to be confirmed';
+const nextHome = nextDerby?.home.name || 'Manchester City';
+const nextAway = nextDerby?.away.name || 'Manchester United';
+
+
+const lastUpdatedIso = new Date().toISOString();
+const lastUpdatedLabel = formatDate(lastUpdatedIso, 'longDate', 'UTC');
+
+const nextYear = nextDerby ? formatDate(nextDerby.kickoff_utc, 'year', 'UTC') : '';
+const title = `Next Manchester Derby ${nextYear} — Date, Time, Venue, Head-to-Head & FAQs | ${config.site.name}`.replace('  ', ' ');
+const description = `The next Manchester derby is ${nextHome} vs ${nextAway} at ${nextVenue} on ${nextDateLong}. Kick-off time, head-to-head stats, recent results and FAQs for the ${nextCompetition} clash.`;
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+const ogImage = nextDerby?.league_logo || TEAMS.city.logo;
+
+const faqs = [
+  {
+    q: 'When is the next Manchester derby?',
+    a: `The next Manchester derby is scheduled for ${nextDateLong}, when ${nextHome} host ${nextAway} at ${nextVenue}. The fixture is listed as ${nextCompetition}${nextDerby?.round ? `, ${nextRound}` : ''}. The date and kick-off time can still be moved for broadcast or cup scheduling, so check official club channels before making plans.`
+  },
+  {
+    q: 'What time does the next Manchester derby kick off?',
+    a: `Kick-off is listed for ${nextTimeUtc} UTC on ${nextDateShort}. The match time is shown in your local time zone at the top of this page where available. Broadcast picks and cup replays can change kick-off times, so always confirm the final time with the clubs or the Premier League.`
+  },
+  {
+    q: 'Where is the next Manchester derby played?',
+    a: `The next derby is at ${nextVenue} in Manchester, the home of Manchester City. For this fixture Manchester City are the home side and Manchester United are the visitors.`
+  },
+  {
+    q: 'What competition is the next Manchester derby in?',
+    a: `The next meeting is listed as ${nextCompetition}, ${nextRound}, for the 2026/27 season. It is the return league derby of the campaign: City won the first meeting 1–0 at Old Trafford on 13 September 2026 in the archive.`
+  },
+  {
+    q: 'Who has the better head-to-head record in the Manchester derby?',
+    a: `In our archive from 2010–11 onwards, there have been ${summary.total} Manchester derbies: Manchester City have won ${summary.cityWins}, Manchester United have won ${summary.unitedWins}, and ${summary.draws} have been drawn. Over the full history of competitive meetings, United lead the all-time series 81 wins to City's 63, with 55 draws, up to 13 September 2026. The two records use different date ranges: the archive covers the period from 2010–11 onwards, while the all-time figure includes every competitive derby since 1881.`
+  },
+  {
+    q: 'How many goals have City and United scored in the archive derby?',
+    a: `The ${summary.total} derbies in the archive have produced ${goalTotal} goals: Manchester City ${summary.cityGoals}, Manchester United ${summary.unitedGoals}, an average of ${goalsPerGame} per game. City have kept ${cityCleanSheets} clean sheets in those derbies and United have kept ${unitedCleanSheets}. The biggest win in the archive is ${biggestWin ? scoreLabel(biggestWin) : '—'}${biggestWin ? ` at ${venueOf(biggestWin)} on ${dateLong(biggestWin)}` : ''}, while the highest-scoring meeting is ${highestScoring ? scoreLabel(highestScoring) : '—'}${highestScoring ? ` at ${venueOf(highestScoring)} on ${dateLong(highestScoring)}` : ''}.`
+  },
+  {
+    q: 'What happened in the last Manchester derby?',
+    a: lastMeeting
+      ? `The most recent derby in the archive was played on ${dateLong(lastMeeting)} at ${venueOf(lastMeeting)}: ${scoreLabel(lastMeeting)}. ${lastMeetingSummary} in the ${lastMeeting.league}${lastMeeting.round ? ` (${roundText(lastMeeting.round)})` : ''}. You can open the full match page for line-ups, form and match information.`
+      : 'There is no completed Manchester derby in the archive yet.'
+  },
+  {
+    q: 'What is Manchester City and Manchester United’s recent derby form?',
+    a: `Looking only at the last five derby meetings in the archive and reading from most recent to oldest, Manchester City’s form is ${cityForm}, while Manchester United’s corresponding record is ${unitedForm}. This is derby form only, not each club’s overall league form.`
+  },
+  {
+    q: 'Who are the managers for the next Manchester derby?',
+    a: `Manchester City are listed with head coach ${cityManager}${cityCoach?.country ? ` (${cityCoach.country})` : ''} and Manchester United with head coach ${unitedManager}${unitedCoach?.country ? ` (${unitedCoach.country})` : ''} in the current 2026/27 squad listings. Managerial changes can happen before the match, so check the latest club news closer to kick-off.`
+  },
+  {
+    q: 'How have derbies at the Etihad Stadium gone?',
+    a: `In the archive, ${etihadRow.matches} derbies have been played at the Etihad Stadium, a total that includes the club’s former City of Manchester Stadium home. Manchester City have won ${etihadRow.cityWins}, Manchester United have won ${etihadRow.unitedWins}, and ${etihadRow.draws} have ended level, with goals ${etihadRow.cityGoals}–${etihadRow.unitedGoals} in City’s favour.`
+  },
+  {
+    q: 'Could there be another derby before or after 20 March 2027?',
+    a: 'Our upcoming fixture data lists one Manchester derby for the 2026/27 season: the Etihad Stadium league meeting on 20 March 2027. Additional meetings can only be added if the two clubs are drawn together in a cup competition, and this page updates from the same fixture feed as the rest of the site.'
+  },
+  {
+    q: 'Where can I buy tickets for the next Manchester derby?',
+    a: 'Tickets for Manchester City vs Manchester United are sold by the two clubs, not by this site. Check the official Manchester City and Manchester United ticketing channels for sale dates, eligibility rules, membership requirements and official resale options. Be cautious of unofficial sellers.'
+  },
+  {
+    q: 'Is the next Manchester derby on TV or streaming?',
+    a: 'Broadcast and streaming listings vary by country and are announced closer to the match. Check the official Premier League and club websites for confirmed coverage in your region. Manchester Derby is an independent fan site and does not provide streams or broadcast links.'
+  },
+  {
+    q: 'What is the Manchester derby?',
+    a: 'The Manchester derby is the local rivalry between Manchester City and Manchester United, two clubs from the same city whose grounds are roughly four miles apart. The first meeting was in 1881 between St Mark’s (later City) and Newton Heath (later United). It is one of English football’s oldest and most closely followed rivalries, and United lead the all-time competitive head-to-head 81–63 with 55 draws as of 13 September 2026.'
+  }
+];
+
+const webPageLd = {
+  '@type': 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  isPartOf: { '@type': 'WebSite', name: config.site.name, url: config.site.url },
+  about: nextDerby ? { '@id': `${canonical}#event` } : undefined,
+  breadcrumb: { '@id': `${canonical}#breadcrumb` },
+  dateModified: lastUpdatedIso
+};
+
+const eventLd = nextDerby
+  ? {
+      '@type': 'SportsEvent',
+      '@id': `${canonical}#event`,
+      name: `${nextDerby.home.name} vs ${nextDerby.away.name}`,
+      description: `${nextDerby.home.name} host ${nextDerby.away.name} in the ${nextCompetition}${nextDerby.round ? `, ${nextRound}` : ''}.`,
+      startDate: nextDerby.kickoff_utc,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: nextVenue,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Manchester',
+          addressCountry: 'GB'
+        }
+      },
+      competitor: [
+        { '@type': 'SportsTeam', name: nextDerby.home.name },
+        { '@type': 'SportsTeam', name: nextDerby.away.name }
+      ],
+      organizer: { '@type': 'SportsOrganization', name: nextDerby.league },
+      url: `${config.site.url}/match/${nextDerby.match_id}/`
+    }
+  : null;
+
+const breadcrumbLd = {
+  '@type': 'BreadcrumbList',
+  '@id': `${canonical}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Derby History', item: `${config.site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Next Manchester Derby', item: canonical }
+  ]
+};
+
+const faqLd = {
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [webPageLd, ...(eventLd ? [eventLd] : []), breadcrumbLd, faqLd]
+};
+---
+
+<Layout title={title} description={description} image={ogImage} canonical={canonical}>
+  <div class="page-container next-derby-page">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Next Manchester Derby' }]} />
+
+    <header class="page-hero next-derby-hero">
+      <p class="eyebrow">Next Manchester derby · {nextCompetition}{nextDerby?.round ? ` · Matchday ${nextDerby.round}` : ''}</p>
+      <h1>Manchester City <span class="grad-text">vs</span> Manchester United</h1>
+      <p class="page-hero-sub">
+        {nextDerby
+          ? `The next Manchester derby is scheduled for ${nextDateLong} at ${nextVenue}. Kick-off is listed for ${nextTimeUtc} UTC — in your local time zone that is `
+          : 'The next Manchester derby has not been scheduled yet. Check back for the confirmed date, venue and kick-off time.'}
+        {nextDerby && <LocalTime iso={nextDerby.kickoff_utc} mode="datetime" client:load />}
+        {nextDerby && '. Here is everything to know before City and United meet again: the match details, head-to-head numbers, recent derby results, current managers, tickets, broadcast advice and frequently asked questions.'}
+      </p>
+
+      {nextDerby && (
+        <div class="next-matchup">
+          <div class="next-team next-team--city">
+            <img src={TEAMS.city.logo} alt="Manchester City crest" width="64" height="64" />
+            <div>
+              <span>Home</span>
+              <strong>{nextDerby.home.name}</strong>
+            </div>
+          </div>
+          <div class="next-vs">
+            <span>{nextCompetition}</span>
+            <strong>VS</strong>
+            <small>{nextRound}</small>
+          </div>
+          <div class="next-team next-team--united next-team--away">
+            <div>
+              <span>Away</span>
+              <strong>{nextDerby.away.name}</strong>
+            </div>
+            <img src={TEAMS.united.logo} alt="Manchester United crest" width="64" height="64" />
+          </div>
+        </div>
+      )}
+
+      <div class="page-hero-stats">
+        <div><strong>{nextDateShort}</strong><span>Date (UTC)</span></div>
+        <div><strong>{nextTimeUtc}</strong><span>Kick-off UTC</span></div>
+        <div><strong>{nextVenue}</strong><span>Venue</span></div>
+        <div><strong>{nextCompetition}</strong><span>{nextDerby?.round ? `Matchday ${nextDerby.round}` : 'Competition'}</span></div>
+      </div>
+
+      <div class="next-hero-actions">
+        {nextDerby && (
+          <a class="btn" href={`/match/${nextDerby.match_id}/`}>Match details </a>
+        )}
+        <a class="btn btn--ghost" href="#faq">Next derby FAQs </a>
+        <a class="btn btn--ghost" href="#archive-h2h">Head-to-head stats </a>
+      </div>
+    </header>
+
+    <section class="h2h-band next-h2h" id="archive-h2h" aria-labelledby="next-h2h-title">
+      <div class="h2h-head">
+        <div>
+          <p class="eyebrow">Archive head-to-head · 2010–2026</p>
+          <h2 id="next-h2h-title">City vs United in the derby record</h2>
+        </div>
+        <p class="h2h-total">
+          <strong>{summary.total}</strong> matches in the archive
+        </p>
+      </div>
+      <div
+        class="h2h-bar"
+        role="img"
+        aria-label={`City ${summary.cityWins} wins, ${summary.draws} draws, United ${summary.unitedWins} wins`}
+      >
+        <span class="h2h-bar-city" style={`width: ${pct(summary.cityWins)}`}></span>
+        <span class="h2h-bar-draw" style={`width: ${pct(summary.draws)}`}></span>
+        <span class="h2h-bar-united" style={`width: ${pct(summary.unitedWins)}`}></span>
+      </div>
+      <div class="h2h-grid">
+        <div class="h2h-side h2h-side--city">
+          <span class="h2h-crest"><img src={TEAMS.city.logo} alt="" /></span>
+          <div>
+            <strong>{summary.cityWins}</strong>
+            <span>City wins</span>
+          </div>
+        </div>
+        <div class="h2h-draws">
+          <strong>{summary.draws}</strong>
+          <span>Draws</span>
+        </div>
+        <div class="h2h-side h2h-side--united">
+          <span class="h2h-crest"><img src={TEAMS.united.logo} alt="" /></span>
+          <div>
+            <strong>{summary.unitedWins}</strong>
+            <span>United wins</span>
+          </div>
+        </div>
+      </div>
+      <div class="h2h-foot">
+        <div class="h2h-goals">
+          <span>Goals · City – United</span>
+          <strong>{summary.cityGoals} <i>–</i> {summary.unitedGoals}</strong>
+        </div>
+        <div class="h2h-goals h2h-goals--right">
+          <span>Goals per meeting</span>
+          <strong>{goalsPerGame}</strong>
+        </div>
+      </div>
+      <p class="next-h2h-note">
+        Archive figures cover every Manchester derby from the start of 2010–11 through 13 September 2026. The
+        all-time competitive record is separate: Manchester United lead City 81–63 with 55 draws up to
+        13 September 2026.
+      </p>
+    </section>
+
+    <article class="article-card next-derby-article">
+      <div class="prose">
+        <p class="article-meta">Updated {lastUpdatedLabel} · Fixture and archive data from the site feed</p>
+
+        <h2>Next Manchester derby at a glance</h2>
+        <div class="facts-scroll">
+          <table class="facts-table">
+            <tbody>
+              <tr>
+                <th scope="row">Fixture</th>
+                <td>{nextHome} vs {nextAway}</td>
+              </tr>
+              <tr>
+                <th scope="row">Date</th>
+                <td>{nextDateLong} ({nextDateShort})</td>
+              </tr>
+              <tr>
+                <th scope="row">Kick-off</th>
+                <td>{nextTimeUtc} UTC — shown in your local time zone at the top of this page</td>
+              </tr>
+              <tr>
+                <th scope="row">Venue</th>
+                <td>{nextVenue}, Manchester</td>
+              </tr>
+              <tr>
+                <th scope="row">Competition</th>
+                <td>{nextCompetition} · {nextRound} · 2026/27 season</td>
+              </tr>
+              <tr>
+                <th scope="row">Archive head-to-head (2010–2026)</th>
+                <td>{summary.total} meetings: City {summary.cityWins} wins, {summary.draws} draws, United {summary.unitedWins} wins · goals {summary.cityGoals}–{summary.unitedGoals}</td>
+              </tr>
+              <tr>
+                <th scope="row">All-time competitive record (to 13 Sep 2026)</th>
+                <td>199 meetings: United 81 wins, City 63 wins, 55 draws</td>
+              </tr>
+              <tr>
+                <th scope="row">Last derby</th>
+                <td>{lastMeeting ? `${scoreLabel(lastMeeting)} at ${venueOf(lastMeeting)} on ${dateLong(lastMeeting)} (${lastMeeting.league})` : '—'}</td>
+              </tr>
+              <tr>
+                <th scope="row">Managers (2026/27)</th>
+                <td>Manchester City: {cityManager} · Manchester United: {unitedManager}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Next Manchester derby: date, time and venue</h2>
+        <p>
+          The next meeting between Manchester City and Manchester United is scheduled for
+          <strong>{nextDateLong}</strong> at <strong>{nextVenue}</strong>. The fixture is listed as
+          <strong>{nextCompetition}</strong>, {nextRound.toLowerCase()}, with kick-off set for {nextTimeUtc} UTC.
+          This is the return league derby of the 2026/27 campaign: City won the earlier meeting 1–0 at Old
+          Trafford on 13 September 2026, so United will be looking to answer at the Etihad.
+        </p>
+        <p>
+          For supporters planning around the match, kick-off times can be adjusted for television or cup
+          scheduling. The date and time on this page come from the fixture feed and will update if the match is
+          moved. For the full match page, including venue details and line-ups when they are released, open the
+          <a href={nextDerby ? `/match/${nextDerby.match_id}/` : '/'}>City vs United match page</a>.
+        </p>
+
+        <h2>Head-to-head record: City vs United</h2>
+        <p>
+          In our archive, which runs from the 2010–11 season through 13 September 2026, Manchester City and
+          Manchester United have met <strong>{summary.total} times</strong>. City have won
+          <strong>{summary.cityWins}</strong>, United have won <strong>{summary.unitedWins}</strong>, and
+          <strong>{summary.draws}</strong> matches have been drawn. City lead the archive goal count
+          <strong>{summary.cityGoals}–{summary.unitedGoals}</strong>, with {goalTotal} goals scored at an average
+          of {goalsPerGame} per derby.
+        </p>
+        <p>
+          That modern record sits inside a much longer rivalry. Across all competitive meetings up to
+          13 September 2026, United lead the all-time series 81 wins to 63, with 55 draws. The difference is
+          explained by the date range: the archive starts in 2010–11, while the all-time head-to-head reaches back
+          to the first meeting in 1881. Both figures are useful — the archive shows the modern balance of power,
+          while the all-time count captures the full history.
+        </p>
+        <div class="fact-grid">
+          <div class="fact">
+            <span class="fact-value">{summary.total}</span>
+            <span class="fact-label">Archive derbies</span>
+          </div>
+          <div class="fact fact--city">
+            <span class="fact-value">{summary.cityWins}</span>
+            <span class="fact-label">Manchester City wins</span>
+          </div>
+          <div class="fact fact--united">
+            <span class="fact-value">{summary.unitedWins}</span>
+            <span class="fact-label">Manchester United wins</span>
+          </div>
+          <div class="fact">
+            <span class="fact-value">{summary.draws}</span>
+            <span class="fact-label">Draws</span>
+          </div>
+          <div class="fact fact--city">
+            <span class="fact-value">{summary.cityGoals}</span>
+            <span class="fact-label">City goals</span>
+          </div>
+          <div class="fact fact--united">
+            <span class="fact-value">{summary.unitedGoals}</span>
+            <span class="fact-label">United goals</span>
+          </div>
+        </div>
+
+        <h2>Head-to-head record by venue</h2>
+        <p>
+          Derby results have looked different depending on whose ground the match has been played at. In the
+          archive, City have won {venueRows[0].cityWins} of the {venueRows[0].matches} matches played at the
+          Etihad Stadium, while at Old Trafford they have won {venueRows[1].cityWins} of {venueRows[1].matches}
+          and United have won {venueRows[1].unitedWins}. The Wembley meetings include FA Cup finals and
+          Community Shield matches. Where the source leaves the venue blank, the match is grouped under the home
+          club’s stadium.
+        </p>
+        <div class="stats-scroll">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">Venue</th>
+                <th scope="col">Matches</th>
+                <th scope="col">City wins</th>
+                <th scope="col">Draws</th>
+                <th scope="col">United wins</th>
+                <th scope="col">City goals</th>
+                <th scope="col">United goals</th>
+              </tr>
+            </thead>
+            <tbody>
+              {venueRows.filter((row) => row.matches > 0).map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.matches}</td>
+                  <td class="stats-city">{row.cityWins}</td>
+                  <td>{row.draws}</td>
+                  <td class="stats-united">{row.unitedWins}</td>
+                  <td class="stats-city">{row.cityGoals}</td>
+                  <td class="stats-united">{row.unitedGoals}</td>
+                </tr>
+              ))}
+              <tr class="stats-total">
+                <th scope="row">Archive total</th>
+                <td>{summary.total}</td>
+                <td class="stats-city">{summary.cityWins}</td>
+                <td>{summary.draws}</td>
+                <td class="stats-united">{summary.unitedWins}</td>
+                <td class="stats-city">{summary.cityGoals}</td>
+                <td class="stats-united">{summary.unitedGoals}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="stats-note">
+          Etihad Stadium figures include the club’s former City of Manchester Stadium home. Matches with a blank
+          venue in the source are grouped under the home club’s stadium.
+        </p>
+
+        <h2>Recent Manchester derby meetings</h2>
+        <p>
+          The last five derbies in the archive have been tight and competitive: City’s record reads
+          <strong>{cityForm}</strong> from most recent to oldest, while United’s corresponding record is
+          <strong>{unitedForm}</strong>. The most recent meeting — {lastMeeting ? scoreLabel(lastMeeting) : '—'} on
+          {lastMeeting ? dateLong(lastMeeting) : '—'} — went City’s way at Old Trafford. City have also won the
+          biggest recent home derby in the archive, the 6–3 victory at the Etihad in October 2022, while United
+          have shown they can win at both grounds.
+        </p>
+        <div class="next-meetings" aria-label="Recent Manchester derby results">
+          {recentMeetings.map((match) => {
+            const outcome = cityOutcome(match);
+            const outcomeLabel = outcome === 'W' ? 'City win' : outcome === 'L' ? 'United win' : 'Draw';
+            const homeKey = teamKey(match.home.team_id);
+            const awayKey = teamKey(match.away.team_id);
+            const homeScore = Number(match.home.score) || 0;
+            const awayScore = Number(match.away.score) || 0;
+            return (
+              <a class="match-row next-meeting-row" href={`/match/${match.match_id}/`}>
+                <div class="match-date">
+                  <strong>{formatDate(match.kickoff_utc, 'shortDate', 'UTC')}</strong>
+                  <span>{formatDate(match.kickoff_utc, 'year', 'UTC')} · {seasonOf(match.kickoff_utc)}</span>
+                </div>
+                <div class="match-teams">
+                  <div class={`match-team${homeKey ? ` match-team--${homeKey}` : ''}${homeScore > awayScore ? ' is-winner' : ''}`}>
+                    <img src={match.home.logo} alt="" loading="lazy" />
+                    <span>{shortName(match.home)}</span>
+                  </div>
+                  <div class="match-score">
+                    {homeScore} – {awayScore}
+                    <small>FT</small>
+                  </div>
+                  <div class={`match-team match-team--away${awayKey ? ` match-team--${awayKey}` : ''}${awayScore > homeScore ? ' is-winner' : ''}`}>
+                    <img src={match.away.logo} alt="" loading="lazy" />
+                    <span>{shortName(match.away)}</span>
+                  </div>
+                </div>
+                <div class="match-meta">
+                  <span class={`pill pill--result pill--result-${outcome}`}>{outcomeLabel}</span>
+                  <span class="pill">
+                    {match.league}{match.round ? ` · ${roundLabel(match.round)}` : ''}
+                  </span>
+                  <span class="venue">{venueOf(match)}</span>
+                </div>
+                
+              </a>
+            );
+          })}
+        </div>
+
+        <h2>Managers and the current derby picture</h2>
+        <p>
+          The current 2026/27 squad listings have <strong>{cityManager}</strong> as Manchester City’s head coach
+          and <strong>{unitedManager}</strong> at Manchester United. Both clubs have named full first-team squads
+          on our club pages — {getSquad('city').groups.reduce((total, group) => total + group.players.length, 0)} players
+          for City and {getSquad('united').groups.reduce((total, group) => total + group.players.length, 0)} for United —
+          with player photos, ages and national teams from FotMob.
+        </p>
+        <div class="boss-grid">
+          <a class="boss-card boss-card--city" href="/man-city/">
+            {cityCoach && <img src={cityCoach.image} alt={cityManager} width="56" height="56" loading="lazy" />}
+            <span>
+              <small>Manchester City head coach</small>
+              <strong>{cityManager}</strong>
+              <em>{cityCoach?.country || 'Manager'}</em>
+            </span>
+            
+          </a>
+          <a class="boss-card boss-card--united" href="/man-united/">
+            {unitedCoach && <img src={unitedCoach.image} alt={unitedManager} width="56" height="56" loading="lazy" />}
+            <span>
+              <small>Manchester United head coach</small>
+              <strong>{unitedManager}</strong>
+              <em>{unitedCoach?.country || 'Manager'}</em>
+            </span>
+            
+          </a>
+        </div>
+        <p>
+          Form in the derby itself is only one guide to what might happen next. The last five league and cup
+          meetings have produced wins for both sides and a draw, and the Etihad Stadium record in the archive is
+          remarkably even at {etihadRow.cityWins} City wins, {etihadRow.unitedWins} United wins and
+          {etihadRow.draws} draws. That balance makes the 20 March 2027 meeting hard to call from history alone.
+        </p>
+
+        <h2>How to watch and get tickets</h2>
+        <p>
+          Tickets for the next Manchester derby are sold by Manchester City and Manchester United through their
+          official ticketing channels. Sale dates, membership requirements and eligibility rules are set by the
+          clubs, so check their official websites before buying and avoid unofficial sellers. This site does not
+          sell tickets.
+        </p>
+        <p>
+          Broadcast details are also confirmed closer to the match and differ by country. The official Premier
+          League and club websites will list the confirmed television and streaming coverage where you are.
+          Manchester Derby is an independent fan site and does not provide streams, broadcast links or ticket
+          resale.
+        </p>
+
+        <h2 id="faq">Frequently asked questions about the next Manchester derby</h2>
+        <p>
+          These are the questions supporters ask most often about the next City vs United fixture, the
+          head-to-head record and following the match. The answers are also marked up as FAQ structured data so
+          search engines can read them directly.
+        </p>
+        <div class="faq-list">
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="article-cta">
+          <p>
+            Follow the next derby from the fixture list to the final whistle: open the match page, browse both
+            club hubs, or check every past result in the archive.
+          </p>
+          <div class="article-cta-links">
+            {nextDerby && <a class="btn" href={`/match/${nextDerby.match_id}/`}>Match details</a>}
+            <a class="btn btn--ghost" href="/man-city/">Manchester City</a>
+            <a class="btn btn--ghost" href="/man-united/">Manchester United</a>
+            <a class="btn btn--ghost" href="/">Derby history</a>
+            <a class="btn btn--ghost" href="/past-matches/">All past matches</a>
+            <a class="btn btn--ghost" href="/history/">The derby story</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Layout>

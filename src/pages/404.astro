@@ -1,0 +1,21 @@
+---
+
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+---
+
+<Layout title={`Page Not Found | ${config.site.name}`} description="The page you are looking for could not be found.">
+  <div class="page-container">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Page Not Found' }]} />
+    <div class="not-found">
+      <div class="empty-state">
+        <strong>Page not found</strong>
+        The match or page you are looking for is not in the archive.
+        <div style={{ marginTop: 16 }}>
+          <a class="back-link" href="/"> Back to derby history</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

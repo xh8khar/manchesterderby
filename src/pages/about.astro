@@ -1,0 +1,60 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+
+const title = `About Manchester Derby | ${config.site.name}`;
+const description = 'About Manchester Derby — an independent fan resource covering every Manchester City vs Manchester United derby, both clubs\' match archives, and upcoming fixtures.';
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'About Us' }]} />
+    <article class="article-card">
+      <header class="article-hero">
+        <p class="eyebrow">About the site</p>
+        <h1>About <span class="grad-text">Manchester Derby</span></h1>
+        <p class="article-lead">
+          Manchester Derby is an independent, fan-made reference site for one of football's great rivalries. We
+          bring together every competitive meeting between Manchester City and Manchester United, the full match
+          archives for both clubs, and their upcoming fixtures in one clean, fast place.
+        </p>
+      </header>
+      <div class="prose">
+        <h2>What we cover</h2>
+        <ul>
+          <li><strong>Derby history</strong> — every City vs United match in our archive, with dates, competitions, venues, scores, line-ups, form, and head-to-head records.</li>
+          <li><strong>Manchester City</strong> — the club's upcoming fixtures alongside all of its finished matches.</li>
+          <li><strong>Manchester United</strong> — the same for United, including their next derby.</li>
+          <li><strong>Past matches</strong> — every finished match in the archive, searchable by team, competition, and season.</li>
+          <li><strong>The derby story</strong> — a long-form history of the rivalry, from 1881 to the present day.</li>
+        </ul>
+
+        <h2>Where the data comes from</h2>
+        <p>
+          Match information is pulled from a public JSON data feed maintained alongside this project and updated as
+          fixtures are played. Kick-off times are shown in your device's local time zone, while competition names,
+          line-ups, and managers are kept as provided by the source data. When a field is not available yet — for
+          example, line-ups for a match still weeks away — the page says so rather than guessing.
+        </p>
+
+        <h2>Independence</h2>
+        <p>
+          This is a fan resource. Manchester Derby is not affiliated with, endorsed by, or connected to Manchester
+          City Football Club, Manchester United Football Club, the Premier League, The Football Association, or any
+          competition organiser. Club names, badges, and competition logos are the property of their respective
+          owners and are shown for identification and informational purposes.
+        </p>
+
+        <h2>Accuracy and corrections</h2>
+        <p>
+          We work hard to keep scores, dates, and records accurate, but historical archives and data feeds can
+          contain mistakes. If you spot an error, please tell us through our <a href="/contact/">contact page</a> and
+          we will review it. You can read more about how we handle data and advertising in our
+          <a href="/privacy-policy/">privacy policy</a> and <a href="/terms/">terms and disclaimer</a>.
+        </p>
+      </div>
+    </article>
+  </div>
+</Layout>

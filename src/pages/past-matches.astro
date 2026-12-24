@@ -1,0 +1,60 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PastMatchesExplorer from '../components/PastMatchesExplorer';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+import { isDerby } from '../lib/derby';
+import { seasonOf } from '../lib/format';
+import { getPastMatches } from '../lib/server-data';
+
+const matches = await getPastMatches();
+const derbyCount = matches.filter(isDerby).length;
+const seasonCount = new Set(matches.map((m) => seasonOf(m.kickoff_utc))).size;
+const goalCount = matches.reduce(
+  (sum, m) => sum + (Number(m.home.score) || 0) + (Number(m.away.score) || 0),
+  0
+);
+
+const title = `Past Matches — Man City, Man United & Derby Results | ${config.site.name}`;
+const description = 'All finished Manchester City, Manchester United, and Manchester derby matches with scores, competitions, seasons, and venues.';
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Past Matches' }]} />
+    <header class="page-hero">
+      <p class="kicker">The full archive</p>
+      <h1>Past <span class="grad-text">Matches</span></h1>
+      <p class="page-hero-sub">
+        Every finished Manchester City, Manchester United, and Manchester derby match in the archive — filter by
+        team, competition, or season and open any result for the full match report.
+      </p>
+      <div class="page-hero-stats">
+        <div><strong>{matches.length}</strong><span>Matches</span></div>
+        <div><strong>{derbyCount}</strong><span>Derbies</span></div>
+        <div><strong>{seasonCount}</strong><span>Seasons</span></div>
+        <div><strong>{goalCount}</strong><span>Goals</span></div>
+      </div>
+    </header>
+    <section class="view past-page" aria-label="All past matches">
+      <PastMatchesExplorer initialMatches={matches} client:load />
+    </section>
+    <section class="page-note" aria-labelledby="past-note-title">
+      <h2 id="past-note-title">What is in the past matches archive?</h2>
+      <p>
+        The archive currently contains {matches.length} finished matches involving Manchester City or Manchester
+        United, running from the 2010–11 season through the 2026–27 campaign. Alongside Premier League fixtures,
+        it includes Champions League ties, FA Cup and EFL Cup matches, Community Shield games, and the two
+        clubs' meetings with each other — every Manchester derby in the period is included.
+      </p>
+      <p>
+        Results can be filtered by team, competition, and season, making it easy to look back at a particular
+        campaign or compare the two clubs side by side. Each row links to a full match page with score, venue,
+        managers, referee, attendance, form, and line-ups where available. For just the City vs United fixtures,
+        head to <a href="/">Derby History</a>; for written features, try our
+        <a href="/articles/">guides and stories</a>.
+      </p>
+    </section>
+  </div>
+</Layout>

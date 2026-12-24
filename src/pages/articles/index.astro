@@ -1,0 +1,38 @@
+---
+
+import ArticleGrid from '../../components/ArticleGrid.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Layout from '../../layouts/Layout.astro';
+import { config } from '../../config';
+import { ARTICLES } from '../../lib/articles';
+
+const title = `Manchester Derby Guides & Stories | ${config.site.name}`;
+const description = 'In-depth guides and stories about the Manchester derby: classic matches, records, shared players, stadiums, and a first-timer\'s guide to City vs United.';
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Guides & Stories' }]} />
+    <header class="page-hero">
+      <p class="kicker">Long reads</p>
+      <h1>Guides &amp; <span class="grad-text">Stories</span></h1>
+      <p class="page-hero-sub">
+        {ARTICLES.length} original features on the rivalry — from the matches and records to the people,
+        stadiums, and culture behind City vs United.
+      </p>
+    </header>
+    <section class="stories-list" aria-label="All guides and stories">
+      <ArticleGrid />
+    </section>
+    <section class="home-story" aria-labelledby="articles-history-link">
+      <p class="kicker">The full story</p>
+      <h2 id="articles-history-link">Looking for the full rivalry history?</h2>
+      <p>
+        Our main history article covers the whole story from 1881 to the present, with every era, record, and
+        tradition explained in one place.
+      </p>
+      <a class="btn" href="/history/">Read the Manchester derby history </a>
+    </section>
+  </div>
+</Layout>

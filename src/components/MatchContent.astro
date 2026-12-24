@@ -1,0 +1,150 @@
+---
+import { isDerby, scoreline, shortName } from '../lib/derby';
+import { formatDate, venueOf } from '../lib/format';
+import type { MatchFaq } from '../lib/match-faqs';
+import type { Match } from '../lib/types';
+import type { DerbySummary } from '../lib/derby';
+
+interface Props {
+  match: Match;
+  summary?: DerbySummary | null;
+  faqs: MatchFaq[];
+}
+
+const { match, summary = null, faqs } = Astro.props;
+const finished = String(match.status || '').toUpperCase() === 'FINISHED';
+const { home, away } = scoreline(match);
+const venue = venueOf(match);
+const dateLong = formatDate(match.kickoff_utc, 'longDate', 'UTC');
+const competition = `${match.league}${match.round ? ` · ${/^\d+$/.test(match.round) ? `Matchday ${match.round}` : `${match.round.charAt(0).toUpperCase()}${match.round.slice(1)}`}` : ''}`;
+const derby = isDerby(match);
+const lineups = match.lineups || {};
+const homeMissing = lineups.home_missing_players ?? [];
+const awayMissing = lineups.away_missing_players ?? [];
+const potm = match.player_of_the_match;
+const hasStarting = (lineups.home_players?.length ?? 0) > 0 || (lineups.away_players?.length ?? 0) > 0;
+
+const headline = finished
+  ? `${shortName(match.home)} ${home}–${away} ${shortName(match.away)} — Match Summary & FAQs`
+  : `${match.home.name} vs ${match.away.name} — Preview, Team News & FAQs`;
+const scoreLabel = `${match.home.name} ${home}–${away} ${match.away.name}`;
+const form = match.pregame_form || {};
+---
+
+<article class="article-card match-story" aria-labelledby="match-story-title">
+  <div class="prose">
+    <p class="article-meta">
+      {finished ? 'Match report' : 'Match preview'} · {competition} · Updated {formatDate(new Date().toISOString(), 'longDate', 'UTC')}
+    </p>
+    <h2 id="match-story-title">{headline}</h2>
+    {finished ? (
+      <p>
+        <strong>{scoreLabel}</strong> at {venue} on {dateLong} in the {competition} for the season. This page brings
+        together the final score, match information, line-ups where available, player of the match and the key
+        questions supporters ask about the fixture.
+      </p>
+    ) : (
+      <p>
+        <strong>{match.home.name}</strong> host <strong>{match.away.name}</strong> at {venue} on {dateLong} in the
+        {competition}. This preview brings together the kick-off time, venue, managers, head-to-head record, team
+        news and the questions supporters ask before the match.
+      </p>
+    )}
+
+    {derby && summary && (
+      <>
+        <h2>Head-to-head record</h2>
+        <p>
+          In the Manchester Derby archive from 2010–11 onwards, City and United have met <strong>{summary.total}</strong>
+          times: Manchester City have won <strong>{summary.cityWins}</strong>, Manchester United have won
+          <strong>{summary.unitedWins}</strong>, and <strong>{summary.draws}</strong> matches have been drawn. City
+          lead the archive goals <strong>{summary.cityGoals}–{summary.unitedGoals}</strong>. The all-time competitive
+          record to 13 September 2026 is United 81 wins, City 63 wins and 55 draws. Full head-to-head tables, venue
+          splits and recent derby results are on the <a href="/next-derby/">next Manchester derby page</a>.
+        </p>
+      </>
+    )}
+
+    {finished && (
+      <>
+        <h2>Match details</h2>
+        <p>
+          {match.home_manager && match.away_manager
+            ? `${match.home_manager} took charge of ${match.home.name} and ${match.away_manager} managed ${match.away.name}. `
+            : ''}
+          {match.referee ? `The referee was ${match.referee}. ` : ''}
+          {match.attendance
+            ? `Attendance was ${Number(match.attendance).toLocaleString('en-US')}`
+            : ''}
+          {match.attendance && match.stadium_capacity
+            ? ` in a stadium with a listed capacity of ${Number(match.stadium_capacity).toLocaleString('en-US')}.`
+            : match.attendance
+              ? '.'
+              : ''}
+        </p>
+        {potm?.name && (
+          <p>
+            <strong>{potm.name}</strong>{potm.team ? ` (${potm.team})` : ''} was named player of the match
+            {potm.rating ? ` with a rating of ${potm.rating}` : ''}{potm.minutes_played ? ` after playing ${potm.minutes_played} minutes` : ''}.
+          </p>
+        )}
+        {(form.home || form.away) && (
+          <p>
+            {form.home ? `${shortName(match.home)} came into the fixture with form ${form.home}` : `${shortName(match.home)} form was not listed`}
+            {form.away ? `, while ${shortName(match.away)} had form ${form.away}.` : `, and ${shortName(match.away)} form was not listed.`}
+          </p>
+        )}
+        {hasStarting && (
+          <p>
+            Starting line-ups, substitutes, formations and unavailable players in the match data are listed above under
+            Line-ups.
+          </p>
+        )}
+      </>
+    )}
+
+    {!finished && (
+      <>
+        <h2>Team news and what to expect</h2>
+        <p>
+          Official starting line-ups have not been confirmed yet and are usually published about an hour before
+          kick-off; this page updates with squads and availability as the data becomes available.
+          {homeMissing.length > 0 || awayMissing.length > 0
+            ? ` The data feed currently lists ${[
+                homeMissing.length > 0 ? `${homeMissing.length} unavailable player${homeMissing.length === 1 ? '' : 's'} for ${shortName(match.home)}` : '',
+                awayMissing.length > 0 ? `${awayMissing.length} unavailable player${awayMissing.length === 1 ? '' : 's'} for ${shortName(match.away)}` : ''
+              ].filter(Boolean).join(' and ')}.`
+            : ''}
+        </p>
+        <p>
+          Tickets are sold by the clubs through their official ticketing channels, and broadcast or streaming details
+          are confirmed closer to kick-off and vary by country. Check official club and competition websites for
+          tickets and coverage in your region.
+        </p>
+      </>
+    )}
+
+    <h2 id="match-faqs">Frequently asked questions about this match</h2>
+    <div class="faq-list">
+      {faqs.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="article-cta">
+      <p>
+        Explore more from Manchester Derby: every result in the archive, both club hubs and the next derby preview.
+      </p>
+      <div class="article-cta-links">
+        <a class="btn" href="/next-derby/">Next derby preview </a>
+        <a class="btn btn--ghost" href="/man-city/">Manchester City</a>
+        <a class="btn btn--ghost" href="/man-united/">Manchester United</a>
+        <a class="btn btn--ghost" href="/past-matches/">All past matches</a>
+        <a class="btn btn--ghost" href="/">Derby history</a>
+      </div>
+    </div>
+  </div>
+</article>

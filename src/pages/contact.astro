@@ -1,0 +1,47 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+
+const title = `Contact | ${config.site.name}`;
+const description = 'Get in touch with Manchester Derby about corrections, feedback, advertising, or general questions.';
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Contact' }]} />
+    <article class="article-card">
+      <header class="article-hero">
+        <p class="eyebrow">Get in touch</p>
+        <h1>Contact <span class="grad-text">Us</span></h1>
+        <p class="article-lead">
+          Questions, corrections, feedback, or business enquiries are always welcome. We read every message and
+          usually reply within a couple of working days.
+        </p>
+      </header>
+      <div class="prose">
+        <h2>Email</h2>
+        <p>
+          The best way to reach us is by email at
+          <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.
+        </p>
+
+        <h2>What to include</h2>
+        <ul>
+          <li><strong>Match corrections:</strong> please include the match date, both teams, and the field you believe is wrong so we can check the source data quickly.</li>
+          <li><strong>Data or fixture questions:</strong> mention which page you were looking at and, if possible, a link to the match page.</li>
+          <li><strong>Advertising and partnerships:</strong> put “Advertising” in the subject line so your message reaches the right place.</li>
+          <li><strong>Copyright concerns:</strong> if you believe content on the site infringes your rights, describe the item and its page URL and we will look into it promptly.</li>
+        </ul>
+
+        <h2>Before you write</h2>
+        <p>
+          For common questions about the rivalry, our <a href="/history/">Manchester derby history article</a>
+          answers many of them, including the all-time head-to-head record, the biggest wins, and the players who
+          have represented both clubs.
+        </p>
+      </div>
+    </article>
+  </div>
+</Layout>

@@ -1,0 +1,245 @@
+{
+  "source": "https://www.fotmob.com/teams/10260/squad",
+  "teamId": 10260,
+  "teamName": "Manchester United",
+  "season": "2026/27",
+  "coach": {
+    "id": 37915,
+    "name": "Mauricio Pochettino",
+    "age": 54,
+    "country": "Argentina",
+    "image": "https://images.fotmob.com/image_resources/playerimages/37915.png"
+  },
+  "groups": [
+    {
+      "key": "keepers",
+      "players": [
+        {
+          "id": 1178602,
+          "name": "Senne Lammens",
+          "age": 24,
+          "country": "Belgium",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1178602.png"
+        },
+        {
+          "id": 163604,
+          "name": "Karl Darlow",
+          "age": 36,
+          "country": "Wales",
+          "image": "https://images.fotmob.com/image_resources/playerimages/163604.png"
+        },
+        {
+          "id": 24155,
+          "name": "Tom Heaton",
+          "age": 40,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/24155.png"
+        },
+        {
+          "id": 1367699,
+          "name": "Dermot Mee",
+          "age": 24,
+          "country": "Northern Ireland",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1367699.png"
+        }
+      ]
+    },
+    {
+      "key": "defenders",
+      "players": [
+        {
+          "id": 751550,
+          "name": "Diogo Dalot",
+          "age": 27,
+          "country": "Portugal",
+          "image": "https://images.fotmob.com/image_resources/playerimages/751550.png"
+        },
+        {
+          "id": 775539,
+          "name": "Noussair Mazraoui",
+          "age": 29,
+          "country": "Morocco",
+          "image": "https://images.fotmob.com/image_resources/playerimages/775539.png"
+        },
+        {
+          "id": 769895,
+          "name": "Matthijs de Ligt",
+          "age": 27,
+          "country": "Netherlands",
+          "image": "https://images.fotmob.com/image_resources/playerimages/769895.png"
+        },
+        {
+          "id": 255610,
+          "name": "Harry Maguire",
+          "age": 33,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/255610.png"
+        },
+        {
+          "id": 847983,
+          "name": "Lisandro Martínez",
+          "age": 28,
+          "country": "Argentina",
+          "image": "https://images.fotmob.com/image_resources/playerimages/847983.png"
+        },
+        {
+          "id": 1358581,
+          "name": "Leny Yoro",
+          "age": 21,
+          "country": "France",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1358581.png"
+        },
+        {
+          "id": 362694,
+          "name": "Luke Shaw",
+          "age": 31,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/362694.png"
+        },
+        {
+          "id": 1559639,
+          "name": "Ayden Heaven",
+          "age": 20,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1559639.png"
+        },
+        {
+          "id": 1430832,
+          "name": "Harry Amass",
+          "age": 19,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1430832.png"
+        }
+      ]
+    },
+    {
+      "key": "midfielders",
+      "players": [
+        {
+          "id": 750032,
+          "name": "Mason Mount",
+          "age": 27,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/750032.png"
+        },
+        {
+          "id": 422685,
+          "name": "Bruno Fernandes",
+          "age": 32,
+          "country": "Portugal",
+          "image": "https://images.fotmob.com/image_resources/playerimages/422685.png"
+        },
+        {
+          "id": 1372921,
+          "name": "Andrey Santos",
+          "age": 22,
+          "country": "Brazil",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1372921.png"
+        },
+        {
+          "id": 465960,
+          "name": "Youri Tielemans",
+          "age": 29,
+          "country": "Belgium",
+          "image": "https://images.fotmob.com/image_resources/playerimages/465960.png"
+        },
+        {
+          "id": 1352713,
+          "name": "Carlos Baleba",
+          "age": 22,
+          "country": "Cameroon",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1352713.png"
+        },
+        {
+          "id": 1035614,
+          "name": "Manuel Ugarte",
+          "age": 25,
+          "country": "Uruguay",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1035614.png"
+        },
+        {
+          "id": 1292810,
+          "name": "Kobbie Mainoo",
+          "age": 21,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1292810.png"
+        },
+        {
+          "id": 1575707,
+          "name": "Jack Fletcher",
+          "age": 19,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1575707.png"
+        },
+        {
+          "id": 1676985,
+          "name": "Tyler Fletcher",
+          "age": 19,
+          "country": "Scotland",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1676985.png"
+        }
+      ]
+    },
+    {
+      "key": "attackers",
+      "players": [
+        {
+          "id": 696365,
+          "name": "Marcus Rashford",
+          "age": 29,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/696365.png"
+        },
+        {
+          "id": 863098,
+          "name": "Matheus Cunha",
+          "age": 27,
+          "country": "Brazil",
+          "image": "https://images.fotmob.com/image_resources/playerimages/863098.png"
+        },
+        {
+          "id": 950830,
+          "name": "Joshua Zirkzee",
+          "age": 25,
+          "country": "Netherlands",
+          "image": "https://images.fotmob.com/image_resources/playerimages/950830.png"
+        },
+        {
+          "id": 1526560,
+          "name": "Patrick Dorgu",
+          "age": 22,
+          "country": "Denmark",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1526560.png"
+        },
+        {
+          "id": 1070052,
+          "name": "Amad Diallo",
+          "age": 24,
+          "country": "Ivory Coast",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1070052.png"
+        },
+        {
+          "id": 923312,
+          "name": "Bryan Mbeumo",
+          "age": 27,
+          "country": "Cameroon",
+          "image": "https://images.fotmob.com/image_resources/playerimages/923312.png"
+        },
+        {
+          "id": 1073977,
+          "name": "Benjamin Šeško",
+          "age": 23,
+          "country": "Slovenia",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1073977.png"
+        },
+        {
+          "id": 1436260,
+          "name": "Shea Lacey",
+          "age": 19,
+          "country": "England",
+          "image": "https://images.fotmob.com/image_resources/playerimages/1436260.png"
+        }
+      ]
+    }
+  ]
+}

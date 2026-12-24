@@ -1,0 +1,111 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+
+interface Faq {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  pageTitle?: string;
+  description: string;
+  eyebrow: string;
+  lead: string;
+  meta?: string;
+  canonical?: string;
+  published?: string;
+  updated?: string;
+  faqs?: Faq[];
+  related?: Array<{ href: string; label: string }>;
+}
+
+const {
+  title,
+  pageTitle,
+  description,
+  eyebrow,
+  lead,
+  meta,
+  canonical = new URL(Astro.url.pathname, config.site.url).toString(),
+  published = '2026-12-24',
+  updated = '2026-12-24',
+  faqs = [],
+  related = []
+} = Astro.props;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published,
+  dateModified: updated,
+  author: { '@type': 'Organization', name: config.site.name },
+  publisher: { '@type': 'Organization', name: config.site.name },
+  mainEntityOfPage: canonical
+};
+
+const faqLd = faqs.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+} : null;
+---
+
+<Layout title={pageTitle || `${title} | ${config.site.name}`} description={description} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={[
+      { href: '/', label: 'Derby History' },
+      { href: '/articles/', label: 'Guides & Stories' },
+      { label: title }
+    ]} />
+    <article class="article-card">
+      <header class="article-hero">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p class="article-lead">{lead}</p>
+        <div class="article-meta">
+          {meta && <span>{meta}</span>}
+          <span>Manchester Derby editorial</span>
+        </div>
+      </header>
+      <div class="prose">
+        <slot />
+
+        {related.length > 0 && (
+          <div class="article-cta">
+            <p>Keep exploring the Manchester derby:</p>
+            <div class="article-cta-links">
+              {related.map((link, index) => (
+                <a class={index === 0 ? 'btn' : 'btn btn--ghost'} href={link.href}>{link.label}</a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {faqs.length > 0 && (
+          <>
+            <h2>Frequently asked questions</h2>
+            <div class="faq-list">
+              {faqs.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </article>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+</Layout>

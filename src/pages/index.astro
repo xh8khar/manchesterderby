@@ -1,0 +1,171 @@
+---
+
+import ArticleGrid from '../components/ArticleGrid.astro';
+import DerbyHistory from '../components/DerbyHistory';
+import Hero from '../components/Hero';
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+import { TEAMS, type TeamKey } from '../lib/constants';
+import { computeSummary, outcomeForTeam } from '../lib/derby';
+import { getDerbies, getFixtures, getPastMatches, getUpcomingDerby } from '../lib/server-data';
+
+const derbies = await getDerbies();
+const summary = computeSummary(derbies);
+const nextDerby = await getUpcomingDerby();
+const pastMatches = await getPastMatches();
+
+const cityFixtures = await getFixtures('city');
+const unitedFixtures = await getFixtures('united');
+
+function recordFor(key: TeamKey) {
+  const id = TEAMS[key].id;
+  const matches = pastMatches.filter(
+    (m) => Number(m.home.team_id) === id || Number(m.away.team_id) === id
+  );
+  let wins = 0;
+  let draws = 0;
+  let losses = 0;
+  for (const match of matches) {
+    const outcome = outcomeForTeam(match, id);
+    if (outcome === 'W') wins += 1;
+    else if (outcome === 'D') draws += 1;
+    else losses += 1;
+  }
+  return { played: matches.length, wins, draws, losses };
+}
+
+const clubs = [
+  {
+    key: 'city' as const,
+    name: 'Manchester City',
+    nickname: 'The Sky Blues',
+    ground: 'Etihad Stadium',
+    upcoming: cityFixtures.length,
+    record: recordFor('city')
+  },
+  {
+    key: 'united' as const,
+    name: 'Manchester United',
+    nickname: 'The Red Devils',
+    ground: 'Old Trafford',
+    upcoming: unitedFixtures.length,
+    record: recordFor('united')
+  }
+];
+
+const title = `${config.site.name} — ${config.site.tagline}`;
+const description = config.site.description;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: config.site.name,
+  url: config.site.url,
+  description
+};
+---
+
+<Layout title={title} description={description}>
+  <Hero initialSummary={summary} initialNextDerby={nextDerby} client:load />
+
+  <section class="view archive" id="archive" aria-label="Derby history">
+    <DerbyHistory initialDerbies={derbies} client:load />
+  </section>
+
+  <section class="home-clubs" aria-labelledby="clubs-title">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Club hubs</p>
+        <h2 id="clubs-title">Follow both sides of Manchester</h2>
+        <p class="section-sub">
+          Upcoming fixtures and the full match archive for each club, with the next derby never far away.
+        </p>
+      </div>
+    </div>
+    <div class="club-grid">
+      {clubs.map((club) => (
+        <a class={`club-card club-card--${club.key}`} href={club.key === 'city' ? '/man-city/' : '/man-united/'}>
+          <div class="club-card-top">
+            <img src={TEAMS[club.key].logo} alt="" loading="lazy" />
+            <div>
+              <p class="kicker">{club.nickname}</p>
+              <h3>{club.name}</h3>
+              <span>{club.ground}</span>
+            </div>
+          </div>
+          <div class="club-card-stats">
+            <div>
+              <strong>{club.upcoming}</strong>
+              <span>Upcoming</span>
+            </div>
+            <div>
+              <strong>{club.record.wins}</strong>
+              <span>Wins</span>
+            </div>
+            <div>
+              <strong>{club.record.draws}</strong>
+              <span>Draws</span>
+            </div>
+            <div>
+              <strong>{club.record.losses}</strong>
+              <span>Losses</span>
+            </div>
+          </div>
+          <span class="club-card-link">
+            {club.key === 'city' ? 'City fixtures & results' : 'United fixtures & results'}
+            
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-story home-story--split" aria-labelledby="story-title">
+    <div class="story-copy">
+      <p class="kicker">The rivalry</p>
+      <h2 id="story-title">From 1881 to today: the story of the Manchester derby</h2>
+      <p>
+        St Mark's against Newton Heath on a November afternoon in 1881 could hardly have looked like the start of
+        one of world football's defining rivalries. More than 140 years and 199 competitive meetings later, City
+        and United have shared trophies, transfers, title races, and a city's bragging rights.
+      </p>
+      <p>
+        Our long-form history follows the rivalry from Victorian Manchester through the Denis Law back-heel, the
+        6–1 at Old Trafford, the 2023 FA Cup final and the treble, with records, shared players, managers, and the
+        fan culture that makes the fixture so personal.
+      </p>
+      <a class="btn" href="/history/">Read the full derby history </a>
+    </div>
+    <aside class="story-facts" aria-label="Derby facts">
+      <div class="story-fact">
+        <strong>1881</strong>
+        <span>First meeting</span>
+      </div>
+      <div class="story-fact">
+        <strong>199</strong>
+        <span>Competitive meetings</span>
+      </div>
+      <div class="story-fact">
+        <strong>4 miles</strong>
+        <span>Between the grounds</span>
+      </div>
+      <div class="story-fact">
+        <strong>106</strong>
+        <span>Major honours combined</span>
+      </div>
+      <blockquote class="story-quote">“More than ninety minutes.”</blockquote>
+    </aside>
+  </section>
+
+  <section class="home-guides" aria-labelledby="guides-title">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Long reads</p>
+        <h2 id="guides-title">Guides &amp; Stories</h2>
+        <p class="section-sub">Original features on the matches, records, people, and places behind City vs United.</p>
+      </div>
+      <a class="back-link" href="/articles/">All guides </a>
+    </div>
+    <ArticleGrid />
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Layout>
