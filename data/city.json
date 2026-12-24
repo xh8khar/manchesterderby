@@ -24,6 +24,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "St. James' Park",
       "venue_city": "Newcastle upon Tyne",
       "venue_country": "England",
@@ -48,12 +52,43 @@
       "lineups": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-2-3-1",
-        "home_players": ["Lukás Hornícek", "Lewis Miley", "Malick Thiaw", "Daniel Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"],
-        "away_players": ["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Enzo Fernández", "Elliot Anderson", "Iliman Ndiaye", "Rayan Cherki", "Jérémy Doku", "Erling Haaland"],
+        "home_players": [
+          "Lukás Hornícek",
+          "Lewis Miley",
+          "Malick Thiaw",
+          "Daniel Burn",
+          "Lewis Hall",
+          "Nico González",
+          "Jacob Ramsey",
+          "Jacob Murphy",
+          "Joelinton",
+          "Harvey Barnes",
+          "Matias Fernandez-Pardo"
+        ],
+        "away_players": [
+          "Gianluigi Donnarumma",
+          "Abdukodir Khusanov",
+          "Rúben Dias",
+          "Marc Guéhi",
+          "Joško Gvardiol",
+          "Enzo Fernández",
+          "Elliot Anderson",
+          "Iliman Ndiaye",
+          "Rayan Cherki",
+          "Jérémy Doku",
+          "Erling Haaland"
+        ],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Ewen Jaouen", "Amar Dedić", "Valentino Livramento", "Yoane Wissa"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Ewen Jaouen",
+          "Amar Dedić",
+          "Valentino Livramento",
+          "Yoane Wissa"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -97,6 +132,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Hill Dickinson Stadium",
       "venue_city": "Liverpool, Merseyside",
       "venue_country": "England",
@@ -125,8 +164,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Christian Nørgaard"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Christian Nørgaard"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -170,6 +213,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -198,8 +245,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Lucá Williams-Barnett", "Tosin Adarabioyo", "Sávio", "Mykhaylo Mudryk", "Xavi Simons", "Wilson Odobert"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Lucá Williams-Barnett",
+          "Tosin Adarabioyo",
+          "Sávio",
+          "Mykhaylo Mudryk",
+          "Xavi Simons",
+          "Wilson Odobert"
+        ]
       },
       "events": [],
       "stats": {},
@@ -243,6 +299,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Elland Road",
       "venue_city": "Leeds, West Yorkshire",
       "venue_country": "England",
@@ -271,8 +331,16 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Anton Stach", "Gabriel Gudmundsson", "Jean-Mattéo Bahoya", "Brenden Aaronson", "Mateo Joseph"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Anton Stach",
+          "Gabriel Gudmundsson",
+          "Jean-Mattéo Bahoya",
+          "Brenden Aaronson",
+          "Mateo Joseph"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -316,6 +384,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "St James Park",
       "venue_city": "Exeter, Devon",
       "venue_country": "England",
@@ -345,7 +417,9 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [],
-        "away_missing_players": ["Mateo Kovačić"]
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -369,7 +443,7 @@
       "match_id": 6907210,
       "league": "EFL Cup",
       "league_id": 938221,
-      "round": "1/2",
+      "round": "1",
       "kickoff_utc": "2027-01-12T20:00:00.000Z",
       "kickoff_jst": "13 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
@@ -389,6 +463,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Hill Dickinson Stadium",
       "venue_city": "Liverpool, Merseyside",
       "venue_country": "England",
@@ -417,8 +495,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Christian Nørgaard"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Christian Nørgaard"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -462,6 +544,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -490,8 +576,15 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Chris Wood", "James McAtee", "Nicolás Domínguez", "Nicolò Savona"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Chris Wood",
+          "James McAtee",
+          "Nicolás Domínguez",
+          "Nicolò Savona"
+        ]
       },
       "events": [],
       "stats": {},
@@ -535,6 +628,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Stade Bollaert-Delelis",
       "venue_city": "Lens",
       "venue_country": "France",
@@ -563,8 +660,13 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Odsonne Édouard", "Maik Nawrocki"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Odsonne Édouard",
+          "Maik Nawrocki"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -608,6 +710,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "American Express Stadium",
       "venue_city": "Falmer, East Sussex",
       "venue_country": "England",
@@ -636,8 +742,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Lewis Dunk", "Malick Junior Yalcouyé", "Zadok Yohanna", "Evan Ferguson", "Kaoru Mitoma", "Stefanos Tzimas"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Lewis Dunk",
+          "Malick Junior Yalcouyé",
+          "Zadok Yohanna",
+          "Evan Ferguson",
+          "Kaoru Mitoma",
+          "Stefanos Tzimas"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -681,6 +796,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -709,8 +828,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Nuno Santos"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Nuno Santos"
+        ]
       },
       "events": [],
       "stats": {},
@@ -754,6 +877,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -782,8 +909,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Bukayo Saka"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Bukayo Saka"
+        ]
       },
       "events": [],
       "stats": {},
@@ -807,7 +938,7 @@
       "match_id": 6907212,
       "league": "EFL Cup",
       "league_id": 938221,
-      "round": "1/2",
+      "round": "1",
       "kickoff_utc": "2027-02-04T20:00:00.000Z",
       "kickoff_jst": "05 FEB 2027, 05:00 AM",
       "status": "SCHEDULED",
@@ -827,6 +958,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -855,8 +990,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Christian Nørgaard"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Christian Nørgaard"
+        ]
       },
       "events": [],
       "stats": {},
@@ -900,6 +1039,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Craven Cottage",
       "venue_city": "London",
       "venue_country": "England",
@@ -928,8 +1071,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Joshua King", "Hugo Larsson", "Ryan Sessegnon", "Oscar Bobb", "Emile Smith Rowe", "Benjamin Lecomte"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Joshua King",
+          "Hugo Larsson",
+          "Ryan Sessegnon",
+          "Oscar Bobb",
+          "Emile Smith Rowe",
+          "Benjamin Lecomte"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -973,6 +1125,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Tottenham Hotspur Stadium",
       "venue_city": "London",
       "venue_country": "England",
@@ -1001,8 +1157,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Lucá Williams-Barnett", "Tosin Adarabioyo", "Sávio", "Mykhaylo Mudryk", "Xavi Simons", "Wilson Odobert"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Lucá Williams-Barnett",
+          "Tosin Adarabioyo",
+          "Sávio",
+          "Mykhaylo Mudryk",
+          "Xavi Simons",
+          "Wilson Odobert"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1046,6 +1211,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "Manchester",
       "venue_country": "England",
@@ -1074,8 +1243,15 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Amar Dedić", "Daniel Burn", "Valentino Livramento", "Ewen Jaouen"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Amar Dedić",
+          "Daniel Burn",
+          "Valentino Livramento",
+          "Ewen Jaouen"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1119,6 +1295,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "The MKM Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1147,8 +1327,18 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Oli McBurnie", "Ryan Giles", "Elliot Stroud", "Tim Iroegbunam", "Hidemasa Morita", "Matt Targett", "Eliot Matazo"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Oli McBurnie",
+          "Ryan Giles",
+          "Elliot Stroud",
+          "Tim Iroegbunam",
+          "Hidemasa Morita",
+          "Matt Targett",
+          "Eliot Matazo"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1192,6 +1382,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1220,8 +1414,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Christian Nørgaard"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Christian Nørgaard"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1265,6 +1463,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Coventry Building Society Arena",
       "venue_city": "",
       "venue_country": "",
@@ -1293,8 +1495,14 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Taiwo Awoniyi", "Josh Eccles", "Haji Wright"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Taiwo Awoniyi",
+          "Josh Eccles",
+          "Haji Wright"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1338,6 +1546,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1366,8 +1578,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Matthijs de Ligt", "Leny Yoro", "Lisandro Martínez", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Lisandro Martínez",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1411,6 +1632,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Vitality Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1439,8 +1664,14 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Juanlu Sánchez", "Alex Tóth", "Julián Araujo"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Juanlu Sánchez",
+          "Alex Tóth",
+          "Julián Araujo"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1484,6 +1715,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1512,8 +1747,20 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Ben Chilwell", "Jørgen Strand Larsen", "Jean-Philippe Mateta", "Cheick Oumar Doucouré", "Honest Ahanor", "Quinten Timber", "Tyrick Mitchell", "Ismaïla Sarr", "Chadi Riad"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Ben Chilwell",
+          "Jørgen Strand Larsen",
+          "Jean-Philippe Mateta",
+          "Cheick Oumar Doucouré",
+          "Honest Ahanor",
+          "Quinten Timber",
+          "Tyrick Mitchell",
+          "Ismaïla Sarr",
+          "Chadi Riad"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1557,6 +1804,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Stamford Bridge",
       "venue_city": "",
       "venue_country": "",
@@ -1585,8 +1836,15 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Emanuel Emegha", "Aaron Anselmino", "Jorrel Hato", "Reece James"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Emanuel Emegha",
+          "Aaron Anselmino",
+          "Jorrel Hato",
+          "Reece James"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1630,6 +1888,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1658,8 +1920,16 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Jannik Schuster", "Callum Wilson", "Aaron Hickey", "Nathan Collins", "Rico Henry"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Jannik Schuster",
+          "Callum Wilson",
+          "Aaron Hickey",
+          "Nathan Collins",
+          "Rico Henry"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1703,6 +1973,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1731,8 +2005,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Wataru Endo", "Virgil van Dijk", "Ryan Gravenberch", "Hugo Ekitiké", "Conor Bradley", "Giovanni Leoni"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Wataru Endo",
+          "Virgil van Dijk",
+          "Ryan Gravenberch",
+          "Hugo Ekitiké",
+          "Conor Bradley",
+          "Giovanni Leoni"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1776,6 +2059,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Portman Road",
       "venue_city": "",
       "venue_country": "",
@@ -1804,8 +2091,14 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Leif Davis", "Darnell Furlong", "Exequiel Palacios"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Leif Davis",
+          "Darnell Furlong",
+          "Exequiel Palacios"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1849,6 +2142,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Etihad Stadium",
       "venue_city": "",
       "venue_country": "",
@@ -1877,8 +2174,14 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Leon Goretzka", "Victor Nilsson Lindelöf", "Amadou Onana"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Leon Goretzka",
+          "Victor Nilsson Lindelöf",
+          "Amadou Onana"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1922,6 +2225,10 @@
         "score": 0
       },
       "score": "0 - 0",
+      "home_scorer": "",
+      "away_scorer": "",
+      "home_scorers": [],
+      "away_scorers": [],
       "venue": "Stadium of Light",
       "venue_city": "",
       "venue_country": "",
@@ -1950,8 +2257,19 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Brian Brobbey", "Alan Browne", "Wilson Isidor", "Chemsdine Talbi", "Enzo Le Fée", "Granit Xhaka", "Daniel Ballard", "Romaine Mundle"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Brian Brobbey",
+          "Alan Browne",
+          "Wilson Isidor",
+          "Chemsdine Talbi",
+          "Enzo Le Fée",
+          "Granit Xhaka",
+          "Daniel Ballard",
+          "Romaine Mundle"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
