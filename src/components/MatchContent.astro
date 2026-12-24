@@ -1,6 +1,7 @@
 ---
 import { isDerby, scoreline, shortName } from '../lib/derby';
 import { formatDate, venueOf } from '../lib/format';
+import { cardEvents, eventsFor, goalEvents, scorerMinuteText, scorersForSide, statGroups } from '../lib/match-data';
 import type { MatchFaq } from '../lib/match-faqs';
 import type { Match } from '../lib/types';
 import type { DerbySummary } from '../lib/derby';
@@ -23,6 +24,13 @@ const homeMissing = lineups.home_missing_players ?? [];
 const awayMissing = lineups.away_missing_players ?? [];
 const potm = match.player_of_the_match;
 const hasStarting = (lineups.home_players?.length ?? 0) > 0 || (lineups.away_players?.length ?? 0) > 0;
+const homeScorers = scorersForSide(match, 'home');
+const awayScorers = scorersForSide(match, 'away');
+const goals = goalEvents(match);
+const cards = cardEvents(match);
+const events = eventsFor(match);
+const stats = statGroups(match);
+const firstGroupStats = stats[0]?.rows.slice(0, 5) ?? [];
 
 const headline = finished
   ? `${shortName(match.home)} ${home}–${away} ${shortName(match.away)} — Match Summary & FAQs`
@@ -92,6 +100,34 @@ const form = match.pregame_form || {};
           <p>
             {form.home ? `${shortName(match.home)} came into the fixture with form ${form.home}` : `${shortName(match.home)} form was not listed`}
             {form.away ? `, while ${shortName(match.away)} had form ${form.away}.` : `, and ${shortName(match.away)} form was not listed.`}
+          </p>
+        )}
+        {(homeScorers.length > 0 || awayScorers.length > 0) && (
+          <>
+            <h2>Goalscorers</h2>
+            <p>
+              {homeScorers.length > 0
+                ? `${shortName(match.home)}: ${homeScorers.map(scorerMinuteText).join(', ')}. `
+                : `${shortName(match.home)} did not score. `}
+              {awayScorers.length > 0
+                ? `${shortName(match.away)}: ${awayScorers.map(scorerMinuteText).join(', ')}.`
+                : `${shortName(match.away)} did not score.`}
+            </p>
+          </>
+        )}
+        {events.length > 0 && (
+          <p>
+            The match data records {goals.length} goal{goals.length === 1 ? '' : 's'}, {cards.length} card
+            {cards.length === 1 ? '' : 's'} and {events.filter((event) => event.type === 'Substitution').length} substitution
+            {events.filter((event) => event.type === 'Substitution').length === 1 ? '' : 's'}. The full minute-by-minute
+            timeline is listed above under Match events.
+          </p>
+        )}
+        {firstGroupStats.length > 0 && (
+          <p>
+            Match statistics in the data include{' '}
+            {firstGroupStats.map((row) => `${row.title} ${row.home}–${row.away}`).join(', ')} for {shortName(match.home)} and {shortName(match.away)} respectively.
+            The complete comparison is listed above under Match statistics.
           </p>
         )}
         {hasStarting && (

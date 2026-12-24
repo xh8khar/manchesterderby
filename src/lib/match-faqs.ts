@@ -1,6 +1,7 @@
 import { TEAMS } from './constants';
 import { cityOutcome, isDerby, scoreline, shortName, teamKey, type DerbySummary } from './derby';
 import { formatDate, seasonOf, venueOf } from './format';
+import { eventsFor, scorerMinuteText, scorersForSide, statGroups } from './match-data';
 import { getSquad } from './squad';
 import type { Match } from './types';
 
@@ -140,6 +141,47 @@ export function buildMatchFaqs(match: Match, archiveSummary: DerbySummary | null
   }
 
   if (finished) {
+    const homeScorers = scorersForSide(match, 'home');
+    const awayScorers = scorersForSide(match, 'away');
+    if (homeScorers.length > 0 || awayScorers.length > 0) {
+      faqs.push({
+        q: 'Who scored in this match?',
+        a: [
+          homeScorers.length > 0
+            ? `${shortName(match.home)}: ${homeScorers.map(scorerMinuteText).join(', ')}.`
+            : `${shortName(match.home)} did not score.`,
+          awayScorers.length > 0
+            ? `${shortName(match.away)}: ${awayScorers.map(scorerMinuteText).join(', ')}.`
+            : `${shortName(match.away)} did not score.`
+        ].join(' ')
+      });
+    }
+
+    const events = eventsFor(match);
+    if (events.length > 0) {
+      const goals = events.filter((event) => event.type === 'Goal').length;
+      const cards = events.filter((event) => event.type === 'Card').length;
+      const subs = events.filter((event) => event.type === 'Substitution').length;
+      faqs.push({
+        q: 'What were the key events in this match?',
+        a: `The match data records ${goals} goal${goals === 1 ? '' : 's'}, ${cards} card${cards === 1 ? '' : 's'} and ${subs} substitution${subs === 1 ? '' : 's'}. The full minute-by-minute timeline is shown on this page under Match events.`
+      });
+    }
+
+    const stats = statGroups(match);
+    if (stats.length > 0) {
+      const possession = match.stats?.BallPossesion;
+      const xg = match.stats?.expected_goals;
+      const parts = [
+        possession ? `possession ${possession.home}%–${possession.away}%` : '',
+        xg ? `expected goals ${xg.home}–${xg.away}` : ''
+      ].filter(Boolean);
+      faqs.push({
+        q: 'What do the match statistics show?',
+        a: `${parts.length > 0 ? `The data lists ${parts.join(' and ')}. ` : ''}A fuller statistical comparison is shown on this page under Match statistics.`
+      });
+    }
+
     if (potm?.name) {
       const extras = [
         potm.team ? `for ${potm.team}` : '',

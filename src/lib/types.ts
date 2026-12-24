@@ -28,6 +28,34 @@ export interface Lineups {
   away_missing_players?: string[];
 }
 
+export interface Scorer {
+  player: string;
+  minute: number;
+  own_goal?: boolean;
+  assist?: string;
+}
+
+export interface MatchEvent {
+  minute: number;
+  type: string;
+  team: 'home' | 'away' | string;
+  player?: string;
+  player_id?: number;
+  assist?: string;
+  own_goal?: boolean;
+  home_score?: number;
+  away_score?: number;
+  card?: string;
+  player_out?: string;
+  player_in?: string;
+}
+
+export interface StatEntry {
+  title: string;
+  home: number | string;
+  away: number | string;
+}
+
 export interface PlayerOfTheMatch {
   name?: string;
   team?: string;
@@ -41,6 +69,8 @@ export interface Weather {
   wind_speed?: number;
   wind_direction?: string;
   humidity?: number;
+  precipitation?: number;
+  cloud_cover?: number;
 }
 
 export interface Match {
@@ -55,6 +85,10 @@ export interface Match {
   home: TeamSide;
   away: TeamSide;
   score: string;
+  home_scorer?: string;
+  away_scorer?: string;
+  home_scorers?: Scorer[];
+  away_scorers?: Scorer[];
   venue: string;
   venue_city: string;
   venue_country: string;
@@ -70,8 +104,8 @@ export interface Match {
   pregame_form?: PregameForm;
   lineup_type?: string;
   lineups?: Lineups;
-  events?: unknown[];
-  stats?: Record<string, unknown>;
+  events?: MatchEvent[];
+  stats?: Record<string, StatEntry>;
   weather?: Weather;
   player_of_the_match?: PlayerOfTheMatch;
 }

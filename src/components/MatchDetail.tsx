@@ -3,6 +3,14 @@ import { fetchMatchById } from '../lib/api';
 import { TEAMS } from '../lib/constants';
 import { isDerby, scoreline, shortName, teamKey } from '../lib/derby';
 import { venueOf } from '../lib/format';
+import {
+  cardKind,
+  eventDescription,
+  eventsFor,
+  scorersForSide,
+  statGroups,
+  type StatRow
+} from '../lib/match-data';
 import type { Lineups, Match, TeamSide } from '../lib/types';
 import FormPills from './FormPills';
 import LocalTime from './LocalTime';
@@ -91,6 +99,8 @@ function InfoIcon({ name }: { name: 'clock' | 'trophy' | 'pin' | 'users' | 'ref'
 export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) {
   const [match, setMatch] = useState<Match | null>(() => parseServerMatch(serverMatch));
   const [notFound, setNotFound] = useState(false);
+  const [activeStatGroup, setActiveStatGroup] = useState(0);
+  const [activeEventSide, setActiveEventSide] = useState<'all' | 'home' | 'away'>('all');
 
   useEffect(() => {
     let cancelled = false;
@@ -159,6 +169,10 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
   ).some((key) => Array.isArray(lineups[key]) && lineups[key]!.length > 0);
   const potm = match.player_of_the_match;
   const weather = match.weather;
+  const homeScorers = scorersForSide(match, 'home');
+  const awayScorers = scorersForSide(match, 'away');
+  const events = eventsFor(match);
+  const stats = statGroups(match);
 
   return (
     <div className="match-page">
@@ -177,6 +191,15 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
               <img src={match.home.logo} alt={match.home.name} />
               <div className="m-team-name">{match.home.name}</div>
               <div className="m-team-role">Home</div>
+              {homeScorers.length > 0 && (
+                <ul className="m-team-scorers m-team-scorers--home">
+                  {homeScorers.map((scorer, index) => (
+                    <li key={`${scorer.player}-${scorer.minute}-${index}`}>
+                      <b>{scorer.player}</b> {Number(scorer.minute)}&prime;{scorer.own_goal ? ' (OG)' : ''}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             <div className="m-score">
               <strong>{finished ? `${home} – ${away}` : 'VS'}</strong>
@@ -186,6 +209,15 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
               <img src={match.away.logo} alt={match.away.name} />
               <div className="m-team-name">{match.away.name}</div>
               <div className="m-team-role">Away</div>
+              {awayScorers.length > 0 && (
+                <ul className="m-team-scorers m-team-scorers--away">
+                  {awayScorers.map((scorer, index) => (
+                    <li key={`${scorer.player}-${scorer.minute}-${index}`}>
+                      <b>{scorer.player}</b> {Number(scorer.minute)}&prime;{scorer.own_goal ? ' (OG)' : ''}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>
@@ -354,6 +386,116 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
             </section>
           )}
 
+          {events.length > 0 && (() => {
+            const filteredEvents = activeEventSide === 'all'
+              ? events
+              : events.filter((event) => (event.team === 'away' ? 'away' : 'home') === activeEventSide);
+            const filteredGoals = filteredEvents.filter((event) => event.type === 'Goal').length;
+            const filteredCards = filteredEvents.filter((event) => event.type === 'Card').length;
+            const filteredSubs = filteredEvents.filter((event) => event.type === 'Substitution').length;
+            const sideOptions: Array<{ value: 'all' | 'home' | 'away'; label: string }> = [
+              { value: 'all', label: 'All events' },
+              { value: 'home', label: shortName(match.home) },
+              { value: 'away', label: shortName(match.away) }
+            ];
+            return (
+              <section>
+                <h3 className="m-section-title">Match events</h3>
+                <div className="m-stat-tabs" role="tablist" aria-label="Match events by club">
+                  {sideOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeEventSide === option.value}
+                      className={`m-stat-tab${activeEventSide === option.value ? ' is-active' : ''}`}
+                      onClick={() => setActiveEventSide(option.value)}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="m-event-summary">
+                  <span>{filteredGoals} goal{filteredGoals === 1 ? '' : 's'}</span>
+                  <span>{filteredCards} card{filteredCards === 1 ? '' : 's'}</span>
+                  <span>{filteredSubs} substitution{filteredSubs === 1 ? '' : 's'}</span>
+                </div>
+                {filteredEvents.length === 0 ? (
+                  <div className="m-note">No events listed for this club.</div>
+                ) : (
+                  <ol className="m-timeline">
+                    {filteredEvents.map((event, index) => {
+                      const side = event.team === 'away' ? 'away' : 'home';
+                      const keyName = side === 'home' ? homeKey : awayKey;
+                      const kind = event.type === 'Card' ? cardKind(event) : null;
+                      return (
+                        <li
+                          key={`${event.minute}-${event.type}-${index}`}
+                          className={`m-event m-event--${side}${keyName ? ` m-event--${keyName}` : ''}`}
+                        >
+                          <span className="m-event-minute">{Number(event.minute)}&prime;</span>
+                          <span className={`m-event-icon m-event-icon--${event.type.toLowerCase()}${kind ? ` m-event-icon--${kind}` : ''}`} aria-hidden="true">
+                            {event.type === 'Goal' ? 'G' : event.type === 'Card' ? 'C' : 'S'}
+                          </span>
+                          <div className="m-event-body">
+                            <strong>{eventDescription(event)}</strong>
+                            <span>
+                              {shortName(side === 'home' ? match.home : match.away)}
+                              {event.type === 'Goal' && event.home_score !== undefined && event.away_score !== undefined
+                                ? ` · ${event.home_score}–${event.away_score}`
+                                : ''}
+                            </span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+              </section>
+            );
+          })()}
+
+          {stats.length > 0 && (() => {
+            const currentIndex = Math.min(activeStatGroup, stats.length - 1);
+            const currentGroup = stats[currentIndex];
+            return (
+              <section>
+                <h3 className="m-section-title">Match statistics</h3>
+                <div className="m-stats">
+                  <div className="m-stats-head">
+                    <div className={`m-stats-team${homeKey ? ` m-stats-team--${homeKey}` : ''}`}>
+                      <img src={match.home.logo} alt="" />
+                      <span>{shortName(match.home)}</span>
+                    </div>
+                    <div className={`m-stats-team m-stats-team--away${awayKey ? ` m-stats-team--${awayKey}` : ''}`}>
+                      <img src={match.away.logo} alt="" />
+                      <span>{shortName(match.away)}</span>
+                    </div>
+                  </div>
+                  <div className="m-stat-tabs" role="tablist" aria-label="Match statistics categories">
+                    {stats.map((group, index) => (
+                      <button
+                        key={group.label}
+                        type="button"
+                        role="tab"
+                        aria-selected={index === currentIndex}
+                        className={`m-stat-tab${index === currentIndex ? ' is-active' : ''}`}
+                        onClick={() => setActiveStatGroup(index)}
+                      >
+                        {group.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="m-stat-group" role="tabpanel" aria-label={currentGroup.label}>
+                    {currentGroup.rows.map((row) => (
+                      <StatBar key={row.key} row={row} />
+                    ))}
+                  </div>
+                </div>
+              </section>
+            );
+          })()}
+
           {weather && Boolean(weather.description || weather.temperature) && (
             <section>
               <h3 className="m-section-title">Weather</h3>
@@ -362,13 +504,31 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
                   weather.description,
                   weather.temperature ? `${weather.temperature}°C` : '',
                   weather.wind_speed ? `Wind ${weather.wind_speed} km/h${weather.wind_direction ? ` ${weather.wind_direction}` : ''}` : '',
-                  weather.humidity ? `Humidity ${weather.humidity}%` : ''
+                  weather.humidity ? `Humidity ${weather.humidity}%` : '',
+                  weather.precipitation ? `Precipitation ${weather.precipitation}%` : '',
+                  weather.cloud_cover ? `Cloud cover ${weather.cloud_cover}%` : ''
                 ].filter(Boolean).join(' · ')}
               </div>
             </section>
           )}
         </div>
       </article>
+    </div>
+  );
+}
+
+function StatBar({ row }: { row: StatRow }) {
+  return (
+    <div className="m-stat-row">
+      <div className="m-stat-values">
+        <strong>{typeof row.home === 'number' ? row.home.toLocaleString('en-US') : row.home}</strong>
+        <span>{row.title}</span>
+        <strong>{typeof row.away === 'number' ? row.away.toLocaleString('en-US') : row.away}</strong>
+      </div>
+      <div className="m-stat-bar" aria-hidden="true">
+        <span className="m-stat-bar-home" style={{ width: `${row.homePct}%` }} />
+        <span className="m-stat-bar-away" style={{ width: `${row.awayPct}%` }} />
+      </div>
     </div>
   );
 }
