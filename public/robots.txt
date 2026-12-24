@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.manchesterderby.com/sitemap-index.xml
+Sitemap: https://www.manchesterderby.com/sitemap.xml
 
 # LLM-readable summary: https://www.manchesterderby.com/llms.txt
