@@ -8,6 +8,7 @@ import { config } from '../config';
 import { TEAMS } from '../lib/constants';
 import { outcomeForTeam } from '../lib/derby';
 import { formatDate, venueOf } from '../lib/format';
+import { matchUrl } from '../lib/match-slug';
 import { getFixtures, getPastMatchesForTeam } from '../lib/server-data';
 import { GROUP_LABELS, getSquad, squadSize } from '../lib/squad';
 
@@ -72,7 +73,7 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
           <span class="club-latest-label">Last game</span>
           <strong>{latestResult} {latestScore} vs {latestOpponent}</strong>
           <span>{latestDate} · {latest.league} · {venueOf(latest)}</span>
-          <a href={`/match/${latest.match_id}/`}>Match details</a>
+          <a href={matchUrl(latest)}>Match details</a>
         </div>
       )}
       <a class="club-switch" href="/man-united/">Manchester United hub </a>

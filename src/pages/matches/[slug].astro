@@ -1,0 +1,119 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MatchContent from '../../components/MatchContent.astro';
+import MatchDetail from '../../components/MatchDetail';
+import Layout from '../../layouts/Layout.astro';
+import { config } from '../../config';
+import { TEAMS } from '../../lib/constants';
+import { computeSummary, isDerby, scoreline, shortName, teamKey } from '../../lib/derby';
+import { formatDate, venueOf } from '../../lib/format';
+import { buildMatchFaqs } from '../../lib/match-faqs';
+import { getDerbies, getMatchBySlug } from '../../lib/server-data';
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+const match = slug ? await getMatchBySlug(slug) : null;
+if (!match) {
+  Astro.response.status = 404;
+}
+
+const finished = match ? String(match.status || '').toUpperCase() === 'FINISHED' : false;
+const score = match ? scoreline(match) : null;
+const matchLabel = match
+  ? finished
+    ? `${shortName(match.home)} ${score!.home}–${score!.away} ${shortName(match.away)}`
+    : `${shortName(match.home)} vs ${shortName(match.away)}`
+  : 'Match Not Found';
+
+const archiveSummary = match && isDerby(match) ? computeSummary(await getDerbies()) : null;
+const faqs = match ? buildMatchFaqs(match, archiveSummary) : [];
+
+const title = match
+  ? `${matchLabel} — ${match.league}${finished ? ' Report' : ' Preview'} & FAQs | ${config.site.name}`
+  : `Match Not Found | ${config.site.name}`;
+const description = match
+  ? finished
+    ? `${match.home.name} ${score!.home}–${score!.away} ${match.away.name} at ${venueOf(match)} on ${formatDate(match.kickoff_utc, 'longDate', 'UTC')}. Match report, line-ups, player of the match, form and FAQs.`
+    : `${match.home.name} vs ${match.away.name} at ${venueOf(match)} on ${formatDate(match.kickoff_utc, 'longDate', 'UTC')}. Kick-off time, head-to-head, team news, managers, tickets and FAQs.`
+  : 'Match details, line-ups, form, head-to-head and venue information.';
+const ogImage = match?.league_logo || match?.home.logo || undefined;
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+
+const activeTeamKey = match ? (teamKey(match.home.team_id) ?? teamKey(match.away.team_id)) : null;
+const crumbs = [
+  { href: '/', label: 'Derby History' },
+  ...(match && !finished && activeTeamKey
+    ? [{
+        href: activeTeamKey === 'city' ? '/man-city/' : '/man-united/',
+        label: TEAMS[activeTeamKey].name
+      }]
+    : []),
+  { label: match ? matchLabel : 'Match Not Found' }
+];
+
+const jsonLd = match
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SportsEvent',
+      name: `${match.home.name} vs ${match.away.name}`,
+      description,
+      url: canonical,
+      startDate: match.kickoff_utc,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: venueOf(match),
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: match.venue_city || 'Manchester',
+          addressCountry: match.venue_country || 'GB'
+        }
+      },
+      competitor: [
+        { '@type': 'SportsTeam', name: match.home.name },
+        { '@type': 'SportsTeam', name: match.away.name }
+      ],
+      organizer: { '@type': 'SportsOrganization', name: match.league }
+    }
+  : null;
+
+const faqLd = match
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a }
+      }))
+    }
+  : null;
+---
+
+<Layout title={title} description={description} image={ogImage} canonical={canonical}>
+  <div class="page-container">
+    <Breadcrumbs items={crumbs} />
+    {match ? (
+      <>
+        <MatchDetail
+          matchId={String(match.match_id)}
+          serverMatch={JSON.stringify(match)}
+          client:load
+        />
+        <MatchContent match={match} summary={archiveSummary} faqs={faqs} />
+      </>
+    ) : (
+      <div class="match-page">
+        <a class="back-link" href="/"> Back to derby history</a>
+        <div class="empty-state">
+          <strong>Match not found</strong>
+          This match is not available in the API data.
+        </div>
+      </div>
+    )}
+  </div>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+</Layout>

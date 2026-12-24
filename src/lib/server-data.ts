@@ -4,6 +4,7 @@ import unitedLocal from '../../data/united.json';
 import { config } from '../config';
 import { fetchMatches, type MatchesBundle } from './api';
 import { fixturesFor, findNextDerby, isDerby } from './derby';
+import { matchSlug } from './match-slug';
 import type { TeamKey } from './constants';
 import type { Match } from './types';
 
@@ -73,6 +74,11 @@ export async function getPastMatches(): Promise<Match[]> {
 export async function getMatchById(id: string): Promise<Match | null> {
   const { past, city, united } = await getAllData();
   return [...past, ...united, ...city].find((m) => String(m.match_id) === String(id)) || null;
+}
+
+export async function getMatchBySlug(slug: string): Promise<Match | null> {
+  const matches = await getAllMatches();
+  return matches.find((m) => matchSlug(m) === slug) || null;
 }
 
 export async function getAllMatches(): Promise<Match[]> {

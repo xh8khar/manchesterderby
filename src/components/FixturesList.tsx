@@ -4,6 +4,7 @@ import { fetchMatches } from '../lib/api';
 import { TEAMS, type TeamKey } from '../lib/constants';
 import { fixturesFor, isDerby, shortName } from '../lib/derby';
 import { formatDate, seasonOf, statusInfo, venueOf } from '../lib/format';
+import { matchUrl } from '../lib/match-slug';
 import type { Match } from '../lib/types';
 import LocalTime from './LocalTime';
 
@@ -73,7 +74,7 @@ function FixtureRow({ match, teamKey }: { match: Match; teamKey: TeamKey }) {
   const label = `${isHome ? 'Home against' : 'Away at'} ${opponent.name}, ${dateLabel}`;
 
   return (
-    <a className="match-row fixture-row" href={`/match/${match.match_id}/`} aria-label={label}>
+    <a className="match-row fixture-row" href={matchUrl(match)} aria-label={label}>
       <div className="match-date">
         <strong><LocalTime iso={match.kickoff_utc} mode="shortDate" /></strong>
         <span>

@@ -2,6 +2,7 @@ import { TEAMS, type TeamKey } from '../lib/constants';
 import { outcomeForTeam, scoreline, shortName, teamKey } from '../lib/derby';
 import { formatDate, seasonOf, venueOf } from '../lib/format';
 import { allScorers } from '../lib/match-data';
+import { matchUrl } from '../lib/match-slug';
 import type { Match } from '../lib/types';
 import LocalTime from './LocalTime';
 
@@ -28,7 +29,7 @@ export default function MatchRow({ match, perspectiveTeamKey }: MatchRowProps) {
   const cardCount = events.filter((event) => event.type === 'Card').length;
 
   return (
-    <a className="match-row" href={`/match/${match.match_id}/`} aria-label={label}>
+    <a className="match-row" href={matchUrl(match)} aria-label={label}>
       <div className="match-date">
         <strong><LocalTime iso={match.kickoff_utc} mode="shortDate" /></strong>
         <span>

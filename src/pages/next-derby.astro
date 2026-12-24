@@ -7,6 +7,7 @@ import { config } from '../config';
 import { TEAMS } from '../lib/constants';
 import { cityOutcome, computeSummary, scoreline, shortName, teamKey } from '../lib/derby';
 import { formatDate, seasonOf, venueOf } from '../lib/format';
+import { matchUrl } from '../lib/match-slug';
 import { getDerbies, getUpcomingDerby } from '../lib/server-data';
 import { getSquad } from '../lib/squad';
 import type { Match } from '../lib/types';
@@ -218,7 +219,7 @@ const eventLd = nextDerby
         { '@type': 'SportsTeam', name: nextDerby.away.name }
       ],
       organizer: { '@type': 'SportsOrganization', name: nextDerby.league },
-      url: `${config.site.url}/match/${nextDerby.match_id}/`
+      url: `${config.site.url}${matchUrl(nextDerby)}`
     }
   : null;
 
@@ -294,7 +295,7 @@ const jsonLd = {
 
       <div class="next-hero-actions">
         {nextDerby && (
-          <a class="btn" href={`/match/${nextDerby.match_id}/`}>Match details </a>
+          <a class="btn" href={matchUrl(nextDerby)}>Match details </a>
         )}
         <a class="btn btn--ghost" href="#faq">Next derby FAQs </a>
       </div>
@@ -370,7 +371,7 @@ const jsonLd = {
         <p>
           Kick-off times can be adjusted for television or cup scheduling, and this page updates from the fixture
           feed if the match is moved. For venue details and line-ups when released, open the
-          <a href={nextDerby ? `/match/${nextDerby.match_id}/` : '/'}>City vs United match page</a>.
+          <a href={nextDerby ? matchUrl(nextDerby) : '/'}>City vs United match page</a>.
         </p>
 
         <h2>Head-to-head record: City vs United</h2>
@@ -450,7 +451,7 @@ const jsonLd = {
             const homeScore = Number(match.home.score) || 0;
             const awayScore = Number(match.away.score) || 0;
             return (
-              <a class="match-row next-meeting-row" href={`/match/${match.match_id}/`}>
+              <a class="match-row next-meeting-row" href={matchUrl(match)}>
                 <div class="match-date">
                   <strong>{formatDate(match.kickoff_utc, 'shortDate', 'UTC')}</strong>
                   <span>{formatDate(match.kickoff_utc, 'year', 'UTC')} · {seasonOf(match.kickoff_utc)}</span>
@@ -550,7 +551,7 @@ const jsonLd = {
         <div class="article-cta">
           <p>Follow the next derby or dig into the full archive.</p>
           <div class="article-cta-links">
-            {nextDerby && <a class="btn" href={`/match/${nextDerby.match_id}/`}>Match details</a>}
+            {nextDerby && <a class="btn" href={matchUrl(nextDerby)}>Match details</a>}
             <a class="btn btn--ghost" href="/man-city/">Manchester City</a>
             <a class="btn btn--ghost" href="/man-united/">Manchester United</a>
             <a class="btn btn--ghost" href="/past-matches/">Past matches</a>

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { config } from '../config';
 import { ARTICLES } from '../lib/articles';
+import { matchSlug } from '../lib/match-slug';
 import { getAllMatches } from '../lib/server-data';
 
 const SITE = config.site.url.replace(/\/$/, '');
@@ -31,14 +32,14 @@ export const GET: APIRoute = async () => {
   }
 
   const matches = await getAllMatches();
-  const matchIds = new Set<string>();
+  const matchSlugs = new Set<string>();
   for (const match of matches) {
-    if (match.match_id != null) matchIds.add(String(match.match_id));
+    if (match?.home && match?.away && match.kickoff_utc) matchSlugs.add(matchSlug(match));
   }
 
   const urls = [
     ...[...staticUrls].sort().map((path) => `${SITE}${path}`),
-    ...[...matchIds].sort().map((id) => `${SITE}/match/${id}/`)
+    ...[...matchSlugs].sort().map((slug) => `${SITE}/matches/${slug}/`)
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

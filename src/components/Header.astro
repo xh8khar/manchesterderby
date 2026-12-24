@@ -6,7 +6,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 const isActive = (key: string): boolean => {
   const target = key === '/' ? '/' : key.replace(/\/+$/, '');
-  if (target === '/') return path === '/' || path.startsWith('/match');
+  if (target === '/') return path === '/' || path.startsWith('/match') || path.startsWith('/matches');
   return path === target || path.startsWith(`${target}/`);
 };
 

@@ -5,6 +5,7 @@ import { cityOutcome, computeSummary, scoreline, shortName } from '../lib/derby'
 import { formatDate, venueOf } from '../lib/format';
 import { getDerbies, getUpcomingDerby } from '../lib/server-data';
 import { getSquad } from '../lib/squad';
+import { matchUrl } from '../lib/match-slug';
 import type { Match } from '../lib/types';
 
 const SITE = config.site.url.replace(/\/$/, '');
@@ -140,7 +141,7 @@ export const GET: APIRoute = async () => {
     `- Kick-off: ${nextTime} UTC`,
     `- Venue: ${nextVenue}, Manchester`,
     `- Competition: ${nextCompetition}, ${nextRound}, 2026/27 season`,
-    `- Match page: ${nextDerby ? `${SITE}/match/${nextDerby.match_id}/` : `${SITE}/next-derby/`}`,
+    `- Match page: ${nextDerby ? `${SITE}${matchUrl(nextDerby)}` : `${SITE}/next-derby/`}`,
     '',
     '## Head-to-head record (archive, 2010–2026)',
     '',

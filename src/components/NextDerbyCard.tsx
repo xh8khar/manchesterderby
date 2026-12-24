@@ -1,5 +1,6 @@
 import { shortName, teamKey } from '../lib/derby';
 import { countdownText, venueOf } from '../lib/format';
+import { matchUrl } from '../lib/match-slug';
 import type { Match } from '../lib/types';
 import LocalTime from './LocalTime';
 
@@ -67,7 +68,7 @@ export default function NextDerbyCard({ match, now }: NextDerbyCardProps) {
         </div>
       </div>
       <div className="nd-actions">
-        <a className="btn btn--light" href={`/match/${match.match_id}/`}>
+        <a className="btn btn--light" href={matchUrl(match)}>
           Match details 
         </a>
         <a className="nd-preview" href="/next-derby/">
