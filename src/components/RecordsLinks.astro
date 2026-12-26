@@ -1,0 +1,43 @@
+---
+import { RECORDS_NAV, recordHref } from '../lib/records-nav';
+
+interface Props {
+  limit?: number;
+  heading?: string;
+  title?: string;
+  intro?: string;
+}
+
+const {
+  limit,
+  heading = 'Manchester derby records',
+  title = 'Explore every Manchester derby record',
+  intro = 'Data tables, historic records and FAQs across all 15 record pages — from all-time top scorers to red card records.'
+} = Astro.props;
+
+const items = typeof limit === 'number' ? RECORDS_NAV.slice(0, limit) : RECORDS_NAV;
+---
+
+<section class="records-links-section" aria-labelledby="records-links-title">
+  <div class="records-links-head">
+    <p class="kicker">{heading}</p>
+    <h2 id="records-links-title">{title}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+  <ul class="records-links-grid">
+    {items.map((item) => (
+      <li>
+        <a href={recordHref(item.slug)}>
+          <span>{item.menuLabel}</span>
+          <small>{item.description}</small>
+        </a>
+      </li>
+    ))}
+    <li class="records-links-hub">
+      <a href="/records/">
+        <span>All Records Hub</span>
+        <small>Every Manchester derby record, table and historical stat in one place.</small>
+      </a>
+    </li>
+  </ul>
+</section>

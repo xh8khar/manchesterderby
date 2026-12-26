@@ -1,0 +1,56 @@
+---
+import type { RecordTable } from '../lib/records-types';
+
+interface Props {
+  table: RecordTable;
+  heading: string;
+}
+
+const { table, heading } = Astro.props;
+
+function cellClass(key: string, value: string | number | undefined): string | undefined {
+  const text = String(value ?? '');
+  if (key !== 'club' && key !== 'winner') return undefined;
+  if (/united/i.test(text)) return 'stats-united';
+  if (/city/i.test(text)) return 'stats-city';
+  return undefined;
+}
+
+const rows = table.rows.map((row) => ({
+  href: row.href,
+  cells: table.columns.map((column, index) => ({
+    key: column.key,
+    label: column.label,
+    value: row[column.key] ?? '',
+    first: index === 0,
+    className: cellClass(column.key, row[column.key])
+  }))
+}));
+---
+
+{table.title && <h3 class="record-table-title">{table.title}</h3>}
+<div class="stats-scroll records-scroll" role="region" aria-label={table.title || heading} tabindex="0">
+  <table class="stats-table records-table">
+    <thead>
+      <tr>
+        {table.columns.map((column) => <th scope="col">{column.label}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          {row.cells.map((cell) =>
+            cell.first ? (
+              <th scope="row" data-label={cell.label} class={cell.className}>
+                {row.href ? <a href={row.href}>{cell.value}</a> : cell.value}
+              </th>
+            ) : (
+              <td data-label={cell.label} class={cell.className}>{cell.value}</td>
+            )
+          )}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{table.note && <p class="stats-note">{table.note}</p>}

@@ -3,13 +3,17 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FixturesList from '../components/FixturesList';
 import PastMatchesList from '../components/PastMatchesList';
+import RecordsLinks from '../components/RecordsLinks.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import TrophyTimeline from '../components/TrophyTimeline.astro';
 import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
 import { TEAMS } from '../lib/constants';
-import { outcomeForTeam } from '../lib/derby';
+import { computeSummary, outcomeForTeam } from '../lib/derby';
 import { formatDate, venueOf } from '../lib/format';
 import { matchUrl } from '../lib/match-slug';
-import { getFixtures, getPastMatchesForTeam } from '../lib/server-data';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
+import { getArchiveDerbies, getFixtures, getPastMatchesForTeam } from '../lib/server-data';
 import { GROUP_LABELS, getSquad, squadSize } from '../lib/squad';
 
 const key = 'city' as const;
@@ -45,6 +49,50 @@ const latestResult = latest
 const title = `Manchester City Results, Fixtures & Last Game — Man City | ${config.site.name}`;
 const description = 'Manchester City (Man City) last game, score, upcoming fixtures, squad and every past result in the archive — including the next Manchester derby.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+const derbySummary = computeSummary(await getArchiveDerbies());
+const managerName = squad.coach?.name || 'to be confirmed';
+
+const faqs = [
+  {
+    q: 'Who is the Manchester City manager?',
+    a: `Manchester City’s head coach for the ${squad.season} season is listed as ${managerName} on our squad page, sourced from the current first-team data.`
+  },
+  {
+    q: 'Where does Manchester City play home matches?',
+    a: 'Manchester City play at the Etihad Stadium in east Manchester. Their former home was Maine Road, and the City of Manchester Stadium (now the Etihad) opened in 2003.'
+  },
+  {
+    q: 'How many Manchester City fixtures are in the archive?',
+    a: `This page currently lists ${fixtures.length} upcoming Manchester City fixtures and ${pastMatches.length} finished City matches, including Premier League, European and domestic cup games.`
+  },
+  {
+    q: 'How have Manchester City done in recent Manchester derbies?',
+    a: `In the site’s archive from 2010–11 to 2026–27, City have won ${derbySummary.cityWins} derbies, drawn ${derbySummary.draws} and lost ${derbySummary.unitedWins}, scoring ${derbySummary.cityGoals} goals to United’s ${derbySummary.unitedGoals} across ${derbySummary.total} meetings.`
+  }
+];
+
+const webPageLd = webPageSchema({
+  type: 'CollectionPage',
+  name: title,
+  description,
+  path: '/man-city/'
+});
+const teamLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsTeam',
+  name: teamInfo.name,
+  alternateName: teamInfo.short,
+  sport: 'Football',
+  url: canonical,
+  logo: teamInfo.logo,
+  location: { '@type': 'Place', name: 'Etihad Stadium', address: { '@type': 'PostalAddress', addressLocality: 'Manchester', addressCountry: 'GB' } },
+  memberOf: { '@type': 'SportsOrganization', name: 'Premier League' }
+};
+const breadcrumbLd = breadcrumbSchema([
+  { href: '/', label: 'Derby History' },
+  { label: teamInfo.name }
+]);
+const faqLd = faqSchema(faqs);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
@@ -77,6 +125,7 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
         </div>
       )}
       <a class="club-switch" href="/man-united/">Manchester United hub </a>
+      <SocialLinks team="city" />
     </header>
     <section class="squad-section squad-section--city" aria-labelledby="city-squad-title">
       <div class="section-head">
@@ -154,6 +203,23 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
       <FixturesList teamKey={key} initialFixtures={fixtures} client:load />
       <PastMatchesList teamKey={key} initialMatches={pastMatches} client:load />
     </section>
+    <section class="page-note" aria-labelledby="city-context-title">
+      <h2 id="city-context-title">About Manchester City</h2>
+      <p>
+        Manchester City were founded in 1880 as St Mark's (West Gorton) and took their current name in 1894,
+        becoming one of the city's two great football institutions. The club spent generations at Maine Road
+        before moving to the City of Manchester Stadium — now the Etihad Stadium — in 2003. Known as the Sky
+        Blues and backed by the Cityzens, City have won multiple Premier League titles, including four in a row,
+        and completed a historic continental treble in 2022–23.
+      </p>
+      <p>
+        City's modern era has been defined by possession football, world-class players and a fierce rivalry with
+        Manchester United. Matches against United at the Etihad and at Old Trafford carry the weight of the whole
+        city, and the club's sky-blue identity — from the shirt to the badge — is one half of the Manchester
+        derby story. Explore City's <a href="/manchester-derby-tickets/">derby ticket guide</a>, the
+        <a href="/history/">history of the rivalry</a>, or the full <a href="/records/">Manchester derby records</a>.
+      </p>
+    </section>
     <section class="page-note" aria-labelledby="city-archive-title">
       <h2 id="city-archive-title">About the Manchester City archive</h2>
       <p>
@@ -170,5 +236,22 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
         <a href="/">Derby History</a> page and our <a href="/history/">long-form history of the rivalry</a>.
       </p>
     </section>
+    <TrophyTimeline team="city" />
+    <section class="page-note" aria-labelledby="city-faq-title">
+      <h2 id="city-faq-title">Manchester City FAQs</h2>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <RecordsLinks limit={8} title="Manchester derby records" heading="City vs United stats" />
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(webPageLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(teamLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

@@ -3,7 +3,7 @@ import pastLocal from '../../data/past.json';
 import unitedLocal from '../../data/united.json';
 import { config } from '../config';
 import { fetchMatches, type MatchesBundle } from './api';
-import { fixturesFor, findNextDerby, isDerby } from './derby';
+import { fixturesFor, findNextDerby, isDerby, isModernArchive } from './derby';
 import { matchSlug } from './match-slug';
 import type { TeamKey } from './constants';
 import type { Match } from './types';
@@ -17,6 +17,7 @@ const LOCAL_DATA: Record<DataKey, Match[]> = {
 };
 
 async function loadKey(key: DataKey): Promise<Match[]> {
+  if (import.meta.env.DEV) return LOCAL_DATA[key];
   try {
     return await fetchMatches(config.api[key]);
   } catch (error) {
@@ -47,6 +48,10 @@ export async function getDerbies(): Promise<Match[]> {
   return past
     .filter(isDerby)
     .sort((a, b) => new Date(b.kickoff_utc).getTime() - new Date(a.kickoff_utc).getTime());
+}
+
+export async function getArchiveDerbies(): Promise<Match[]> {
+  return (await getDerbies()).filter(isModernArchive);
 }
 
 export async function getUpcomingDerby(): Promise<Match | null> {

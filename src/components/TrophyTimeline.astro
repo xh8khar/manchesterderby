@@ -1,0 +1,46 @@
+---
+import { TROPHIES, trophySummary } from '../lib/trophies';
+import { TEAMS, type TeamKey } from '../lib/constants';
+
+interface Props {
+  team: TeamKey;
+}
+
+const { team } = Astro.props;
+const teamInfo = TEAMS[team];
+const years = TROPHIES[team];
+const summary = trophySummary(team);
+---
+
+<section class={`trophy-section trophy-section--${team}`} aria-labelledby={`${team}-trophies-title`}>
+  <div class="section-head">
+    <div>
+      <p class="kicker">Honours timeline</p>
+      <h2 id={`${team}-trophies-title`}>{teamInfo.name} <em>trophies</em></h2>
+      <p class="section-sub">
+        A season-by-season timeline of every major honour won by {teamInfo.name}, plus the
+        {summary.shields} FA Charity and Community Shield titles — {summary.total} trophies in total.
+      </p>
+    </div>
+    <span class="count-badge">{summary.major} major trophies</span>
+  </div>
+
+  <ol class="trophy-timeline">
+    {years.map((year) => (
+      <li class="trophy-entry">
+        <span class="trophy-year">{year.label}</span>
+        <span class="trophy-marker" aria-hidden="true" />
+        <div class="trophy-card">
+          {year.trophies.map((trophy) => (
+            <span class={`trophy-chip trophy-chip--${trophy.kind}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h12v2h3v3a5 5 0 0 1-4.4 4.97A6 6 0 0 1 13 16.92V19h4v2H7v-2h4v-2.08a6 6 0 0 1-3.6-3.95A5 5 0 0 1 3 8V5h3V3Zm0 4H5v1a3 3 0 0 0 1 2.24V7Zm12 0v3.24A3 3 0 0 0 19 8V7h-1Z" />
+              </svg>
+              {trophy.name}{trophy.note ? ` (${trophy.note})` : ''}
+            </span>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

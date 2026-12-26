@@ -1,0 +1,304 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Layout from '../../layouts/Layout.astro';
+import { config } from '../../config';
+import { getDerbies } from '../../lib/server-data';
+import { ALL_TIME_HEAD_TO_HEAD, getArchiveStats } from '../../lib/records';
+import { RECORDS_NAV, recordHref } from '../../lib/records-nav';
+import { faqSchema } from '../../lib/schema';
+
+const derbies = await getDerbies();
+const stats = getArchiveStats(derbies);
+
+const title = `Manchester Derby Records — All-Time Stats, Tables & History | ${config.site.name}`;
+const description = 'Every Manchester derby record in one place: all-time top scorers, head-to-head, biggest wins, fastest goals, most appearances, managers, comebacks, red cards and more.';
+const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Manchester Derby Records',
+  description,
+  url: canonical,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: RECORDS_NAV.length,
+    itemListElement: RECORDS_NAV.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.label,
+      url: new URL(recordHref(item.slug), config.site.url).toString()
+    }))
+  }
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Derby History', item: `${config.site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Records', item: canonical }
+  ]
+};
+
+const faqs = [
+  {
+    q: 'What is the Manchester derby head-to-head record?',
+    a: 'As of 13 September 2026, Manchester City and Manchester United had played 199 competitive matches. Manchester United had won 81, Manchester City 63, and 55 had been drawn.'
+  },
+  {
+    q: 'Who is the all-time Manchester derby top scorer?',
+    a: 'Wayne Rooney is the all-time leading scorer in competitive Manchester derbies with 11 goals for Manchester United. Joe Hayes and Francis Lee are next on 10 each for Manchester City.'
+  },
+  {
+    q: 'What is the biggest win in a Manchester derby?',
+    a: 'The biggest official league win is 6–1 to Manchester City at Old Trafford, achieved on 23 January 1926 and again on 23 October 2011. Both clubs also have a 5–0 win: City at Old Trafford in 1955 and United at Old Trafford in 1994.'
+  },
+  {
+    q: 'What is the highest-scoring Manchester derby?',
+    a: 'Manchester City beat Manchester United 6–3 at the Etihad Stadium on 2 October 2022. The nine-goal match is the highest-scoring competitive derby, with Phil Foden and Erling Haaland both scoring hat-tricks.'
+  },
+  {
+    q: 'How do the archive tables on this site work?',
+    a: 'The record tables combine established all-time competition records with calculations from the site’s match archive, which covers 201 Manchester derbies from November 1881 to September 2026 (199 competitive meetings plus two friendlies). Historical line-ups, managers, referees and cards come from the 1880 Rewind archive; some early goal minutes and match details remain unknown, and tables note where data is incomplete.'
+  }
+];
+
+const faqLd = faqSchema(faqs);
+
+const RECORD_CATEGORIES: Record<string, string> = {
+  'top-scorers': 'Scoring',
+  'best-goals': 'Scoring',
+  'fastest-goals': 'Scoring',
+  'youngest-goalscorers': 'Scoring',
+  'highest-scoring-matches': 'Scoring',
+  'biggest-victories': 'Matches',
+  'greatest-matches': 'Matches',
+  'biggest-comebacks': 'Matches',
+  'head-to-head': 'Records',
+  'results-by-season': 'Records',
+  'most-appearances': 'Players',
+  'most-assists': 'Players',
+  'players-who-played-for-both': 'Players',
+  'managers': 'Sideline',
+  'red-card-records': 'Sideline'
+};
+const recordCategories = ['All', 'Scoring', 'Matches', 'Records', 'Players', 'Sideline'];
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <div class="page-container records-hub">
+    <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Records' }]} />
+    <header class="page-hero records-hero">
+      <div class="records-hero-crests" aria-hidden="true">
+        <img src="/logos/team/8456.png" alt="" width="58" height="58" />
+        <span>vs</span>
+        <img src="/logos/team/10260.png" alt="" width="58" height="58" />
+      </div>
+      <p class="kicker">The derby record book · 1881–2026</p>
+      <h1>Manchester Derby <span class="grad-text">Records</span></h1>
+      <p class="page-hero-sub">
+        The complete record book of Manchester City against Manchester United — all-time head-to-head,
+        record goalscorers, biggest wins, fastest goals, most appearances, managerial records and the data
+        behind every derby in our archive from 1881 to 2026.
+      </p>
+      <div class="page-hero-stats">
+        <div>
+          <strong>{ALL_TIME_HEAD_TO_HEAD.played}</strong>
+          <span>Competitive meetings</span>
+        </div>
+        <div class="records-hero-stat records-hero-stat--united">
+          <strong>{ALL_TIME_HEAD_TO_HEAD.unitedWins}</strong>
+          <span>United wins</span>
+        </div>
+        <div class="records-hero-stat records-hero-stat--city">
+          <strong>{ALL_TIME_HEAD_TO_HEAD.cityWins}</strong>
+          <span>City wins</span>
+        </div>
+        <div>
+          <strong>{ALL_TIME_HEAD_TO_HEAD.draws}</strong>
+          <span>Draws</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="records-club-band" aria-label="Manchester City and Manchester United derby records">
+      <a class="club-record-card club-record-card--city" href="/man-city/">
+        <img src="/logos/team/8456.png" alt="" width="56" height="56" />
+        <div class="club-record-copy">
+          <span>Manchester City</span>
+          <strong>{ALL_TIME_HEAD_TO_HEAD.cityWins} derby wins</strong>
+          <small>{stats.competitiveCityGoals} competitive derby goals · {stats.competitiveCityWins} wins in the archive</small>
+        </div>
+        <span class="club-record-arrow">View record</span>
+      </a>
+      <a class="club-record-card club-record-card--united" href="/man-united/">
+        <img src="/logos/team/10260.png" alt="" width="56" height="56" />
+        <div class="club-record-copy">
+          <span>Manchester United</span>
+          <strong>{ALL_TIME_HEAD_TO_HEAD.unitedWins} derby wins</strong>
+          <small>{stats.competitiveUnitedGoals} competitive derby goals · {stats.competitiveUnitedWins} wins in the archive</small>
+        </div>
+        <span class="club-record-arrow">View record</span>
+      </a>
+    </section>
+
+    <section class="record-section" aria-labelledby="headline-records">
+      <h2 id="headline-records">Headline Manchester derby records</h2>
+      <div class="fact-grid">
+        <div class="fact">
+          <span class="fact-value">11</span>
+          <span class="fact-label">Wayne Rooney — all-time top scorer</span>
+        </div>
+        <div class="fact fact--city">
+          <span class="fact-value">6–1</span>
+          <span class="fact-label">City’s record league win (1926, 2011)</span>
+        </div>
+        <div class="fact">
+          <span class="fact-value">78,000</span>
+          <span class="fact-label">Record attendance, 20 Sep 1947</span>
+        </div>
+        <div class="fact fact--city">
+          <span class="fact-value">6–3</span>
+          <span class="fact-label">Highest-scoring derby, 2 Oct 2022</span>
+        </div>
+        <div class="fact">
+          <span class="fact-value">12 sec</span>
+          <span class="fact-label">Gündoğan’s FA Cup final goal, 2023</span>
+        </div>
+        <div class="fact">
+          <span class="fact-value">{stats.total}</span>
+          <span class="fact-label">Derbies in the all-time archive</span>
+        </div>
+      </div>
+      <p class="stats-note">
+        All-time figures are for competitive matches to 13 September 2026. Archive tables are calculated from the
+        match data on this site, covering {stats.total} derbies from November 1881 to September 2026, including
+        the 1881 and 2017 friendlies. Excluding friendlies: {stats.competitiveTotal} competitive matches
+        ({stats.competitiveCityWins} City wins, {stats.competitiveDraws} draws, {stats.competitiveUnitedWins} United wins; {stats.competitiveCityGoals}–{stats.competitiveUnitedGoals} on goals).
+      </p>
+    </section>
+
+    <section class="record-section records-explorer-section" aria-labelledby="record-pages">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Record book index</p>
+          <h2 id="record-pages">Explore every Manchester derby record</h2>
+          <p class="section-sub">
+            Fifteen dedicated record pages, each with full tables, historical context and frequently asked questions.
+          </p>
+        </div>
+        <span class="count-badge">{RECORDS_NAV.length} record pages</span>
+      </div>
+
+      <div class="records-explorer-toolbar">
+        <div class="segmented" role="group" aria-label="Filter Manchester derby records by category">
+          {recordCategories.map((category, index) => (
+            <button
+              type="button"
+              class={index === 0 ? 'is-on' : undefined}
+              data-record-filter={category}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="article-grid records-explorer-grid">
+        {RECORDS_NAV.map((item, index) => {
+          const category = RECORD_CATEGORIES[item.slug] ?? 'Records';
+          return (
+            <a
+              class="article-card-link records-explorer-card"
+              href={recordHref(item.slug)}
+              data-record-category={category}
+            >
+              <div class="ac-top">
+                <span class="ac-index">{String(index + 1).padStart(2, '0')}</span>
+                <span class="pill">{category}</span>
+              </div>
+              <h3>{item.label}</h3>
+              <p>{item.description}</p>
+              <span class="article-read">{item.readTime}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="record-section" aria-labelledby="archive-snapshot">
+      <h2 id="archive-snapshot">The archive at a glance</h2>
+      <p>
+        A quick data snapshot from the {stats.total} Manchester derbies in the site archive. Every figure is
+        calculated from the match feed, with competitive-only totals noted alongside.
+      </p>
+      <div class="stats-scroll records-scroll" role="region" aria-label="Archive summary" tabindex="0">
+        <table class="stats-table records-table">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">All archive matches</th>
+              <th scope="col">Competitive only</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-label="Metric">Matches</th><td data-label="All archive matches">{stats.total}</td><td data-label="Competitive only">{stats.competitiveTotal}</td></tr>
+            <tr><th scope="row" data-label="Metric">Manchester City wins</th><td data-label="All archive matches" class="stats-city">{stats.cityWins}</td><td data-label="Competitive only" class="stats-city">{stats.competitiveCityWins}</td></tr>
+            <tr><th scope="row" data-label="Metric">Draws</th><td data-label="All archive matches">{stats.draws}</td><td data-label="Competitive only">{stats.competitiveDraws}</td></tr>
+            <tr><th scope="row" data-label="Metric">Manchester United wins</th><td data-label="All archive matches" class="stats-united">{stats.unitedWins}</td><td data-label="Competitive only" class="stats-united">{stats.competitiveUnitedWins}</td></tr>
+            <tr><th scope="row" data-label="Metric">Manchester City goals</th><td data-label="All archive matches" class="stats-city">{stats.cityGoals}</td><td data-label="Competitive only" class="stats-city">{stats.competitiveCityGoals}</td></tr>
+            <tr><th scope="row" data-label="Metric">Manchester United goals</th><td data-label="All archive matches" class="stats-united">{stats.unitedGoals}</td><td data-label="Competitive only" class="stats-united">{stats.competitiveUnitedGoals}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="stats-note">
+        Competitive-only totals exclude the 1881 friendly and the 2017 International Champions Cup friendly in Houston. The all-time
+        competitive record to 13 September 2026 is 199 meetings: United 81 wins, City 63, draws 55.
+      </p>
+    </section>
+
+    <section class="record-section" aria-labelledby="records-faq">
+      <h2 id="records-faq">Frequently asked questions about Manchester derby records</h2>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <div class="article-cta">
+      <p>Go beyond the numbers with the full story of the rivalry.</p>
+      <div class="article-cta-links">
+        <a class="btn" href="/history/">The Derby Story</a>
+        <a class="btn btn--ghost" href="/">Derby History &amp; Head-to-Head</a>
+        <a class="btn btn--ghost" href="/past-matches/">All Past Matches</a>
+        <a class="btn btn--ghost" href="/articles/">Guides &amp; Stories</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-record-filter]');
+    const recordCards = document.querySelectorAll<HTMLElement>('[data-record-category]');
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.recordFilter || 'All';
+        filterButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('is-on', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        recordCards.forEach((card) => {
+          card.hidden = filter !== 'All' && card.dataset.recordCategory !== filter;
+        });
+      });
+    });
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(itemListLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Layout>

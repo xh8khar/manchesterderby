@@ -3,13 +3,29 @@ export const TEAMS = {
     id: 8456,
     name: 'Manchester City',
     short: 'Man City',
-    logo: 'https://img.singhs.com.np/team/8456.png'
+    logo: '/logos/team/8456.png',
+    socials: [
+      { platform: 'x', label: 'X', href: 'https://x.com/ManCity' },
+      { platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/mancity' },
+      { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/mancity' },
+      { platform: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/mancity' },
+      { platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@mancity' },
+      { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/manchester-city-football-club' }
+    ]
   },
   united: {
     id: 10260,
     name: 'Manchester United',
     short: 'Man United',
-    logo: 'https://img.singhs.com.np/team/10260.png'
+    logo: '/logos/team/10260.png',
+    socials: [
+      { platform: 'x', label: 'X', href: 'https://x.com/ManUtd' },
+      { platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/manchesterunited' },
+      { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/manchesterunited' },
+      { platform: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/manchesterunited' },
+      { platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@manchesterunited' },
+      { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/manchester-united' }
+    ]
   }
 } as const;
 

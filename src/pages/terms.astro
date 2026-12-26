@@ -2,10 +2,30 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
 
 const title = `Terms & Disclaimer | ${config.site.name}`;
 const description = 'Terms of use and disclaimer for Manchester Derby, including independence from clubs and competitions and the accuracy of match data.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+
+const faqs = [
+  {
+    q: 'Is Manchester Derby affiliated with Manchester City or Manchester United?',
+    a: 'No. Manchester Derby is an independent fan resource and is not affiliated with, endorsed by, or connected to either club, the Premier League, the FA, UEFA or any competition organiser.'
+  },
+  {
+    q: 'Can I republish content from Manchester Derby?',
+    a: 'You may read, share and link to pages for personal, non-commercial use. Short quotations with a link back to the source page are welcome, but substantial republishing or scraping is not permitted.'
+  },
+  {
+    q: 'How accurate is the match data?',
+    a: 'We aim to keep scores, dates, venues and records correct, but data comes from third-party feeds and historical records can differ between providers. Always check official club or competition channels for the latest fixture information.'
+  }
+];
+
+const webPageLd = webPageSchema({ type: 'WebPage', name: title, description, path: '/terms/' });
+const breadcrumbLd = breadcrumbSchema([{ href: '/', label: 'Derby History' }, { label: 'Terms & Disclaimer' }]);
+const faqLd = faqSchema(faqs);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
@@ -72,7 +92,20 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
           <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>. See also our
           <a href="/privacy-policy/">privacy policy</a>.
         </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </article>
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(webPageLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

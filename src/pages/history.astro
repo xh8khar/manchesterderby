@@ -1,7 +1,9 @@
 ---
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RecordsLinks from '../components/RecordsLinks.astro';
 import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
+import { breadcrumbSchema } from '../lib/schema';
 
 const title = `Manchester Derby History — The Complete Story of City vs United | ${config.site.name}`;
 const description = 'The story of the Manchester derby, from St Mark\'s against Newton Heath in 1881 to the modern title races: origins, famous matches, records, shared players, managers, and fan culture.';
@@ -55,6 +57,11 @@ const faqLd = {
     acceptedAnswer: { '@type': 'Answer', text: item.a }
   }))
 };
+
+const breadcrumbLd = breadcrumbSchema([
+  { href: '/', label: 'Derby History' },
+  { label: 'The Derby Story' }
+]);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
@@ -322,6 +329,11 @@ const faqLd = {
           ))}
         </div>
 
+        <RecordsLinks
+          title="Manchester derby records and stats"
+          intro="Every record table, leaderboard and historical stat from the rivalry — linked to its own dedicated page."
+        />
+
         <div class="article-cta">
           <p>
             Want the numbers behind the story? Browse every derby result, City and United's full match archives,
@@ -339,5 +351,6 @@ const faqLd = {
     </article>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

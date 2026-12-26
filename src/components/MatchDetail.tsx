@@ -196,7 +196,7 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
                 <ul className="m-team-scorers m-team-scorers--home">
                   {homeScorers.map((scorer, index) => (
                     <li key={`${scorer.player}-${scorer.minute}-${index}`}>
-                      <b>{scorer.player}</b> {Number(scorer.minute)}&prime;{scorer.own_goal ? ' (OG)' : ''}
+                      <b>{scorer.player}</b>{Number(scorer.minute) > 0 ? <> {Number(scorer.minute)}&prime;</> : null}{scorer.own_goal ? ' (OG)' : ''}
                     </li>
                   ))}
                 </ul>
@@ -214,7 +214,7 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
                 <ul className="m-team-scorers m-team-scorers--away">
                   {awayScorers.map((scorer, index) => (
                     <li key={`${scorer.player}-${scorer.minute}-${index}`}>
-                      <b>{scorer.player}</b> {Number(scorer.minute)}&prime;{scorer.own_goal ? ' (OG)' : ''}
+                      <b>{scorer.player}</b>{Number(scorer.minute) > 0 ? <> {Number(scorer.minute)}&prime;</> : null}{scorer.own_goal ? ' (OG)' : ''}
                     </li>
                   ))}
                 </ul>
@@ -455,7 +455,7 @@ export default function MatchDetail({ matchId, serverMatch }: MatchDetailProps) 
                           key={`${event.minute}-${event.type}-${index}`}
                           className={`m-event m-event--${side}${keyName ? ` m-event--${keyName}` : ''}`}
                         >
-                          <span className="m-event-minute">{Number(event.minute)}&prime;</span>
+                          <span className="m-event-minute">{Number(event.minute) > 0 ? <>{Number(event.minute)}&prime;</> : '—'}</span>
                           <span className={`m-event-icon m-event-icon--${event.type.toLowerCase()}${kind ? ` m-event-icon--${kind}` : ''}`} aria-hidden="true">
                             {event.type === 'Goal' ? 'G' : event.type === 'Card' ? 'C' : 'S'}
                           </span>

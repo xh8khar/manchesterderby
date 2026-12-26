@@ -18,7 +18,8 @@ export function allScorers(match: Match): Array<Scorer & { side: MatchSide }> {
 export function scorerMinuteText(scorer: Scorer): string {
   const minute = Number(scorer.minute);
   const suffix = scorer.own_goal ? ' (OG)' : '';
-  return `${scorer.player}${suffix} ${Number.isFinite(minute) ? `${minute}'` : ''}`.trim();
+  const minuteText = Number.isFinite(minute) && minute > 0 ? ` ${minute}'` : '';
+  return `${scorer.player}${suffix}${minuteText}`;
 }
 
 export function scorerLine(match: Match, side: MatchSide): string {

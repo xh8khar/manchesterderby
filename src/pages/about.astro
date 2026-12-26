@@ -1,11 +1,32 @@
 ---
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RecordsLinks from '../components/RecordsLinks.astro';
 import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
 
 const title = `About Manchester Derby | ${config.site.name}`;
 const description = 'About Manchester Derby — an independent fan resource covering every Manchester City vs Manchester United derby, both clubs\' match archives, and upcoming fixtures.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+
+const faqs = [
+  {
+    q: 'Is Manchester Derby an official club website?',
+    a: 'No. Manchester Derby is an independent, fan-made reference site and is not affiliated with, endorsed by, or connected to Manchester City FC, Manchester United FC, the Premier League, the FA or any competition organiser.'
+  },
+  {
+    q: 'Where does the match data come from?',
+    a: 'Match information is pulled from a public JSON data feed maintained alongside this project and updated as fixtures are played. Squad and manager listings are sourced from FotMob, and historical records are cross-checked against the derby record books.'
+  },
+  {
+    q: 'How can I report an error or correction?',
+    a: 'Use our contact page and include the match date, both teams, the field you believe is wrong and, if possible, the page URL. We review every correction report against the source data.'
+  }
+];
+
+const webPageLd = webPageSchema({ type: 'AboutPage', name: title, description, path: '/about/' });
+const breadcrumbLd = breadcrumbSchema([{ href: '/', label: 'Derby History' }, { label: 'About Us' }]);
+const faqLd = faqSchema(faqs);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
@@ -52,9 +73,23 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
           We work hard to keep scores, dates, and records accurate, but historical archives and data feeds can
           contain mistakes. If you spot an error, please tell us through our <a href="/contact/">contact page</a> and
           we will review it. You can read more about how we handle data and advertising in our
-          <a href="/privacy-policy/">privacy policy</a> and <a href="/terms/">terms and disclaimer</a>.
+          <a href="/privacy-policy/">privacy policy</a> and           <a href="/terms/">terms and disclaimer</a>.
         </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </article>
+    <RecordsLinks limit={8} title="Explore Manchester derby records" heading="Records & stats" />
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(webPageLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

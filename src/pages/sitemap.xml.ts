@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { config } from '../config';
 import { ARTICLES } from '../lib/articles';
+import { RECORDS_NAV, recordHref } from '../lib/records-nav';
 import { matchSlug } from '../lib/match-slug';
 import { getAllMatches } from '../lib/server-data';
 
@@ -30,6 +31,9 @@ export const GET: APIRoute = async () => {
   for (const article of ARTICLES) {
     staticUrls.add(`/articles/${article.slug}/`);
   }
+  for (const item of RECORDS_NAV) {
+    staticUrls.add(recordHref(item.slug));
+  }
 
   const matches = await getAllMatches();
   const matchSlugs = new Set<string>();
@@ -37,14 +41,30 @@ export const GET: APIRoute = async () => {
     if (match?.home && match?.away && match.kickoff_utc) matchSlugs.add(matchSlug(match));
   }
 
-  const urls = [
-    ...[...staticUrls].sort().map((path) => `${SITE}${path}`),
-    ...[...matchSlugs].sort().map((slug) => `${SITE}/matches/${slug}/`)
+  const lastmod = new Date().toISOString().slice(0, 10);
+
+  const priorityFor = (path: string): string => {
+    if (path === '/') return '1.0';
+    if (path === '/next-derby/' || path === '/records/') return '0.9';
+    if (path.startsWith('/records/') || path === '/articles/' || path === '/history/') return '0.8';
+    if (path.startsWith('/articles/') || path === '/past-matches/' || path === '/man-city/' || path === '/man-united/') return '0.7';
+    return '0.5';
+  };
+
+  const urlEntries = [
+    ...[...staticUrls].sort().map((path) => ({
+      loc: `${SITE}${path}`,
+      priority: priorityFor(path)
+    })),
+    ...[...matchSlugs].sort().map((slug) => ({
+      loc: `${SITE}/matches/${slug}/`,
+      priority: '0.6'
+    }))
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n')}
+${urlEntries.map((entry) => `  <url><loc>${escapeXml(entry.loc)}</loc><lastmod>${lastmod}</lastmod><priority>${entry.priority}</priority></url>`).join('\n')}
 </urlset>
 `;
 

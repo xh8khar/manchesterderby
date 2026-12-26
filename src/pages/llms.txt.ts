@@ -3,9 +3,10 @@ import { config } from '../config';
 import { TEAMS } from '../lib/constants';
 import { cityOutcome, computeSummary, scoreline, shortName } from '../lib/derby';
 import { formatDate, venueOf } from '../lib/format';
-import { getDerbies, getUpcomingDerby } from '../lib/server-data';
+import { getArchiveDerbies, getUpcomingDerby } from '../lib/server-data';
 import { getSquad } from '../lib/squad';
 import { matchUrl } from '../lib/match-slug';
+import { RECORDS_NAV, recordHref } from '../lib/records-nav';
 import type { Match } from '../lib/types';
 
 const SITE = config.site.url.replace(/\/$/, '');
@@ -35,7 +36,7 @@ function venueRow(derbies: Match[], label: string) {
 }
 
 export const GET: APIRoute = async () => {
-  const [derbies, nextDerby] = await Promise.all([getDerbies(), getUpcomingDerby()]);
+  const [derbies, nextDerby] = await Promise.all([getArchiveDerbies(), getUpcomingDerby()]);
   const summary = computeSummary(derbies);
   const goalTotal = summary.cityGoals + summary.unitedGoals;
   const goalsPerGame = (goalTotal / Math.max(1, summary.total)).toFixed(2);
@@ -184,6 +185,8 @@ export const GET: APIRoute = async () => {
     `- [Manchester derby tickets](${SITE}/manchester-derby-tickets/): Ticket sale windows, prices, official club links and away allocation explained.`,
     `- [Where to watch the Manchester derby](${SITE}/where-to-watch-manchester-derby/): UK and US TV channels, streaming, highlights and radio coverage.`,
     `- [Manchester derby stats and records](${SITE}/articles/manchester-derby-records/): All-time top scorers, archive leaders, biggest wins and head-to-head records.`,
+    `- [Manchester derby records hub](${SITE}/records/): All 15 record pages with data tables, historical records and FAQs.`,
+    ...RECORDS_NAV.map((item) => `- [${item.label}](${SITE}${recordHref(item.slug)}): ${item.description}`),
     `- [Manchester derby rivalry guide](${SITE}/articles/manchester-derby-guide/): Rivals, club differences, chants and common Derbyshire mix-ups.`,
     `- [Guides and stories](${SITE}/articles/): Features on classic derbies, records, shared players, stadiums and first-time guides.`,
     `- [Manchester derby visitor guides](${SITE}/articles/best-accommodation-manchester-derby/): Practical guides for visiting supporters — accommodation, transport, pubs, food, stadium tours, airport transfers, family and budget tips.`,

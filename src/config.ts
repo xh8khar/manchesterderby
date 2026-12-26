@@ -8,7 +8,7 @@ export const config = {
     url: SITE_URL,
     description: 'Manchester City vs Manchester United (Man Utd vs Man City): every derby score, the head-to-head record, next kick-off time, tickets and TV guide.',
     ogLocale: 'en_US',
-    twitterCard: 'summary',
+    twitterCard: 'summary_large_image',
     robots: 'follow, index',
     favicon: '/favicon.svg',
     locale: 'en-US'
@@ -29,7 +29,8 @@ export const config = {
       { key: '/man-city/', label: 'Man City' },
       { key: '/man-united/', label: 'Man United' },
       { key: '/past-matches/', label: 'Past Matches' },
-      { key: '/articles/', label: 'Stories' }
+      { key: '/records/', label: 'Records' },
+      { key: '/articles/', label: 'Articles' }
     ]
   },
   ads: {

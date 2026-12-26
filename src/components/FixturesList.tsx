@@ -18,6 +18,7 @@ export default function FixturesList({ teamKey, initialFixtures }: FixturesListP
   const [fixtures, setFixtures] = useState(initialFixtures);
 
   useEffect(() => {
+    if (import.meta.env.DEV) return;
     let cancelled = false;
     fetchMatches(config.api[teamKey])
       .then((matches) => {

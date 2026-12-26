@@ -27,9 +27,10 @@ function roundLabel(round: string): string {
   return /^\d+$/.test(round) ? `Matchday ${round}` : `${round.charAt(0).toUpperCase()}${round.slice(1)}`;
 }
 
-function managerFor(match: Match, side: 'home' | 'away'): { name: string; country: string } | null {
+function managerFor(match: Match, side: 'home' | 'away', allowCurrentSquad: boolean): { name: string; country: string } | null {
   const direct = side === 'home' ? match.home_manager : match.away_manager;
   if (direct) return { name: direct, country: '' };
+  if (!allowCurrentSquad) return null;
   const team = side === 'home' ? match.home : match.away;
   const key = teamKey(team.team_id);
   if (!key) return null;
@@ -56,8 +57,8 @@ export function buildMatchFaqs(match: Match, archiveSummary: DerbySummary | null
   const lineups = match.lineups || {};
   const homeMissing = lineups.home_missing_players ?? [];
   const awayMissing = lineups.away_missing_players ?? [];
-  const homeManager = managerFor(match, 'home');
-  const awayManager = managerFor(match, 'away');
+  const homeManager = managerFor(match, 'home', !finished);
+  const awayManager = managerFor(match, 'away', !finished);
   const potm = match.player_of_the_match;
 
   const faqs: MatchFaq[] = [];
@@ -115,7 +116,7 @@ export function buildMatchFaqs(match: Match, archiveSummary: DerbySummary | null
   if (derby && archiveSummary) {
     faqs.push({
       q: 'What is the Manchester derby head-to-head record?',
-      a: `In the Manchester Derby archive from 2010–11 onwards there have been ${archiveSummary.total} meetings: Manchester City ${archiveSummary.cityWins} wins, Manchester United ${archiveSummary.unitedWins} wins and ${archiveSummary.draws} draws. City lead the archive goals ${archiveSummary.cityGoals}–${archiveSummary.unitedGoals}. The all-time competitive record to 13 September 2026 is United 81 wins, City 63 wins and 55 draws.`
+      a: `In the all-time Manchester Derby archive there have been ${archiveSummary.total} meetings, including friendlies: Manchester City ${archiveSummary.cityWins} wins, Manchester United ${archiveSummary.unitedWins} wins and ${archiveSummary.draws} draws. City lead the archive goals ${archiveSummary.cityGoals}–${archiveSummary.unitedGoals}. The official 199-match competitive record to 13 September 2026 is United 81 wins, City 63 wins and 55 draws.`
     });
     faqs.push({
       q: 'What is the recent derby form for both clubs?',

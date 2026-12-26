@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RecordsLinks from '../components/RecordsLinks.astro';
 import Countdown from '../components/Countdown';
 import LocalTime from '../components/LocalTime';
 import Layout from '../layouts/Layout.astro';
@@ -8,11 +9,12 @@ import { TEAMS } from '../lib/constants';
 import { cityOutcome, computeSummary, scoreline, shortName, teamKey } from '../lib/derby';
 import { formatDate, seasonOf, venueOf } from '../lib/format';
 import { matchUrl } from '../lib/match-slug';
-import { getDerbies, getUpcomingDerby } from '../lib/server-data';
+import { eventEndDate, eventImage, eventOffers, eventOrganizer } from '../lib/schema';
+import { getArchiveDerbies, getUpcomingDerby } from '../lib/server-data';
 import { getSquad } from '../lib/squad';
 import type { Match } from '../lib/types';
 
-const [derbies, nextDerby] = await Promise.all([getDerbies(), getUpcomingDerby()]);
+const [derbies, nextDerby] = await Promise.all([getArchiveDerbies(), getUpcomingDerby()]);
 const summary = computeSummary(derbies);
 
 const archiveTotal = Math.max(1, summary.total);
@@ -202,7 +204,9 @@ const eventLd = nextDerby
       '@id': `${canonical}#event`,
       name: `${nextDerby.home.name} vs ${nextDerby.away.name}`,
       description: `${nextDerby.home.name} host ${nextDerby.away.name} in the ${nextCompetition}${nextDerby.round ? `, ${nextRound}` : ''}.`,
+      image: [eventImage()],
       startDate: nextDerby.kickoff_utc,
+      endDate: eventEndDate(nextDerby.kickoff_utc),
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: {
@@ -218,7 +222,12 @@ const eventLd = nextDerby
         { '@type': 'SportsTeam', name: nextDerby.home.name },
         { '@type': 'SportsTeam', name: nextDerby.away.name }
       ],
-      organizer: { '@type': 'SportsOrganization', name: nextDerby.league },
+      performer: [
+        { '@type': 'SportsTeam', name: nextDerby.home.name },
+        { '@type': 'SportsTeam', name: nextDerby.away.name }
+      ],
+      organizer: eventOrganizer(nextDerby.league),
+      offers: eventOffers(),
       url: `${config.site.url}${matchUrl(nextDerby)}`
     }
   : null;
@@ -532,6 +541,8 @@ const jsonLd = {
           channels, streaming options and highlights. Manchester Derby is an independent fan site and does not
           provide streams, broadcast links or ticket resale.
         </p>
+
+        <RecordsLinks limit={8} title="Manchester derby records & stats" heading="Derby record book" />
 
         <h2 id="faq">Frequently asked questions about the next Manchester derby</h2>
         <p>

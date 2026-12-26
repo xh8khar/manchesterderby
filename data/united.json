@@ -8,12 +8,12 @@
       "kickoff_utc": "2026-12-27T16:30:00.000Z",
       "kickoff_jst": "28 DEC 2026, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -141,12 +141,12 @@
       "kickoff_utc": "2026-12-30T19:30:00.000Z",
       "kickoff_jst": "31 DEC 2026, 04:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -234,7 +234,7 @@
       "kickoff_utc": "2027-01-02T12:30:00.000Z",
       "kickoff_jst": "02 JAN 2027, 09:30 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10204,
         "name": "Brighton & Hove Albion",
@@ -246,7 +246,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -325,12 +325,12 @@
       "kickoff_utc": "2027-01-07T20:00:00.000Z",
       "kickoff_jst": "08 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -414,7 +414,7 @@
       "kickoff_utc": "2027-01-10T16:30:00.000Z",
       "kickoff_jst": "11 JAN 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/953430.png",
+      "league_logo": "/logos/league/132.png",
       "home": {
         "team_id": 8455,
         "name": "Chelsea",
@@ -426,7 +426,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -503,7 +503,7 @@
       "kickoff_utc": "2027-01-16T17:30:00.000Z",
       "kickoff_jst": "17 JAN 2027, 02:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10252,
         "name": "Aston Villa",
@@ -515,7 +515,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -591,12 +591,12 @@
       "kickoff_utc": "2027-01-20T20:00:00.000Z",
       "kickoff_jst": "21 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/943230.png",
+      "league_logo": "/logos/league/42.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -682,12 +682,12 @@
       "kickoff_utc": "2027-01-24T16:30:00.000Z",
       "kickoff_jst": "25 JAN 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -773,7 +773,7 @@
       "kickoff_utc": "2027-01-27T20:00:00.000Z",
       "kickoff_jst": "28 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/943230.png",
+      "league_logo": "/logos/league/42.png",
       "home": {
         "team_id": 10205,
         "name": "Villarreal",
@@ -785,7 +785,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -862,7 +862,7 @@
       "kickoff_utc": "2027-02-01T20:00:00.000Z",
       "kickoff_jst": "02 FEB 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 9937,
         "name": "Brentford",
@@ -874,7 +874,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -952,12 +952,12 @@
       "kickoff_utc": "2027-02-06T17:30:00.000Z",
       "kickoff_jst": "07 FEB 2027, 02:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1041,12 +1041,12 @@
       "kickoff_utc": "2027-02-09T20:15:00.000Z",
       "kickoff_jst": "10 FEB 2027, 05:15 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1132,7 +1132,7 @@
       "kickoff_utc": "2027-02-21T16:30:00.000Z",
       "kickoff_jst": "22 FEB 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10203,
         "name": "Nottingham Forest",
@@ -1144,7 +1144,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1221,12 +1221,12 @@
       "kickoff_utc": "2027-02-28T16:30:00.000Z",
       "kickoff_jst": "01 MAR 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1307,7 +1307,7 @@
       "kickoff_utc": "2027-03-03T20:00:00.000Z",
       "kickoff_jst": "04 MAR 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 8472,
         "name": "Sunderland",
@@ -1319,7 +1319,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1400,12 +1400,12 @@
       "kickoff_utc": "2027-03-13T15:00:00.000Z",
       "kickoff_jst": "14 MAR 2027, 12:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1486,19 +1486,19 @@
       "kickoff_utc": "2027-03-20T15:00:00.000Z",
       "kickoff_jst": "21 MAR 2027, 12:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 8456,
         "name": "Manchester City",
         "short_name": "Man City",
-        "logo": "https://img.singhs.com.np/team/8456.png",
+        "logo": "/logos/team/8456.png",
         "score": 0
       },
       "away": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1572,12 +1572,12 @@
       "kickoff_utc": "2027-04-10T14:00:00.000Z",
       "kickoff_jst": "10 APR 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1664,7 +1664,7 @@
       "kickoff_utc": "2027-04-17T14:00:00.000Z",
       "kickoff_jst": "17 APR 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 9902,
         "name": "Ipswich Town",
@@ -1676,7 +1676,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1752,12 +1752,12 @@
       "kickoff_utc": "2027-04-24T14:00:00.000Z",
       "kickoff_jst": "24 APR 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1846,7 +1846,7 @@
       "kickoff_utc": "2027-05-01T14:00:00.000Z",
       "kickoff_jst": "01 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 8669,
         "name": "Coventry City",
@@ -1858,7 +1858,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1934,7 +1934,7 @@
       "kickoff_utc": "2027-05-08T14:00:00.000Z",
       "kickoff_jst": "08 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 8678,
         "name": "AFC Bournemouth",
@@ -1946,7 +1946,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -2022,12 +2022,12 @@
       "kickoff_utc": "2027-05-15T14:00:00.000Z",
       "kickoff_jst": "15 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {
@@ -2112,7 +2112,7 @@
       "kickoff_utc": "2027-05-23T14:00:00.000Z",
       "kickoff_jst": "23 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 8586,
         "name": "Tottenham Hotspur",
@@ -2124,7 +2124,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -2203,12 +2203,12 @@
       "kickoff_utc": "2027-05-30T15:00:00.000Z",
       "kickoff_jst": "31 MAY 2027, 12:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "https://img.singhs.com.np/league/47.png",
+      "league_logo": "/logos/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "https://img.singhs.com.np/team/10260.png",
+        "logo": "/logos/team/10260.png",
         "score": 0
       },
       "away": {

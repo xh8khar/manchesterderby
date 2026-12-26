@@ -2,17 +2,49 @@
 
 import ArticleGrid from '../../components/ArticleGrid.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RecordsLinks from '../../components/RecordsLinks.astro';
 import Layout from '../../layouts/Layout.astro';
 import { config } from '../../config';
 import { ARTICLES } from '../../lib/articles';
+import { breadcrumbSchema, faqSchema, itemListSchema, webPageSchema } from '../../lib/schema';
 
 const title = `Manchester Derby Guides & Stories | ${config.site.name}`;
 const description = 'In-depth guides and stories about the Manchester derby, plus visitor guides for seeing City vs United live: accommodation, transport, pubs, food, tickets and matchday tips.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+
+const faqs = [
+  {
+    q: 'How many Manchester derby guides are on the site?',
+    a: `There are ${ARTICLES.length} original guides and stories covering classic derbies, records, shared players, stadiums, the rivalry's history and practical visitor guides for seeing Manchester City vs Manchester United live.`
+  },
+  {
+    q: 'Where can I find Manchester derby records and statistics?',
+    a: 'Our Manchester derby records hub has 15 dedicated data pages covering all-time top scorers, head-to-head records, biggest wins, fastest goals, most appearances, managers and more.'
+  },
+  {
+    q: 'What visitor guides are available?',
+    a: 'The visitor guides cover accommodation, getting to Old Trafford and the Etihad Stadium, parking, pubs, food, stadium tours, matchday itineraries, accessibility, family trips and budget planning.'
+  }
+];
+
+const webPageLd = webPageSchema({ type: 'CollectionPage', name: title, description, path: '/articles/' });
+const itemListLd = itemListSchema(
+  'Manchester Derby Guides & Stories',
+  ARTICLES.map((article) => ({
+    name: article.title,
+    url: new URL(`/articles/${article.slug}/`, config.site.url).toString()
+  })),
+  description
+);
+const breadcrumbLd = breadcrumbSchema([
+  { href: '/', label: 'Derby History' },
+  { label: 'Guides & Stories' }
+]);
+const faqLd = faqSchema(faqs);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
-  <div class="page-container">
+  <div class="page-container articles-hub">
     <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Guides & Stories' }]} />
     <header class="page-hero">
       <p class="kicker">Long reads</p>
@@ -34,5 +66,21 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
       </p>
       <a class="btn" href="/history/">Read the Manchester derby history </a>
     </section>
+    <section class="page-note" aria-labelledby="articles-faq-title">
+      <h2 id="articles-faq-title">Guides &amp; stories FAQs</h2>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <RecordsLinks limit={8} title="Manchester derby records" heading="Stats & records" />
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(webPageLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(itemListLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

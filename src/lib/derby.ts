@@ -15,6 +15,13 @@ export function isDerby(match: Match): boolean {
     (home === UNITED_ID && away === CITY_ID);
 }
 
+export const MODERN_ARCHIVE_START = '2010-07-01T00:00:00.000Z';
+
+export function isModernArchive(match: Match): boolean {
+  const time = new Date(match.kickoff_utc).getTime();
+  return !Number.isNaN(time) && time >= new Date(MODERN_ARCHIVE_START).getTime();
+}
+
 export function scoreline(match: Match): { home: number; away: number } {
   return {
     home: Number(match.home.score) || 0,

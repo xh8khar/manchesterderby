@@ -8,6 +8,7 @@ import { TEAMS } from '../../lib/constants';
 import { computeSummary, isDerby, scoreline, shortName, teamKey } from '../../lib/derby';
 import { formatDate, venueOf } from '../../lib/format';
 import { buildMatchFaqs } from '../../lib/match-faqs';
+import { breadcrumbSchema, eventEndDate, eventImage, eventOffers, eventOrganizer } from '../../lib/schema';
 import { getDerbies, getMatchBySlug } from '../../lib/server-data';
 
 export const prerender = false;
@@ -59,7 +60,9 @@ const jsonLd = match
       name: `${match.home.name} vs ${match.away.name}`,
       description,
       url: canonical,
+      image: [eventImage()],
       startDate: match.kickoff_utc,
+      endDate: eventEndDate(match.kickoff_utc),
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: {
@@ -75,7 +78,12 @@ const jsonLd = match
         { '@type': 'SportsTeam', name: match.home.name },
         { '@type': 'SportsTeam', name: match.away.name }
       ],
-      organizer: { '@type': 'SportsOrganization', name: match.league }
+      performer: [
+        { '@type': 'SportsTeam', name: match.home.name },
+        { '@type': 'SportsTeam', name: match.away.name }
+      ],
+      organizer: eventOrganizer(match.league),
+      offers: eventOffers(finished)
     }
   : null;
 
@@ -90,9 +98,11 @@ const faqLd = match
       }))
     }
   : null;
+
+const breadcrumbLd = breadcrumbSchema(crumbs);
 ---
 
-<Layout title={title} description={description} image={ogImage} canonical={canonical}>
+<Layout title={title} description={description} image={ogImage} canonical={canonical} robots={match ? config.site.robots : 'noindex, follow'}>
   <div class="page-container">
     <Breadcrumbs items={crumbs} />
     {match ? (
@@ -115,5 +125,6 @@ const faqLd = match
     )}
   </div>
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
 </Layout>

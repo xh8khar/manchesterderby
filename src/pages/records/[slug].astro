@@ -1,0 +1,77 @@
+---
+import RecordTable from '../../components/RecordTable.astro';
+import RecordsLinks from '../../components/RecordsLinks.astro';
+import ArticleShell from '../../layouts/ArticleShell.astro';
+import { config } from '../../config';
+import { getDerbies } from '../../lib/server-data';
+import { buildRecordPages } from '../../lib/records';
+import { RECORDS_NAV, recordHref } from '../../lib/records-nav';
+import { datasetSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return RECORDS_NAV.map((item) => ({ params: { slug: item.slug } }));
+}
+
+const derbies = await getDerbies();
+const pages = buildRecordPages(derbies);
+const page = pages.find((item) => item.slug === Astro.params.slug);
+
+if (!page) {
+  throw new Error(`Unknown record page: ${Astro.params.slug}`);
+}
+
+const siblings = RECORDS_NAV.filter((item) => item.slug !== page.slug).map((item) => ({
+  href: recordHref(item.slug),
+  label: item.menuLabel
+}));
+
+const related = [...page.related, ...siblings.slice(0, 2)];
+const datasetLd = datasetSchema({
+  name: page.title,
+  description: page.description,
+  path: recordHref(page.slug),
+  temporalCoverage: '1881/2026',
+  variableMeasured: ['Matches', 'Wins', 'Draws', 'Goals', 'Players', 'Managers']
+});
+const canonicalUrl = new URL(recordHref(page.slug), config.site.url).toString();
+---
+
+<ArticleShell
+  title={page.title}
+  pageTitle={page.pageTitle}
+  description={page.description}
+  eyebrow={page.eyebrow}
+  lead={page.lead}
+  meta={page.meta}
+  canonical={canonicalUrl}
+  faqs={page.faqs}
+  related={related}
+  extraLd={datasetLd}
+  variant="record"
+  crests
+  breadcrumbs={[
+    { href: '/', label: 'Derby History' },
+    { href: '/records/', label: 'Records' },
+    { label: page.title }
+  ]}
+>
+  {page.sections.map((section) => (
+    <section class="record-section">
+      <h2>{section.heading}</h2>
+      {section.intro?.map((paragraph) => <p set:html={paragraph} />)}
+      {section.facts && (
+        <div class="fact-grid">
+          {section.facts.map((fact) => (
+            <div class={`fact${fact.tone ? ` fact--${fact.tone}` : ''}`}>
+              <span class="fact-value">{fact.value}</span>
+              <span class="fact-label">{fact.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {section.tables?.map((table) => <RecordTable table={table} heading={section.heading} />)}
+      {section.after?.map((paragraph) => <p set:html={paragraph} />)}
+    </section>
+  ))}
+  <RecordsLinks />
+</ArticleShell>

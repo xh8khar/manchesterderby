@@ -16,6 +16,7 @@ export default function PastMatchesList({ teamKey, initialMatches }: PastMatches
   const [matches, setMatches] = useState(initialMatches);
 
   useEffect(() => {
+    if (import.meta.env.DEV) return;
     let cancelled = false;
     fetchMatches(config.api.past)
       .then((all) => {

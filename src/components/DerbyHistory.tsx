@@ -24,6 +24,7 @@ export default function DerbyHistory({ initialDerbies }: { initialDerbies: Match
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
 
   useEffect(() => {
+    if (import.meta.env.DEV) return;
     let cancelled = false;
     fetchMatches(config.api.past)
       .then((matches) => {

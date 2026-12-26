@@ -117,7 +117,7 @@ export default function Hero({ initialSummary, initialNextDerby }: HeroProps) {
           </div>
           <div className="h2h-goals h2h-goals--right">
             <span>Archive span</span>
-            <strong>2010 – 2026</strong>
+            <strong>1881 – 2026</strong>
           </div>
         </div>
       </section>

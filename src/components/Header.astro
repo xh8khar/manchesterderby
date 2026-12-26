@@ -15,9 +15,25 @@ const navKey = (key: string): string => {
   if (target === '/' || target === '/history') return 'history';
   if (target === '/man-city') return 'city';
   if (target === '/man-united') return 'united';
+  if (target === '/records') return 'records';
   if (target === '/articles') return 'stories';
   return 'past';
 };
+
+const navItems = config.nav.menuItems.map((item) => {
+  const children = 'children' in item ? item.children : undefined;
+  return {
+    key: item.key,
+    label: item.label,
+    active: isActive(item.key),
+    dataNav: navKey(item.key),
+    children: children?.map((child) => ({
+      href: child.href,
+      label: child.label,
+      active: path === child.href.replace(/\/+$/, '') || `${path}/` === child.href
+    }))
+  };
+});
 
 ---
 
@@ -37,19 +53,54 @@ const navKey = (key: string): string => {
       <span></span>
     </button>
     <nav class="site-nav" id="site-menu" aria-label="Primary">
-      {config.nav.menuItems.map((item) => {
-        const active = isActive(item.key);
-        return (
+      {navItems.map((item) =>
+        item.children ? (
+          <div class={`nav-group${item.active ? ' is-active' : ''}`} data-nav-group>
+            <div class="nav-group-row">
+              <a
+                href={item.key}
+                data-nav={item.dataNav}
+                class={item.active ? 'is-active' : undefined}
+                aria-current={item.active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+              <button
+                class="nav-group-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="records-submenu"
+                aria-label="Toggle Records menu"
+              >
+                <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true">
+                  <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div class="nav-submenu" id="records-submenu">
+              <a class="nav-submenu-all" href={item.key}>All Records</a>
+              {item.children.map((child) => (
+                <a
+                  href={child.href}
+                  class={child.active ? 'is-active' : undefined}
+                  aria-current={child.active ? 'page' : undefined}
+                >
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
           <a
             href={item.key}
-            data-nav={navKey(item.key)}
-            class={active ? 'is-active' : undefined}
-            aria-current={active ? 'page' : undefined}
+            data-nav={item.dataNav}
+            class={item.active ? 'is-active' : undefined}
+            aria-current={item.active ? 'page' : undefined}
           >
             {item.label}
           </a>
-        );
-      })}
+        )
+      )}
       <a class="nav-cta" href="/next-derby/">Next derby </a>
     </nav>
   </div>
@@ -60,15 +111,30 @@ const navKey = (key: string): string => {
   const toggle = header?.querySelector<HTMLButtonElement>('.nav-toggle');
   const nav = header?.querySelector<HTMLElement>('.site-nav');
 
+  const group = header?.querySelector<HTMLElement>('[data-nav-group]');
+  const groupToggle = group?.querySelector<HTMLButtonElement>('.nav-group-toggle');
+
+  const setGroupOpen = (open: boolean) => {
+    if (!group || !groupToggle) return;
+    group.classList.toggle('is-open', open);
+    groupToggle.setAttribute('aria-expanded', String(open));
+  };
+
   const setOpen = (open: boolean) => {
     if (!header || !toggle) return;
     header.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!open) setGroupOpen(false);
   };
 
   toggle?.addEventListener('click', () => {
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  groupToggle?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setGroupOpen(group?.classList.contains('is-open') !== true);
   });
 
   nav?.querySelectorAll('a').forEach((link) => {
@@ -76,11 +142,18 @@ const navKey = (key: string): string => {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 1024) setOpen(false);
+    if (window.innerWidth > 1024) {
+      setOpen(false);
+    } else if (window.innerWidth <= 1024) {
+      setGroupOpen(false);
+    }
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key === 'Escape') {
+      setOpen(false);
+      setGroupOpen(false);
+    }
   });
 
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -88,6 +161,9 @@ const navKey = (key: string): string => {
   window.addEventListener('scroll', onScroll, { passive: true });
 
   document.addEventListener('click', (event) => {
+    if (group?.classList.contains('is-open') && !group.contains(event.target as Node)) {
+      setGroupOpen(false);
+    }
     if (!header?.classList.contains('is-open')) return;
     if (!header.contains(event.target as Node)) setOpen(false);
   });

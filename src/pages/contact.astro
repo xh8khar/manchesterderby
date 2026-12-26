@@ -2,10 +2,30 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
 
 const title = `Contact | ${config.site.name}`;
 const description = 'Get in touch with Manchester Derby about corrections, feedback, advertising, or general questions.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+
+const faqs = [
+  {
+    q: 'How do I report a match data correction?',
+    a: 'Email us with the match date, both teams, the field you believe is wrong and, if possible, a link to the page. We check every report against the source data and historical records.'
+  },
+  {
+    q: 'Does Manchester Derby sell match tickets or streams?',
+    a: 'No. Manchester Derby is an independent fan reference site. We do not sell or resell tickets, and we do not provide live streams or unofficial broadcast links.'
+  },
+  {
+    q: 'How quickly do you reply?',
+    a: 'We read every message and usually reply within a couple of working days. Advertising and copyright enquiries should include the relevant details in the subject line.'
+  }
+];
+
+const webPageLd = webPageSchema({ type: 'ContactPage', name: title, description, path: '/contact/' });
+const breadcrumbLd = breadcrumbSchema([{ href: '/', label: 'Derby History' }, { label: 'Contact' }]);
+const faqLd = faqSchema(faqs);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
@@ -39,9 +59,23 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
         <p>
           For common questions about the rivalry, our <a href="/history/">Manchester derby history article</a>
           answers many of them, including the all-time head-to-head record, the biggest wins, and the players who
-          have represented both clubs.
+          have represented both clubs. You can also browse the <a href="/records/">Manchester derby records hub</a>
+          for all-time stats and tables.
         </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </article>
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(webPageLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

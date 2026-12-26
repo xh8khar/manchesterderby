@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
 ---
 
-<Layout title={`Page Not Found | ${config.site.name}`} description="The page you are looking for could not be found.">
+<Layout title={`Page Not Found | ${config.site.name}`} description="The page you are looking for could not be found." robots="noindex, follow">
   <div class="page-container">
     <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Page Not Found' }]} />
     <div class="not-found">

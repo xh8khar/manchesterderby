@@ -1,6 +1,7 @@
 ---
 import ArticleShell from '../../layouts/ArticleShell.astro';
-import { getDerbies } from '../../lib/server-data';
+import RecordsLinks from '../../components/RecordsLinks.astro';
+import { getArchiveDerbies } from '../../lib/server-data';
 import type { Match } from '../../lib/types';
 
 interface DerbyEvent {
@@ -25,7 +26,7 @@ type ArchiveMatch = Omit<Match, 'events'> & {
   away_scorers?: Scorer[];
 };
 
-const derbies = (await getDerbies()) as ArchiveMatch[];
+const derbies = (await getArchiveDerbies()) as ArchiveMatch[];
 
 function topScorers(matches: ArchiveMatch[], limit = 10) {
   const goals = new Map<string, { player: string; goals: number; team: string }>();
@@ -316,4 +317,8 @@ const meta = 'Statistics & records · Facts as of 13 September 2026';
     full list of results, filter by competition or season, or open any match for line-ups and head-to-head detail
     on our archive pages.
   </p>
+  <RecordsLinks
+    title="All Manchester derby record pages"
+    intro="Each record has a dedicated page with full data tables, historical context and FAQs."
+  />
 </ArticleShell>

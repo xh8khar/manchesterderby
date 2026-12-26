@@ -3,13 +3,17 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FixturesList from '../components/FixturesList';
 import PastMatchesList from '../components/PastMatchesList';
+import RecordsLinks from '../components/RecordsLinks.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import TrophyTimeline from '../components/TrophyTimeline.astro';
 import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
 import { TEAMS } from '../lib/constants';
-import { outcomeForTeam } from '../lib/derby';
+import { computeSummary, outcomeForTeam } from '../lib/derby';
 import { formatDate, venueOf } from '../lib/format';
 import { matchUrl } from '../lib/match-slug';
-import { getFixtures, getPastMatchesForTeam } from '../lib/server-data';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '../lib/schema';
+import { getArchiveDerbies, getFixtures, getPastMatchesForTeam } from '../lib/server-data';
 import { GROUP_LABELS, getSquad, squadSize } from '../lib/squad';
 
 const key = 'united' as const;
@@ -45,6 +49,50 @@ const latestResult = latest
 const title = `Manchester United Results, Fixtures & Last Game — Man United | ${config.site.name}`;
 const description = 'Manchester United (Man United) last game, score, upcoming fixtures, squad and every past result in the archive — including the next Manchester derby.';
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
+const derbySummary = computeSummary(await getArchiveDerbies());
+const managerName = squad.coach?.name || 'to be confirmed';
+
+const faqs = [
+  {
+    q: 'Who is the Manchester United manager?',
+    a: `Manchester United’s head coach for the ${squad.season} season is listed as ${managerName} on our squad page, sourced from the current first-team data.`
+  },
+  {
+    q: 'Where does Manchester United play home matches?',
+    a: 'Manchester United play at Old Trafford, in the borough of Trafford just west of Manchester city centre. The ground has been United’s home since 1910.'
+  },
+  {
+    q: 'How many Manchester United fixtures are in the archive?',
+    a: `This page currently lists ${fixtures.length} upcoming Manchester United fixtures and ${pastMatches.length} finished United matches, including Premier League, European and domestic cup games.`
+  },
+  {
+    q: 'How have Manchester United done in recent Manchester derbies?',
+    a: `In the site’s archive from 2010–11 to 2026–27, United have won ${derbySummary.unitedWins} derbies, drawn ${derbySummary.draws} and lost ${derbySummary.cityWins}, scoring ${derbySummary.unitedGoals} goals to City’s ${derbySummary.cityGoals} across ${derbySummary.total} meetings. The all-time competitive record to 13 September 2026 is United 81 wins, City 63 and 55 draws.`
+  }
+];
+
+const webPageLd = webPageSchema({
+  type: 'CollectionPage',
+  name: title,
+  description,
+  path: '/man-united/'
+});
+const teamLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsTeam',
+  name: teamInfo.name,
+  alternateName: teamInfo.short,
+  sport: 'Football',
+  url: canonical,
+  logo: teamInfo.logo,
+  location: { '@type': 'Place', name: 'Old Trafford', address: { '@type': 'PostalAddress', addressLocality: 'Stretford, Greater Manchester', addressCountry: 'GB' } },
+  memberOf: { '@type': 'SportsOrganization', name: 'Premier League' }
+};
+const breadcrumbLd = breadcrumbSchema([
+  { href: '/', label: 'Derby History' },
+  { label: teamInfo.name }
+]);
+const faqLd = faqSchema(faqs);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
@@ -77,6 +125,7 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
         </div>
       )}
       <a class="club-switch" href="/man-city/">Manchester City hub </a>
+      <SocialLinks team="united" />
     </header>
     <section class="squad-section squad-section--united" aria-labelledby="united-squad-title">
       <div class="section-head">
@@ -154,6 +203,24 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
       <FixturesList teamKey={key} initialFixtures={fixtures} client:load />
       <PastMatchesList teamKey={key} initialMatches={pastMatches} client:load />
     </section>
+    <section class="page-note" aria-labelledby="united-context-title">
+      <h2 id="united-context-title">About Manchester United</h2>
+      <p>
+        Manchester United were founded in 1878 as Newton Heath LYR and adopted their current name in 1902.
+        Known as the Red Devils, United moved to Old Trafford in 1910 and built a global following through the
+        Busby Babes, the 1968 European Cup triumph and Sir Alex Ferguson's era of unprecedented success, including
+        the 1999 treble and a record 20 English league titles. The Stretford End remains one of the most famous
+        stands in world football.
+      </p>
+      <p>
+        United's rivalry with Manchester City is the defining fixture of the city: two clubs separated by roughly
+        four miles, contesting bragging rights from Victorian Manchester to the modern title races. United's red
+        shirt and Old Trafford heritage are the other half of the derby story. Read the
+        <a href="/history/">full derby history</a>, see the next meeting on the
+        <a href="/next-derby/">next Manchester derby</a> page, or dive into
+        <a href="/records/">Manchester derby records and stats</a>.
+      </p>
+    </section>
     <section class="page-note" aria-labelledby="united-archive-title">
       <h2 id="united-archive-title">About the Manchester United archive</h2>
       <p>
@@ -171,5 +238,22 @@ const canonical = new URL(Astro.url.pathname, config.site.url).toString();
         the city.
       </p>
     </section>
+    <TrophyTimeline team="united" />
+    <section class="page-note" aria-labelledby="united-faq-title">
+      <h2 id="united-faq-title">Manchester United FAQs</h2>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <RecordsLinks limit={8} title="Manchester derby records" heading="City vs United stats" />
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(webPageLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(teamLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Layout>

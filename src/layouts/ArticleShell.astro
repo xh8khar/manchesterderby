@@ -21,6 +21,9 @@ interface Props {
   faqs?: Faq[];
   related?: Array<{ href: string; label: string }>;
   breadcrumbs?: Array<{ href?: string; label: string }>;
+  extraLd?: Record<string, unknown> | Array<Record<string, unknown>> | null;
+  variant?: string;
+  crests?: boolean;
 }
 
 const {
@@ -35,7 +38,10 @@ const {
   updated = '2026-12-24',
   faqs = [],
   related = [],
-  breadcrumbs
+  breadcrumbs,
+  extraLd = null,
+  variant,
+  crests = false
 } = Astro.props;
 
 const articleLd = {
@@ -45,10 +51,18 @@ const articleLd = {
   description,
   datePublished: published,
   dateModified: updated,
-  author: { '@type': 'Organization', name: config.site.name },
-  publisher: { '@type': 'Organization', name: config.site.name },
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: config.site.name, url: config.site.url },
+  publisher: {
+    '@type': 'Organization',
+    name: config.site.name,
+    url: config.site.url,
+    logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', config.site.url).toString() }
+  },
   mainEntityOfPage: canonical
 };
+
+const extraLdList = extraLd ? (Array.isArray(extraLd) ? extraLd : [extraLd]) : [];
 
 const faqLd = faqs.length ? {
   '@context': 'https://schema.org',
@@ -59,17 +73,37 @@ const faqLd = faqs.length ? {
     acceptedAnswer: { '@type': 'Answer', text: item.a }
   }))
 } : null;
+
+const crumbItems = breadcrumbs ?? [
+  { href: '/', label: 'Derby History' },
+  { href: '/articles/', label: 'Guides & Stories' },
+  { label: title }
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbItems.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, config.site.url).toString() } : {})
+  }))
+};
 ---
 
-<Layout title={pageTitle || `${title} | ${config.site.name}`} description={description} canonical={canonical}>
+<Layout title={pageTitle || `${title} | ${config.site.name}`} description={description} canonical={canonical} type="article">
   <div class="page-container">
-    <Breadcrumbs items={breadcrumbs ?? [
-      { href: '/', label: 'Derby History' },
-      { href: '/articles/', label: 'Guides & Stories' },
-      { label: title }
-    ]} />
-    <article class="article-card">
+    <Breadcrumbs items={crumbItems} />
+    <article class:list={['article-card', variant && `article-card--${variant}`]}>
       <header class="article-hero">
+        {crests && (
+          <div class="article-hero-crests" aria-hidden="true">
+            <img src="/logos/team/8456.png" alt="" width="56" height="56" />
+            <span>vs</span>
+            <img src="/logos/team/10260.png" alt="" width="56" height="56" />
+          </div>
+        )}
         <p class="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p class="article-lead">{lead}</p>
@@ -105,5 +139,7 @@ const faqLd = faqs.length ? {
     </article>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  {extraLdList.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
 </Layout>
