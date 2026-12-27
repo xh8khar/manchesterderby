@@ -37,7 +37,7 @@ const latest = pastMatches[0];
 const latestIsHome = latest ? Number(latest.home.team_id) === teamInfo.id : false;
 const latestOpponent = latest ? (latestIsHome ? latest.away.name : latest.home.name) : '';
 const latestScore = latest ? `${latestIsHome ? latest.home.score : latest.away.score}–${latestIsHome ? latest.away.score : latest.home.score}` : '';
-const latestDate = latest ? formatDate(latest.kickoff_utc, 'longDate', 'UTC') : '';
+const latestDate = latest ? formatDate(latest.kickoff_utc, 'mediumDate', 'UTC') : '';
 const latestResult = latest
   ? Number(latestIsHome ? latest.home.score : latest.away.score) > Number(latestIsHome ? latest.away.score : latest.home.score)
     ? 'Won'
@@ -117,9 +117,16 @@ const faqLd = faqSchema(faqs);
         <div><strong>{losses}</strong><span>Losses</span></div>
       </div>
       {latest && (
-        <div class="club-latest">
+        <div
+          class="club-latest"
+          aria-label={`Last game: ${latestResult} ${latestScore} vs ${latestOpponent}, ${latestDate}, ${latest.league}, ${venueOf(latest)}`}
+        >
           <span class="club-latest-label">Last game</span>
-          <strong>{latestResult} {latestScore} vs {latestOpponent}</strong>
+          <span class="club-fixture">
+            <img src={latest.home.logo} alt={latest.home.name} width="28" height="28" loading="lazy" />
+            <strong>{latest.home.score}–{latest.away.score}</strong>
+            <img src={latest.away.logo} alt={latest.away.name} width="28" height="28" loading="lazy" />
+          </span>
           <span>{latestDate} · {latest.league} · {venueOf(latest)}</span>
           <a href={matchUrl(latest)}>Match details</a>
         </div>

@@ -113,6 +113,21 @@ export function findNextDerby(upcomingMatches: Match[]): Match | null {
   return derbies.find((m) => new Date(m.kickoff_utc).getTime() >= now) || derbies[0] || null;
 }
 
+export function upcomingFor(team: TeamKey, matches: Match[], limit?: number): Match[] {
+  const id = TEAMS[team].id;
+  const now = Date.now();
+  const upcoming = matches
+    .filter((match) => {
+      const home = Number(match.home.team_id);
+      const away = Number(match.away.team_id);
+      if (home !== id && away !== id) return false;
+      const kickoff = new Date(match.kickoff_utc).getTime();
+      return !Number.isNaN(kickoff) && kickoff > now;
+    })
+    .sort((a, b) => new Date(a.kickoff_utc).getTime() - new Date(b.kickoff_utc).getTime());
+  return typeof limit === 'number' ? upcoming.slice(0, limit) : upcoming;
+}
+
 export function fixturesFor(team: TeamKey, matches: Match[]): Match[] {
   const id = TEAMS[team].id;
   return matches

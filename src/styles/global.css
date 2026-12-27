@@ -2218,12 +2218,64 @@ main {
   font-weight: 700;
 }
 
+.club-fixture {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.club-fixture img {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.club-fixture strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.club-fixture-vs {
+  font-family: var(--font-cond);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.club-latest a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(0, 0, 0, 0.22);
+  color: #fff;
+  font-family: var(--font-cond);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
 .club-latest a {
   margin-left: auto;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+
+.club-latest a:hover {
+  background: rgba(0, 0, 0, 0.42);
+  border-color: rgba(255, 255, 255, 0.58);
 }
 
 .club-switch {
@@ -4186,6 +4238,26 @@ main {
   .club-hero-stats span {
     font-size: 0.7rem;
     letter-spacing: 0.11em;
+  }
+
+  .club-latest {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .club-latest strong,
+  .club-latest span {
+    overflow-wrap: anywhere;
+  }
+
+  .club-latest a {
+    margin-left: 0;
+    margin-top: 4px;
+    justify-self: start;
   }
 
   .page-hero {
@@ -6168,13 +6240,27 @@ p, li {
 .club-record-arrow {
   margin-left: auto;
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(0, 0, 0, 0.24);
   font-family: var(--font-cond);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.1em;
+  line-height: 1.2;
   text-transform: uppercase;
   color: #fff;
-  opacity: 0.86;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.club-record-card:hover .club-record-arrow {
+  background: rgba(0, 0, 0, 0.42);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 .records-hub .record-section {
@@ -6522,10 +6608,13 @@ p, li {
     flex-wrap: wrap;
   }
 
+  .club-record-copy {
+    flex: 1 1 calc(100% - 72px);
+  }
+
   .club-record-arrow {
-    margin-left: 0;
-    flex-basis: 100%;
-    padding-left: 72px;
+    margin-left: 72px;
+    flex-basis: auto;
   }
 }
 

@@ -1,10 +1,11 @@
 import { CITY_ID, UNITED_ID } from './constants';
 import type { Match } from './types';
 
-export type DateMode = 'shortDate' | 'longDate' | 'year' | 'time' | 'timeTz' | 'datetime';
+export type DateMode = 'shortDate' | 'mediumDate' | 'longDate' | 'year' | 'time' | 'timeTz' | 'datetime';
 
 const DATE_OPTIONS: Record<DateMode, Intl.DateTimeFormatOptions> = {
   shortDate: { day: 'numeric', month: 'short' },
+  mediumDate: { day: 'numeric', month: 'short', year: 'numeric' },
   longDate: { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' },
   year: { year: 'numeric' },
   time: { hour: '2-digit', minute: '2-digit' },

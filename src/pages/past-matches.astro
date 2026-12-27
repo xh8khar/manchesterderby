@@ -56,10 +56,15 @@ const faqLd = faqSchema(faqs);
 ---
 
 <Layout title={title} description={description} canonical={canonical}>
-  <div class="page-container">
+  <div class="page-container records-hub">
     <Breadcrumbs items={[{ href: '/', label: 'Derby History' }, { label: 'Past Matches' }]} />
-    <header class="page-hero">
-      <p class="kicker">The full archive</p>
+    <header class="page-hero records-hero">
+      <div class="records-hero-crests" aria-hidden="true">
+        <img src="/logos/team/8456.png" alt="" width="58" height="58" />
+        <span>vs</span>
+        <img src="/logos/team/10260.png" alt="" width="58" height="58" />
+      </div>
+      <p class="kicker">The full archive · 1881–2026</p>
       <h1>Past <span class="grad-text">Matches</span></h1>
       <p class="page-hero-sub">
         Every finished Manchester City, Manchester United, and Manchester derby match in the archive — filter by
@@ -72,7 +77,7 @@ const faqLd = faqSchema(faqs);
         <div><strong>{goalCount}</strong><span>Goals</span></div>
       </div>
     </header>
-    <section class="view past-page" aria-label="All past matches">
+    <section class="view record-section" aria-label="All past matches">
       <PastMatchesExplorer initialMatches={matches} client:load />
     </section>
     <section class="page-note" aria-labelledby="past-note-title">
