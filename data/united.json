@@ -1,139 +1,6 @@
 {
   "matches": [
     {
-      "match_id": 5795582,
-      "league": "Premier League",
-      "league_id": 47,
-      "round": "17",
-      "kickoff_utc": "2026-12-27T16:30:00.000Z",
-      "kickoff_jst": "28 DEC 2026, 01:30 AM",
-      "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
-      "home": {
-        "team_id": 10260,
-        "name": "Manchester United",
-        "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
-        "score": 0
-      },
-      "away": {
-        "team_id": 10203,
-        "name": "Nottingham Forest",
-        "short_name": "Nottingham",
-        "logo": "https://img.singhs.com.np/team/10203.png",
-        "score": 0
-      },
-      "score": "0 - 0",
-      "home_scorer": "",
-      "away_scorer": "",
-      "home_scorers": [],
-      "away_scorers": [],
-      "venue": "Old Trafford",
-      "venue_city": "Manchester",
-      "venue_country": "England",
-      "venue_lat": 53.463094458,
-      "venue_lng": -2.29137361,
-      "stadium_capacity": 74244,
-      "stadium_surface": "grass",
-      "referee": "Andy Madley",
-      "attendance": 0,
-      "home_manager": "Mauricio Pochettino",
-      "away_manager": "Oliver Glasner",
-      "h2h": {
-        "homeWins": 7,
-        "draws": 1,
-        "awayWins": 3
-      },
-      "pregame_form": {
-        "home": "LWDLL",
-        "away": "WDDDW"
-      },
-      "lineup_type": "lastStarting11",
-      "lineups": {
-        "home_formation": "4-2-3-1",
-        "away_formation": "3-4-2-1",
-        "home_players": [
-          "Senne Lammens",
-          "Noussair Mazraoui",
-          "Harry Maguire",
-          "Luke Shaw",
-          "Diogo Dalot",
-          "Andrey Santos",
-          "Kobbie Mainoo",
-          "Bryan Mbeumo",
-          "Bruno Fernandes",
-          "Mason Mount",
-          "Marcus Rashford"
-        ],
-        "away_players": [
-          "Matz Sels",
-          "Jair Cunha",
-          "Nikola Milenković",
-          "Ousmane Diomande",
-          "Daniel Muñoz",
-          "Xaver Schlager",
-          "Ibrahim Sangaré",
-          "Luca Netz",
-          "Dan Ndoye",
-          "Morgan Gibbs-White",
-          "Liam Delap"
-        ],
-        "home_subs": [
-          "Karl Darlow",
-          "Ayden Heaven",
-          "Reece Munro",
-          "Youri Tielemans",
-          "Amad Diallo",
-          "Joshua Zirkzee",
-          "Matheus Cunha",
-          "Patrick Dorgu",
-          "Shea Lacey"
-        ],
-        "away_subs": [
-          "John Victor",
-          "Steven Benda",
-          "Grady McDonnell",
-          "Neco Williams",
-          "Ola Aina",
-          "Ryan Yates",
-          "Arnaud Kalimuendo-Muinga",
-          "Callum Hudson-Odoi",
-          "Igor Jesus"
-        ],
-        "home_missing_players": [
-          "Matthijs de Ligt",
-          "Lisandro Martínez",
-          "Leny Yoro",
-          "Carlos Baleba",
-          "Manuel Ugarte",
-          "Benjamin Šeško"
-        ],
-        "away_missing_players": [
-          "Nicolò Savona",
-          "James McAtee",
-          "Nicolás Domínguez",
-          "Chris Wood"
-        ]
-      },
-      "events": [],
-      "stats": {},
-      "weather": {
-        "temperature": 9,
-        "description": "Light Rain",
-        "wind_speed": 5,
-        "wind_direction": "WSW",
-        "humidity": 86,
-        "precipitation": 0.2,
-        "cloud_cover": 98
-      },
-      "player_of_the_match": {
-        "name": "",
-        "team": "",
-        "rating": 0,
-        "minutes_played": 0
-      }
-    },
-    {
       "match_id": 5795592,
       "league": "Premier League",
       "league_id": 47,
@@ -141,12 +8,12 @@
       "kickoff_utc": "2026-12-30T19:30:00.000Z",
       "kickoff_jst": "31 DEC 2026, 04:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -170,42 +37,67 @@
       "stadium_surface": "grass",
       "referee": "Stuart Attwell",
       "attendance": 0,
-      "home_manager": "",
-      "away_manager": "",
+      "home_manager": "Mauricio Pochettino",
+      "away_manager": "Régis Le Bris",
       "h2h": {
         "homeWins": 12,
         "draws": 3,
         "awayWins": 3
       },
       "pregame_form": {
-        "home": "LWDLL",
-        "away": "WLDLD"
+        "home": "WDLLW",
+        "away": "LDLDW"
       },
-      "lineup_type": "unavailable",
+      "lineup_type": "predicted",
       "lineups": {
-        "home_formation": "",
-        "away_formation": "",
-        "home_players": [],
-        "away_players": [],
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-5-2",
+        "home_players": [
+          "Senne Lammens",
+          "Noussair Mazraoui",
+          "Harry Maguire",
+          "Luke Shaw",
+          "Diogo Dalot",
+          "Youri Tielemans",
+          "Kobbie Mainoo",
+          "Bryan Mbeumo",
+          "Bruno Fernandes",
+          "Mason Mount",
+          "Marcus Rashford"
+        ],
+        "away_players": [
+          "Robin Roefs",
+          "Nordi Mukiele",
+          "Kevin Danso",
+          "Luke O'Nien",
+          "Trai Hume",
+          "Habib Diarra",
+          "Jules Ahoka",
+          "Noah Sadiki",
+          "Reinildo",
+          "Timur Tuterov",
+          "Nilson Angulo"
+        ],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Matheus Cunha",
           "Matthijs de Ligt",
-          "Leny Yoro",
           "Lisandro Martínez",
+          "Leny Yoro",
           "Carlos Baleba",
+          "Manuel Ugarte",
           "Benjamin Šeško",
-          "Manuel Ugarte"
+          "Patrick Dorgu"
         ],
         "away_missing_players": [
-          "Brian Brobbey",
-          "Alan Browne",
-          "Wilson Isidor",
-          "Chemsdine Talbi",
+          "Chris Rigg",
           "Enzo Le Fée",
+          "Romaine Mundle",
+          "Alan Browne",
           "Granit Xhaka",
-          "Daniel Ballard",
-          "Romaine Mundle"
+          "Brian Brobbey",
+          "Chemsdine Talbi"
         ]
       },
       "events": [],
@@ -213,11 +105,11 @@
       "weather": {
         "temperature": 4,
         "description": "Showers",
-        "wind_speed": 3,
-        "wind_direction": "WSW",
-        "humidity": 87,
+        "wind_speed": 4,
+        "wind_direction": "SW",
+        "humidity": 82,
         "precipitation": 0.2,
-        "cloud_cover": 60
+        "cloud_cover": 77
       },
       "player_of_the_match": {
         "name": "",
@@ -234,7 +126,7 @@
       "kickoff_utc": "2027-01-02T12:30:00.000Z",
       "kickoff_jst": "02 JAN 2027, 09:30 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10204,
         "name": "Brighton & Hove Albion",
@@ -246,7 +138,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -271,10 +163,10 @@
         "awayWins": 12
       },
       "pregame_form": {
-        "home": "DDWDW",
-        "away": "LWDLL"
+        "home": "DWDWW",
+        "away": "WDLLW"
       },
-      "lineup_type": "standard",
+      "lineup_type": "unavailable",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -291,6 +183,8 @@
           "Stefanos Tzimas"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -302,13 +196,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 9,
-        "description": "Few Showers",
-        "wind_speed": 8,
-        "wind_direction": "WSW",
-        "humidity": 84,
-        "precipitation": 0.1,
-        "cloud_cover": 77
+        "temperature": 5,
+        "description": "Partly Cloudy",
+        "wind_speed": 5,
+        "wind_direction": "WNW",
+        "humidity": 81,
+        "precipitation": 0,
+        "cloud_cover": 47
       },
       "player_of_the_match": {
         "name": "",
@@ -325,12 +219,12 @@
       "kickoff_utc": "2027-01-07T20:00:00.000Z",
       "kickoff_jst": "08 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -362,8 +256,8 @@
         "awayWins": 11
       },
       "pregame_form": {
-        "home": "",
-        "away": ""
+        "home": "WDLLW",
+        "away": "WLWWL"
       },
       "lineup_type": "standard",
       "lineups": {
@@ -374,6 +268,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -382,8 +278,7 @@
           "Manuel Ugarte"
         ],
         "away_missing_players": [
-          "Amar Dedić",
-          "Daniel Burn",
+          "Malick Thiaw",
           "Valentino Livramento",
           "Ewen Jaouen"
         ]
@@ -392,12 +287,12 @@
       "stats": {},
       "weather": {
         "temperature": 7,
-        "description": "Showers",
+        "description": "Light Rain",
         "wind_speed": 4,
-        "wind_direction": "WSW",
-        "humidity": 90,
-        "precipitation": 0.32,
-        "cloud_cover": 81
+        "wind_direction": "SW",
+        "humidity": 91,
+        "precipitation": 0.2,
+        "cloud_cover": 96
       },
       "player_of_the_match": {
         "name": "",
@@ -414,7 +309,7 @@
       "kickoff_utc": "2027-01-10T16:30:00.000Z",
       "kickoff_jst": "11 JAN 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/132.png",
+      "league_logo": "https://img.singhs.com.np/league/953430.png",
       "home": {
         "team_id": 8455,
         "name": "Chelsea",
@@ -426,7 +321,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -451,8 +346,8 @@
         "awayWins": 16
       },
       "pregame_form": {
-        "home": "",
-        "away": ""
+        "home": "WWDLW",
+        "away": "WDLLW"
       },
       "lineup_type": "standard",
       "lineups": {
@@ -463,12 +358,15 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "João Pedro",
           "Emanuel Emegha",
           "Aaron Anselmino",
           "Jorrel Hato",
           "Reece James"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -480,13 +378,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 0,
-        "description": "",
-        "wind_speed": 0,
-        "wind_direction": "",
-        "humidity": 0,
+        "temperature": 9,
+        "description": "Partly Cloudy",
+        "wind_speed": 5,
+        "wind_direction": "WSW",
+        "humidity": 83,
         "precipitation": 0,
-        "cloud_cover": 0
+        "cloud_cover": 54
       },
       "player_of_the_match": {
         "name": "",
@@ -503,7 +401,7 @@
       "kickoff_utc": "2027-01-16T17:30:00.000Z",
       "kickoff_jst": "17 JAN 2027, 02:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10252,
         "name": "Aston Villa",
@@ -515,7 +413,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -557,6 +455,8 @@
           "Amadou Onana"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -591,12 +491,12 @@
       "kickoff_utc": "2027-01-20T20:00:00.000Z",
       "kickoff_jst": "21 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/42.png",
+      "league_logo": "https://img.singhs.com.np/league/943230.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -640,6 +540,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -682,12 +584,12 @@
       "kickoff_utc": "2027-01-24T16:30:00.000Z",
       "kickoff_jst": "25 JAN 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -731,6 +633,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -743,8 +647,7 @@
           "Virgil van Dijk",
           "Ryan Gravenberch",
           "Hugo Ekitiké",
-          "Conor Bradley",
-          "Giovanni Leoni"
+          "Conor Bradley"
         ]
       },
       "events": [],
@@ -773,7 +676,7 @@
       "kickoff_utc": "2027-01-27T20:00:00.000Z",
       "kickoff_jst": "28 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/42.png",
+      "league_logo": "https://img.singhs.com.np/league/943230.png",
       "home": {
         "team_id": 10205,
         "name": "Villarreal",
@@ -785,7 +688,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -828,6 +731,8 @@
           "Alassane Diatta"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -862,7 +767,7 @@
       "kickoff_utc": "2027-02-01T20:00:00.000Z",
       "kickoff_jst": "02 FEB 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 9937,
         "name": "Brentford",
@@ -874,7 +779,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -918,6 +823,8 @@
           "Rico Henry"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -952,12 +859,12 @@
       "kickoff_utc": "2027-02-06T17:30:00.000Z",
       "kickoff_jst": "07 FEB 2027, 02:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1001,6 +908,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1009,6 +918,7 @@
           "Manuel Ugarte"
         ],
         "away_missing_players": [
+          "João Pedro",
           "Emanuel Emegha",
           "Aaron Anselmino",
           "Jorrel Hato",
@@ -1041,12 +951,12 @@
       "kickoff_utc": "2027-02-09T20:15:00.000Z",
       "kickoff_jst": "10 FEB 2027, 05:15 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1090,6 +1000,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1132,7 +1044,7 @@
       "kickoff_utc": "2027-02-21T16:30:00.000Z",
       "kickoff_jst": "22 FEB 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10203,
         "name": "Nottingham Forest",
@@ -1144,7 +1056,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1152,13 +1064,13 @@
       "away_scorer": "",
       "home_scorers": [],
       "away_scorers": [],
-      "venue": "City Ground, Nottingham",
-      "venue_city": "",
-      "venue_country": "",
-      "venue_lat": 0,
-      "venue_lng": 0,
-      "stadium_capacity": 0,
-      "stadium_surface": "",
+      "venue": "The City Ground",
+      "venue_city": "Nottingham, Nottinghamshire",
+      "venue_country": "England",
+      "venue_lat": 52.939913226,
+      "venue_lng": -1.132894009,
+      "stadium_capacity": 31042,
+      "stadium_surface": "grass",
       "referee": "",
       "attendance": 0,
       "home_manager": "",
@@ -1166,7 +1078,7 @@
       "h2h": {
         "homeWins": 3,
         "draws": 1,
-        "awayWins": 7
+        "awayWins": 8
       },
       "pregame_form": {
         "home": "",
@@ -1182,11 +1094,12 @@
         "away_subs": [],
         "home_missing_players": [
           "Chris Wood",
-          "James McAtee",
           "Nicolás Domínguez",
           "Nicolò Savona"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1221,12 +1134,12 @@
       "kickoff_utc": "2027-02-28T16:30:00.000Z",
       "kickoff_jst": "01 MAR 2027, 01:30 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1270,6 +1183,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1278,6 +1193,7 @@
           "Manuel Ugarte"
         ],
         "away_missing_players": [
+          "Myles Lewis-Skelly",
           "Bukayo Saka"
         ]
       },
@@ -1307,7 +1223,7 @@
       "kickoff_utc": "2027-03-03T20:00:00.000Z",
       "kickoff_jst": "04 MAR 2027, 05:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 8472,
         "name": "Sunderland",
@@ -1319,7 +1235,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1356,16 +1272,17 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Chris Rigg",
           "Brian Brobbey",
           "Alan Browne",
-          "Wilson Isidor",
           "Chemsdine Talbi",
           "Enzo Le Fée",
           "Granit Xhaka",
-          "Daniel Ballard",
           "Romaine Mundle"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1400,12 +1317,12 @@
       "kickoff_utc": "2027-03-13T15:00:00.000Z",
       "kickoff_jst": "14 MAR 2027, 12:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1449,6 +1366,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1486,19 +1405,19 @@
       "kickoff_utc": "2027-03-20T15:00:00.000Z",
       "kickoff_jst": "21 MAR 2027, 12:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 8456,
         "name": "Manchester City",
         "short_name": "Man City",
-        "logo": "/logos/team/8456.png",
+        "logo": "https://img.singhs.com.np/team/8456.png",
         "score": 0
       },
       "away": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1538,6 +1457,8 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1572,12 +1493,12 @@
       "kickoff_utc": "2027-04-10T14:00:00.000Z",
       "kickoff_jst": "10 APR 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1621,6 +1542,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1629,6 +1552,8 @@
           "Manuel Ugarte"
         ],
         "away_missing_players": [
+          "Nobel Mendy",
+          "Lewie Coyle",
           "Oli McBurnie",
           "Ryan Giles",
           "Elliot Stroud",
@@ -1664,7 +1589,7 @@
       "kickoff_utc": "2027-04-17T14:00:00.000Z",
       "kickoff_jst": "17 APR 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 9902,
         "name": "Ipswich Town",
@@ -1676,7 +1601,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1713,11 +1638,13 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Leif Davis",
+          "Emersonn",
           "Darnell Furlong",
           "Exequiel Palacios"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1752,12 +1679,12 @@
       "kickoff_utc": "2027-04-24T14:00:00.000Z",
       "kickoff_jst": "24 APR 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -1801,6 +1728,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1810,12 +1739,10 @@
         ],
         "away_missing_players": [
           "Ben Chilwell",
-          "Jørgen Strand Larsen",
           "Jean-Philippe Mateta",
           "Cheick Oumar Doucouré",
           "Honest Ahanor",
           "Quinten Timber",
-          "Tyrick Mitchell",
           "Ismaïla Sarr",
           "Chadi Riad"
         ]
@@ -1846,7 +1773,7 @@
       "kickoff_utc": "2027-05-01T14:00:00.000Z",
       "kickoff_jst": "01 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 8669,
         "name": "Coventry City",
@@ -1858,7 +1785,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1900,6 +1827,8 @@
           "Haji Wright"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -1934,7 +1863,7 @@
       "kickoff_utc": "2027-05-08T14:00:00.000Z",
       "kickoff_jst": "08 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 8678,
         "name": "AFC Bournemouth",
@@ -1946,7 +1875,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -1984,10 +1913,11 @@
         "away_subs": [],
         "home_missing_players": [
           "Juanlu Sánchez",
-          "Alex Tóth",
-          "Julián Araujo"
+          "Alex Tóth"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -2022,12 +1952,12 @@
       "kickoff_utc": "2027-05-15T14:00:00.000Z",
       "kickoff_jst": "15 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -2071,6 +2001,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -2081,7 +2013,6 @@
         "away_missing_players": [
           "Anton Stach",
           "Gabriel Gudmundsson",
-          "Jean-Mattéo Bahoya",
           "Brenden Aaronson",
           "Mateo Joseph"
         ]
@@ -2112,7 +2043,7 @@
       "kickoff_utc": "2027-05-23T14:00:00.000Z",
       "kickoff_jst": "23 MAY 2027, 11:00 PM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 8586,
         "name": "Tottenham Hotspur",
@@ -2124,7 +2055,7 @@
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "score": "0 - 0",
@@ -2161,7 +2092,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Lucá Williams-Barnett",
+          "Omar Marmoush",
           "Tosin Adarabioyo",
           "Sávio",
           "Mykhaylo Mudryk",
@@ -2169,6 +2100,8 @@
           "Wilson Odobert"
         ],
         "away_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -2203,12 +2136,12 @@
       "kickoff_utc": "2027-05-30T15:00:00.000Z",
       "kickoff_jst": "31 MAY 2027, 12:00 AM",
       "status": "SCHEDULED",
-      "league_logo": "/logos/league/47.png",
+      "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 10260,
         "name": "Manchester United",
         "short_name": "Man United",
-        "logo": "/logos/team/10260.png",
+        "logo": "https://img.singhs.com.np/team/10260.png",
         "score": 0
       },
       "away": {
@@ -2252,6 +2185,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Patrick Dorgu",
+          "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
@@ -2261,10 +2196,8 @@
         ],
         "away_missing_players": [
           "Joshua King",
-          "Hugo Larsson",
           "Ryan Sessegnon",
           "Oscar Bobb",
-          "Emile Smith Rowe",
           "Benjamin Lecomte"
         ]
       },
