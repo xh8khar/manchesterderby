@@ -94,9 +94,9 @@
         "description": "Light Rain",
         "wind_speed": 8,
         "wind_direction": "WSW",
-        "humidity": 82,
-        "precipitation": 0.26,
-        "cloud_cover": 95
+        "humidity": 83,
+        "precipitation": 0.11,
+        "cloud_cover": 96
       },
       "player_of_the_match": {
         "name": "",
