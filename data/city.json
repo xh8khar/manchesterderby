@@ -90,13 +90,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 11,
-        "description": "Light Rain",
-        "wind_speed": 8,
+        "temperature": 10,
+        "description": "Showers/Wind",
+        "wind_speed": 9,
         "wind_direction": "WSW",
         "humidity": 81,
-        "precipitation": 0.22,
-        "cloud_cover": 94
+        "precipitation": 0,
+        "cloud_cover": 79
       },
       "player_of_the_match": {
         "name": "",
