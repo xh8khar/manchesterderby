@@ -120,8 +120,8 @@
       "stats": {
         "BallPossesion": {
           "title": "Ball possession",
-          "home": 43,
-          "away": 57
+          "home": 42,
+          "away": 58
         },
         "expected_goals": {
           "title": "Expected goals (xG)",
@@ -155,8 +155,8 @@
         },
         "accurate_passes": {
           "title": "Accurate passes",
-          "home": "162 (81%)",
-          "away": "256 (92%)"
+          "home": "162 (80%)",
+          "away": "268 (92%)"
         },
         "yellow_cards": {
           "title": "Yellow cards",
@@ -225,18 +225,18 @@
         },
         "physical_metrics_distance_covered": {
           "title": "Distance covered",
-          "home": 55405,
-          "away": 53546
+          "home": 57016,
+          "away": 55128
         },
         "physical_metrics_running": {
           "title": "Running distance",
-          "home": 9980,
-          "away": 8922
+          "home": 10119,
+          "away": 9053
         },
         "physical_metrics_sprinting": {
           "title": "Sprinting distance",
           "home": 1180,
-          "away": 1059
+          "away": 1060
         },
         "physical_metrics_number_of_sprints": {
           "title": "Number of sprints",
@@ -251,16 +251,16 @@
         "own_half_passes": {
           "title": "Own half",
           "home": 99,
-          "away": 155
+          "away": 162
         },
         "opposition_half_passes": {
           "title": "Opposition half",
           "home": 63,
-          "away": 101
+          "away": 106
         },
         "long_balls_accurate": {
           "title": "Accurate long balls",
-          "home": "12 (43%)",
+          "home": "12 (41%)",
           "away": "2 (17%)"
         },
         "accurate_crosses": {
@@ -301,7 +301,7 @@
         "clearances": {
           "title": "Clearances",
           "home": 10,
-          "away": 15
+          "away": 16
         },
         "keeper_saves": {
           "title": "Keeper saves",
@@ -316,12 +316,12 @@
         "duel_won": {
           "title": "Duels won",
           "home": 16,
-          "away": 16
+          "away": 17
         },
         "ground_duels_won": {
           "title": "Ground duels won",
-          "home": "13 (57%)",
-          "away": "10 (43%)"
+          "home": "13 (54%)",
+          "away": "11 (46%)"
         },
         "aerials_won": {
           "title": "Aerial duels won",
@@ -345,7 +345,7 @@
         },
         "fouls": {
           "title": "Fouls committed",
-          "home": 5,
+          "home": 6,
           "away": 5
         }
       },
