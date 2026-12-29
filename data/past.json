@@ -79,14 +79,14 @@
           "Erling Haaland"
         ],
         "home_subs": [
+          "Thierno Barry",
+          "Hayden Hackney",
+          "Merlin Röhl",
           "Mark Travers",
           "Tom King",
           "Ainsley Maitland-Niles",
-          "Merlin Röhl",
           "Michael Keane",
-          "Hayden Hackney",
           "Braiden Graham",
-          "Thierno Barry",
           "Tyler Dibling"
         ],
         "away_subs": [
@@ -108,6 +108,35 @@
         ]
       },
       "events": [
+        {
+          "minute": 85,
+          "type": "Substitution",
+          "team": "home",
+          "player_out": "Merlin Röhl",
+          "player_in": "Charly Alcaraz"
+        },
+        {
+          "minute": 84,
+          "type": "Card",
+          "team": "away",
+          "player": "Enzo Fernández",
+          "player_id": 1137705,
+          "card": "Yellow"
+        },
+        {
+          "minute": 80,
+          "type": "Substitution",
+          "team": "home",
+          "player_out": "Hayden Hackney",
+          "player_in": "Harrison Armstrong"
+        },
+        {
+          "minute": 79,
+          "type": "Substitution",
+          "team": "home",
+          "player_out": "Thierno Barry",
+          "player_in": "Brennan Johnson"
+        },
         {
           "minute": 64,
           "type": "Substitution",
@@ -141,28 +170,28 @@
       "stats": {
         "BallPossesion": {
           "title": "Ball possession",
-          "home": 44,
-          "away": 56
+          "home": 42,
+          "away": 58
         },
         "expected_goals": {
           "title": "Expected goals (xG)",
-          "home": "0.73",
-          "away": "0.20"
+          "home": "0.81",
+          "away": "0.44"
         },
         "total_shots": {
           "title": "Total shots",
-          "home": 8,
-          "away": 4
+          "home": 11,
+          "away": 9
         },
         "ShotsOnTarget": {
           "title": "Shots on target",
-          "home": 2,
-          "away": 0
+          "home": 3,
+          "away": 1
         },
         "touches_opp_box": {
           "title": "Touches in opposition box",
-          "home": 17,
-          "away": 14
+          "home": 21,
+          "away": 21
         },
         "big_chance": {
           "title": "Big chances",
@@ -176,18 +205,18 @@
         },
         "accurate_passes": {
           "title": "Accurate passes",
-          "home": "242 (82%)",
-          "away": "353 (90%)"
+          "home": "301 (82%)",
+          "away": "472 (90%)"
         },
         "yellow_cards": {
           "title": "Yellow cards",
           "home": 0,
-          "away": 1
+          "away": 2
         },
         "corners": {
           "title": "Corners",
           "home": 4,
-          "away": 2
+          "away": 4
         },
         "shots": {
           "title": "Shots",
@@ -196,13 +225,13 @@
         },
         "ShotsOffTarget": {
           "title": "Shots off target",
-          "home": 4,
-          "away": 2
+          "home": 6,
+          "away": 5
         },
         "blocked_shots": {
           "title": "Blocked shots",
           "home": 2,
-          "away": 2
+          "away": 3
         },
         "shots_woodwork": {
           "title": "Hit woodwork",
@@ -211,33 +240,33 @@
         },
         "shots_inside_box": {
           "title": "Shots inside box",
-          "home": 5,
-          "away": 2
+          "home": 7,
+          "away": 5
         },
         "shots_outside_box": {
           "title": "Shots outside box",
-          "home": 3,
-          "away": 2
+          "home": 4,
+          "away": 4
         },
         "expected_goals_open_play": {
           "title": "xG open play",
-          "home": "0.64",
-          "away": "0.20"
+          "home": "0.70",
+          "away": "0.44"
         },
         "expected_goals_set_play": {
           "title": "xG set play",
-          "home": "0.09",
+          "home": "0.10",
           "away": "0.00"
         },
         "expected_goals_non_penalty": {
           "title": "xG non-penalty",
-          "home": "0.73",
-          "away": "0.20"
+          "home": "0.81",
+          "away": "0.44"
         },
         "expected_goals_on_target": {
           "title": "xG on target (xGOT)",
-          "home": "0.81",
-          "away": "0.00"
+          "home": "0.86",
+          "away": "0.01"
         },
         "physical_metrics": {
           "title": "Physical performance",
@@ -246,23 +275,23 @@
         },
         "physical_metrics_distance_covered": {
           "title": "Distance covered",
-          "home": 79662,
-          "away": 77729
+          "home": 109881,
+          "away": 107506
         },
         "physical_metrics_running": {
           "title": "Running distance",
-          "home": 14425,
-          "away": 13393
+          "home": 20374,
+          "away": 18869
         },
         "physical_metrics_sprinting": {
           "title": "Sprinting distance",
-          "home": 1717,
-          "away": 1510
+          "home": 2692,
+          "away": 2426
         },
         "physical_metrics_number_of_sprints": {
           "title": "Number of sprints",
-          "home": 75,
-          "away": 59
+          "home": 113,
+          "away": 92
         },
         "passes": {
           "title": "Passes",
@@ -271,32 +300,32 @@
         },
         "own_half_passes": {
           "title": "Own half",
-          "home": 134,
-          "away": 198
+          "home": 171,
+          "away": 233
         },
         "opposition_half_passes": {
           "title": "Opposition half",
-          "home": 108,
-          "away": 155
+          "home": 130,
+          "away": 239
         },
         "long_balls_accurate": {
           "title": "Accurate long balls",
-          "home": "18 (45%)",
-          "away": "4 (20%)"
+          "home": "26 (47%)",
+          "away": "7 (25%)"
         },
         "accurate_crosses": {
           "title": "Accurate crosses",
-          "home": "1 (8%)",
-          "away": "1 (14%)"
+          "home": "1 (6%)",
+          "away": "3 (20%)"
         },
         "player_throws": {
           "title": "Throws",
-          "home": 14,
-          "away": 9
+          "home": 19,
+          "away": 14
         },
         "Offsides": {
           "title": "Offsides",
-          "home": 2,
+          "home": 3,
           "away": 0
         },
         "defense": {
@@ -306,8 +335,8 @@
         },
         "matchstats.headers.tackles": {
           "title": "Tackles",
-          "home": 13,
-          "away": 5
+          "home": 16,
+          "away": 7
         },
         "interceptions": {
           "title": "Interceptions",
@@ -316,18 +345,18 @@
         },
         "shot_blocks": {
           "title": "Blocks",
-          "home": 2,
+          "home": 3,
           "away": 1
         },
         "clearances": {
           "title": "Clearances",
-          "home": 12,
-          "away": 21
+          "home": 19,
+          "away": 31
         },
         "keeper_saves": {
           "title": "Keeper saves",
-          "home": 1,
-          "away": 2
+          "home": 2,
+          "away": 3
         },
         "duels": {
           "title": "Duels",
@@ -336,23 +365,23 @@
         },
         "duel_won": {
           "title": "Duels won",
-          "home": 27,
-          "away": 22
+          "home": 38,
+          "away": 29
         },
         "ground_duels_won": {
           "title": "Ground duels won",
-          "home": "22 (58%)",
-          "away": "16 (42%)"
+          "home": "29 (59%)",
+          "away": "20 (41%)"
         },
         "aerials_won": {
           "title": "Aerial duels won",
-          "home": "5 (45%)",
-          "away": "6 (55%)"
+          "home": "9 (50%)",
+          "away": "9 (50%)"
         },
         "dribbles_succeeded": {
           "title": "Successful dribbles",
-          "home": "3 (50%)",
-          "away": "2 (29%)"
+          "home": "6 (60%)",
+          "away": "3 (33%)"
         },
         "discipline": {
           "title": "Discipline",
@@ -366,16 +395,16 @@
         },
         "fouls": {
           "title": "Fouls committed",
-          "home": 9,
-          "away": 7
+          "home": 10,
+          "away": 9
         }
       },
       "weather": {
-        "temperature": 10,
-        "description": "Partly Cloudy/Wind",
-        "wind_speed": 10,
+        "temperature": 9,
+        "description": "Mostly Cloudy/Wind",
+        "wind_speed": 9,
         "wind_direction": "W",
-        "humidity": 76,
+        "humidity": 74,
         "precipitation": 0,
         "cloud_cover": 19
       },
