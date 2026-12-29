@@ -7,7 +7,7 @@
       "round": "18",
       "kickoff_utc": "2026-12-29T20:15:00.000Z",
       "kickoff_jst": "30 DEC 2026, 05:15 AM",
-      "status": "LIVE",
+      "status": "FINISHED",
       "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 8668,
@@ -109,40 +109,19 @@
       },
       "events": [
         {
-          "minute": 85,
-          "type": "Substitution",
-          "team": "home",
-          "player_out": "Merlin Röhl",
-          "player_in": "Charly Alcaraz"
-        },
-        {
-          "minute": 84,
+          "minute": 23,
           "type": "Card",
           "team": "away",
-          "player": "Enzo Fernández",
-          "player_id": 1137705,
+          "player": "Jérémy Doku",
+          "player_id": 942368,
           "card": "Yellow"
-        },
-        {
-          "minute": 80,
-          "type": "Substitution",
-          "team": "home",
-          "player_out": "Hayden Hackney",
-          "player_in": "Harrison Armstrong"
-        },
-        {
-          "minute": 79,
-          "type": "Substitution",
-          "team": "home",
-          "player_out": "Thierno Barry",
-          "player_in": "Brennan Johnson"
         },
         {
           "minute": 64,
           "type": "Substitution",
           "team": "away",
-          "player_out": "Iliman Ndiaye",
-          "player_in": "Jérémy Doku"
+          "player_out": "Abdukodir Khusanov",
+          "player_in": "Matheus Nunes"
         },
         {
           "minute": 64,
@@ -155,16 +134,37 @@
           "minute": 64,
           "type": "Substitution",
           "team": "away",
-          "player_out": "Abdukodir Khusanov",
-          "player_in": "Matheus Nunes"
+          "player_out": "Iliman Ndiaye",
+          "player_in": "Jérémy Doku"
         },
         {
-          "minute": 23,
+          "minute": 79,
+          "type": "Substitution",
+          "team": "home",
+          "player_out": "Thierno Barry",
+          "player_in": "Brennan Johnson"
+        },
+        {
+          "minute": 80,
+          "type": "Substitution",
+          "team": "home",
+          "player_out": "Hayden Hackney",
+          "player_in": "Harrison Armstrong"
+        },
+        {
+          "minute": 84,
           "type": "Card",
           "team": "away",
-          "player": "Jérémy Doku",
-          "player_id": 942368,
+          "player": "Enzo Fernández",
+          "player_id": 1137705,
           "card": "Yellow"
+        },
+        {
+          "minute": 85,
+          "type": "Substitution",
+          "team": "home",
+          "player_out": "Merlin Röhl",
+          "player_in": "Charly Alcaraz"
         }
       ],
       "stats": {
