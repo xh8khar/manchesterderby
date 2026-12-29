@@ -91,12 +91,12 @@
       "stats": {},
       "weather": {
         "temperature": 10,
-        "description": "Cloudy",
+        "description": "Light Rain",
         "wind_speed": 8,
         "wind_direction": "WSW",
         "humidity": 83,
-        "precipitation": 0,
-        "cloud_cover": 92
+        "precipitation": 0.22,
+        "cloud_cover": 97
       },
       "player_of_the_match": {
         "name": "",
