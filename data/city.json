@@ -317,11 +317,11 @@
       "weather": {
         "temperature": 8,
         "description": "Showers",
-        "wind_speed": 7,
-        "wind_direction": "WSW",
-        "humidity": 84,
+        "wind_speed": 6,
+        "wind_direction": "SW",
+        "humidity": 87,
         "precipitation": 0.2,
-        "cloud_cover": 81
+        "cloud_cover": 79
       },
       "player_of_the_match": {
         "name": "",
@@ -390,6 +390,7 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Jair Cunha",
           "Chris Wood",
           "Nicolás Domínguez",
           "Nicolò Savona"
@@ -722,6 +723,7 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Jurriën Timber",
           "Myles Lewis-Skelly",
           "Bukayo Saka"
         ]
@@ -966,7 +968,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Omar Marmoush",
           "Tosin Adarabioyo",
           "Sávio",
           "Mykhaylo Mudryk",
@@ -1119,8 +1120,8 @@
       "away_manager": "",
       "h2h": {
         "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0
+        "draws": 1,
+        "awayWins": 7
       },
       "pregame_form": {
         "home": "",
@@ -1392,6 +1393,8 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Joshua Zirkzee",
+          "Mason Mount",
           "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
