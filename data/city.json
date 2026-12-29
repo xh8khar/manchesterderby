@@ -60,7 +60,6 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
-          "Omar Marmoush",
           "Tosin Adarabioyo",
           "Sávio",
           "Mykhaylo Mudryk",
@@ -74,10 +73,10 @@
         "temperature": 2,
         "description": "Partly Cloudy",
         "wind_speed": 1,
-        "wind_direction": "W",
-        "humidity": 90,
+        "wind_direction": "WNW",
+        "humidity": 88,
         "precipitation": 0,
-        "cloud_cover": 40
+        "cloud_cover": 53
       },
       "player_of_the_match": {
         "name": "",
@@ -156,12 +155,12 @@
       "stats": {},
       "weather": {
         "temperature": 6,
-        "description": "Partly Cloudy",
+        "description": "Showers",
         "wind_speed": 5,
-        "wind_direction": "W",
-        "humidity": 89,
-        "precipitation": 0,
-        "cloud_cover": 57
+        "wind_direction": "WSW",
+        "humidity": 90,
+        "precipitation": 0.1,
+        "cloud_cover": 72
       },
       "player_of_the_match": {
         "name": "",
@@ -234,13 +233,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 9,
-        "description": "Mostly Cloudy",
+        "temperature": 8,
+        "description": "Showers",
         "wind_speed": 4,
-        "wind_direction": "SW",
+        "wind_direction": "WSW",
         "humidity": 89,
-        "precipitation": 0,
-        "cloud_cover": 67
+        "precipitation": 0.1,
+        "cloud_cover": 77
       },
       "player_of_the_match": {
         "name": "",
