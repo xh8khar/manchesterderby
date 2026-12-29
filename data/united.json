@@ -110,9 +110,9 @@
         "description": "Showers",
         "wind_speed": 4,
         "wind_direction": "SSW",
-        "humidity": 86,
-        "precipitation": 0.25,
-        "cloud_cover": 80
+        "humidity": 87,
+        "precipitation": 0.22,
+        "cloud_cover": 66
       },
       "player_of_the_match": {
         "name": "",
