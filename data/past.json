@@ -7,7 +7,7 @@
       "round": "18",
       "kickoff_utc": "2026-12-29T20:15:00.000Z",
       "kickoff_jst": "30 DEC 2026, 05:15 AM",
-      "status": "SCHEDULED",
+      "status": "LIVE",
       "league_logo": "https://img.singhs.com.np/league/47.png",
       "home": {
         "team_id": 8668,
@@ -48,38 +48,58 @@
         "home": "DLWLL",
         "away": "LDWWW"
       },
-      "lineup_type": "predicted",
+      "lineup_type": "standard",
       "lineups": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-2-3-1",
         "home_players": [
           "Jordan Pickford",
-          "Merlin Röhl",
+          "Jake O'Brien",
           "James Tarkowski",
           "Jarrad Branthwaite",
           "Vitaliy Mykolenko",
           "Harrison Armstrong",
           "James Garner",
-          "Tyler Dibling",
+          "Charly Alcaraz",
           "Kiernan Dewsbury-Hall",
           "Tyrique George",
-          "Thierno Barry"
+          "Brennan Johnson"
         ],
         "away_players": [
-          "Gianluigi Donnarumma",
-          "Abdukodir Khusanov",
+          "Gerónimo Rulli",
+          "Matheus Nunes",
           "Rúben Dias",
           "Marc Guéhi",
-          "Joško Gvardiol",
-          "Elliot Anderson",
+          "Nico O'Reilly",
           "Ayyoub Bouaddi",
+          "Elliot Anderson",
           "Antoine Semenyo",
-          "Enzo Fernández",
+          "Rayan Cherki",
           "Jérémy Doku",
           "Erling Haaland"
         ],
-        "home_subs": [],
-        "away_subs": [],
+        "home_subs": [
+          "Mark Travers",
+          "Tom King",
+          "Ainsley Maitland-Niles",
+          "Merlin Röhl",
+          "Michael Keane",
+          "Hayden Hackney",
+          "Braiden Graham",
+          "Thierno Barry",
+          "Tyler Dibling"
+        ],
+        "away_subs": [
+          "Gianluigi Donnarumma",
+          "Abdukodir Khusanov",
+          "Joško Gvardiol",
+          "Rico Lewis",
+          "Vitor Reis",
+          "Enzo Fernández",
+          "Allan",
+          "Iliman Ndiaye",
+          "Phil Foden"
+        ],
         "home_missing_players": [
           "Christian Nørgaard"
         ],
@@ -87,16 +107,256 @@
           "Mateo Kovačić"
         ]
       },
-      "events": [],
-      "stats": {},
+      "events": [
+        {
+          "minute": 23,
+          "type": "Card",
+          "team": "away",
+          "player": "Jérémy Doku",
+          "player_id": 942368,
+          "card": "Yellow"
+        }
+      ],
+      "stats": {
+        "BallPossesion": {
+          "title": "Ball possession",
+          "home": 38,
+          "away": 62
+        },
+        "expected_goals": {
+          "title": "Expected goals (xG)",
+          "home": "0.63",
+          "away": "0.08"
+        },
+        "total_shots": {
+          "title": "Total shots",
+          "home": 4,
+          "away": 2
+        },
+        "ShotsOnTarget": {
+          "title": "Shots on target",
+          "home": 2,
+          "away": 0
+        },
+        "touches_opp_box": {
+          "title": "Touches in opposition box",
+          "home": 4,
+          "away": 8
+        },
+        "big_chance": {
+          "title": "Big chances",
+          "home": 1,
+          "away": 0
+        },
+        "big_chance_missed_title": {
+          "title": "Big chances missed",
+          "home": 1,
+          "away": 0
+        },
+        "accurate_passes": {
+          "title": "Accurate passes",
+          "home": "111 (82%)",
+          "away": "204 (92%)"
+        },
+        "yellow_cards": {
+          "title": "Yellow cards",
+          "home": 0,
+          "away": 1
+        },
+        "corners": {
+          "title": "Corners",
+          "home": 1,
+          "away": 1
+        },
+        "shots": {
+          "title": "Shots",
+          "home": 0,
+          "away": 0
+        },
+        "ShotsOffTarget": {
+          "title": "Shots off target",
+          "home": 1,
+          "away": 2
+        },
+        "blocked_shots": {
+          "title": "Blocked shots",
+          "home": 1,
+          "away": 0
+        },
+        "shots_woodwork": {
+          "title": "Hit woodwork",
+          "home": 0,
+          "away": 0
+        },
+        "shots_inside_box": {
+          "title": "Shots inside box",
+          "home": 2,
+          "away": 1
+        },
+        "shots_outside_box": {
+          "title": "Shots outside box",
+          "home": 2,
+          "away": 1
+        },
+        "expected_goals_open_play": {
+          "title": "xG open play",
+          "home": "0.59",
+          "away": "0.08"
+        },
+        "expected_goals_set_play": {
+          "title": "xG set play",
+          "home": "0.04",
+          "away": "0.00"
+        },
+        "expected_goals_non_penalty": {
+          "title": "xG non-penalty",
+          "home": "0.63",
+          "away": "0.08"
+        },
+        "expected_goals_on_target": {
+          "title": "xG on target (xGOT)",
+          "home": "0.81",
+          "away": "0.00"
+        },
+        "physical_metrics": {
+          "title": "Physical performance",
+          "home": 0,
+          "away": 0
+        },
+        "physical_metrics_distance_covered": {
+          "title": "Distance covered",
+          "home": 39006,
+          "away": 37797
+        },
+        "physical_metrics_running": {
+          "title": "Running distance",
+          "home": 7522,
+          "away": 6445
+        },
+        "physical_metrics_sprinting": {
+          "title": "Sprinting distance",
+          "home": 909,
+          "away": 948
+        },
+        "physical_metrics_number_of_sprints": {
+          "title": "Number of sprints",
+          "home": 35,
+          "away": 34
+        },
+        "passes": {
+          "title": "Passes",
+          "home": 0,
+          "away": 0
+        },
+        "own_half_passes": {
+          "title": "Own half",
+          "home": 71,
+          "away": 127
+        },
+        "opposition_half_passes": {
+          "title": "Opposition half",
+          "home": 40,
+          "away": 77
+        },
+        "long_balls_accurate": {
+          "title": "Accurate long balls",
+          "home": "9 (41%)",
+          "away": "1 (11%)"
+        },
+        "accurate_crosses": {
+          "title": "Accurate crosses",
+          "home": "0 (0%)",
+          "away": "0 (0%)"
+        },
+        "player_throws": {
+          "title": "Throws",
+          "home": 7,
+          "away": 4
+        },
+        "Offsides": {
+          "title": "Offsides",
+          "home": 2,
+          "away": 0
+        },
+        "defense": {
+          "title": "Defence",
+          "home": 0,
+          "away": 0
+        },
+        "matchstats.headers.tackles": {
+          "title": "Tackles",
+          "home": 6,
+          "away": 3
+        },
+        "interceptions": {
+          "title": "Interceptions",
+          "home": 3,
+          "away": 3
+        },
+        "shot_blocks": {
+          "title": "Blocks",
+          "home": 0,
+          "away": 0
+        },
+        "clearances": {
+          "title": "Clearances",
+          "home": 7,
+          "away": 7
+        },
+        "keeper_saves": {
+          "title": "Keeper saves",
+          "home": 0,
+          "away": 2
+        },
+        "duels": {
+          "title": "Duels",
+          "home": 0,
+          "away": 0
+        },
+        "duel_won": {
+          "title": "Duels won",
+          "home": 11,
+          "away": 12
+        },
+        "ground_duels_won": {
+          "title": "Ground duels won",
+          "home": "9 (53%)",
+          "away": "8 (47%)"
+        },
+        "aerials_won": {
+          "title": "Aerial duels won",
+          "home": "2 (33%)",
+          "away": "4 (67%)"
+        },
+        "dribbles_succeeded": {
+          "title": "Successful dribbles",
+          "home": "0 (0%)",
+          "away": "1 (50%)"
+        },
+        "discipline": {
+          "title": "Discipline",
+          "home": 0,
+          "away": 0
+        },
+        "red_cards": {
+          "title": "Red cards",
+          "home": 0,
+          "away": 0
+        },
+        "fouls": {
+          "title": "Fouls committed",
+          "home": 4,
+          "away": 4
+        }
+      },
       "weather": {
-        "temperature": 10,
-        "description": "Showers/Wind",
+        "temperature": 11,
+        "description": "Rain/Wind",
         "wind_speed": 9,
         "wind_direction": "WSW",
-        "humidity": 81,
-        "precipitation": 0,
-        "cloud_cover": 79
+        "humidity": 78,
+        "precipitation": 0.25,
+        "cloud_cover": 19
       },
       "player_of_the_match": {
         "name": "",
