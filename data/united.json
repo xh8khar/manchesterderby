@@ -76,40 +76,42 @@
           "Noah Sadiki",
           "Reinildo",
           "Timur Tuterov",
-          "Nilson Angulo"
+          "Malick Fofana"
         ],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
           "Matheus Cunha",
-          "Matthijs de Ligt",
-          "Lisandro Martínez",
           "Leny Yoro",
+          "Lisandro Martínez",
+          "Matthijs de Ligt",
           "Carlos Baleba",
           "Manuel Ugarte",
           "Benjamin Šeško",
           "Patrick Dorgu"
         ],
         "away_missing_players": [
+          "Thomas Meunier",
+          "Alan Browne",
           "Chris Rigg",
           "Enzo Le Fée",
-          "Romaine Mundle",
-          "Alan Browne",
           "Granit Xhaka",
           "Brian Brobbey",
-          "Chemsdine Talbi"
+          "Chemsdine Talbi",
+          "Nilson Angulo",
+          "Romaine Mundle"
         ]
       },
       "events": [],
       "stats": {},
       "weather": {
         "temperature": 4,
-        "description": "Showers",
+        "description": "Light Rain",
         "wind_speed": 4,
-        "wind_direction": "SW",
-        "humidity": 82,
+        "wind_direction": "SSW",
+        "humidity": 86,
         "precipitation": 0.2,
-        "cloud_cover": 77
+        "cloud_cover": 93
       },
       "player_of_the_match": {
         "name": "",
@@ -153,10 +155,10 @@
       "venue_lng": -0.083642006,
       "stadium_capacity": 32176,
       "stadium_surface": "grass",
-      "referee": "",
+      "referee": "Paul Tierney",
       "attendance": 0,
-      "home_manager": "",
-      "away_manager": "",
+      "home_manager": "Fabian Hürzeler",
+      "away_manager": "Mauricio Pochettino",
       "h2h": {
         "homeWins": 10,
         "draws": 1,
@@ -166,31 +168,75 @@
         "home": "DWDWW",
         "away": "WDLLW"
       },
-      "lineup_type": "unavailable",
+      "lineup_type": "lastStarting11",
       "lineups": {
-        "home_formation": "",
-        "away_formation": "",
-        "home_players": [],
-        "away_players": [],
-        "home_subs": [],
-        "away_subs": [],
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "home_players": [
+          "Bart Verbruggen",
+          "Ferdi Kadıoğlu",
+          "Luka Vušković",
+          "Pascal Struijk",
+          "Olivier Boscagli",
+          "Chema Andrés",
+          "Pascal Groß",
+          "Diego Gómez",
+          "Jack Hinshelwood",
+          "Maxim De Cuyper",
+          "Charalampos Kostoulas"
+        ],
+        "away_players": [
+          "Senne Lammens",
+          "Noussair Mazraoui",
+          "Harry Maguire",
+          "Luke Shaw",
+          "Patrick Dorgu",
+          "Youri Tielemans",
+          "Kobbie Mainoo",
+          "Bryan Mbeumo",
+          "Bruno Fernandes",
+          "Mason Mount",
+          "Marcus Rashford"
+        ],
+        "home_subs": [
+          "Jason Steele",
+          "Costinha",
+          "Jaouen Hadjam",
+          "Mats Wieffer",
+          "Michael Svoboda",
+          "Yasin Ayari",
+          "Georginio Rutter",
+          "Ibrahim Osman",
+          "Yankuba Minteh"
+        ],
+        "away_subs": [
+          "Karl Darlow",
+          "Ayden Heaven",
+          "Diogo Dalot",
+          "Reece Munro",
+          "Andrey Santos",
+          "Tyler Fletcher",
+          "Amad Diallo",
+          "Joshua Zirkzee",
+          "Shea Lacey"
+        ],
         "home_missing_players": [
+          "Stefanos Tzimas",
           "Lewis Dunk",
           "Malick Junior Yalcouyé",
-          "Zadok Yohanna",
           "Evan Ferguson",
           "Kaoru Mitoma",
-          "Stefanos Tzimas"
+          "Zadok Yohanna"
         ],
         "away_missing_players": [
           "Patrick Dorgu",
           "Matheus Cunha",
-          "Matthijs de Ligt",
           "Leny Yoro",
           "Lisandro Martínez",
+          "Matthijs de Ligt",
           "Carlos Baleba",
-          "Benjamin Šeško",
-          "Manuel Ugarte"
+          "Manuel Ugarte",
+          "Benjamin Šeško"
         ]
       },
       "events": [],
@@ -202,7 +248,7 @@
         "wind_direction": "WNW",
         "humidity": 81,
         "precipitation": 0,
-        "cloud_cover": 47
+        "cloud_cover": 57
       },
       "player_of_the_match": {
         "name": "",
@@ -246,7 +292,7 @@
       "venue_lng": -2.29137361,
       "stadium_capacity": 74244,
       "stadium_surface": "grass",
-      "referee": "",
+      "referee": "Samuel Barrott",
       "attendance": 0,
       "home_manager": "",
       "away_manager": "",
@@ -286,11 +332,11 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 7,
+        "temperature": 6,
         "description": "Light Rain",
-        "wind_speed": 4,
-        "wind_direction": "SW",
-        "humidity": 91,
+        "wind_speed": 3,
+        "wind_direction": "WSW",
+        "humidity": 88,
         "precipitation": 0.2,
         "cloud_cover": 96
       },
@@ -379,12 +425,12 @@
       "stats": {},
       "weather": {
         "temperature": 9,
-        "description": "Partly Cloudy",
+        "description": "Showers",
         "wind_speed": 5,
         "wind_direction": "WSW",
-        "humidity": 83,
-        "precipitation": 0,
-        "cloud_cover": 54
+        "humidity": 81,
+        "precipitation": 0.1,
+        "cloud_cover": 77
       },
       "player_of_the_match": {
         "name": "",
@@ -643,6 +689,8 @@
           "Manuel Ugarte"
         ],
         "away_missing_players": [
+          "Cody Gakpo",
+          "Bradley Barcola",
           "Wataru Endo",
           "Virgil van Dijk",
           "Ryan Gravenberch",
@@ -1272,6 +1320,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Thomas Meunier",
           "Chris Rigg",
           "Brian Brobbey",
           "Alan Browne",
@@ -1822,6 +1871,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Jack Rudoni",
           "Taiwo Awoniyi",
           "Josh Eccles",
           "Haji Wright"
