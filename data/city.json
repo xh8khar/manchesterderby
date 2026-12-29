@@ -59,10 +59,10 @@
           "Jarrad Branthwaite",
           "Vitaliy Mykolenko",
           "Harrison Armstrong",
-          "Hayden Hackney",
+          "James Garner",
           "Tyler Dibling",
           "Kiernan Dewsbury-Hall",
-          "Jack Grealish",
+          "Tyrique George",
           "Thierno Barry"
         ],
         "away_players": [
@@ -71,10 +71,10 @@
           "Rúben Dias",
           "Marc Guéhi",
           "Joško Gvardiol",
-          "Enzo Fernández",
           "Elliot Anderson",
-          "Iliman Ndiaye",
-          "Rayan Cherki",
+          "Ayyoub Bouaddi",
+          "Antoine Semenyo",
+          "Enzo Fernández",
           "Jérémy Doku",
           "Erling Haaland"
         ],
@@ -94,8 +94,8 @@
         "description": "Light Rain",
         "wind_speed": 8,
         "wind_direction": "WSW",
-        "humidity": 86,
-        "precipitation": 0.59,
+        "humidity": 82,
+        "precipitation": 0.26,
         "cloud_cover": 95
       },
       "player_of_the_match": {
@@ -140,7 +140,7 @@
       "venue_lng": -2.200409174,
       "stadium_capacity": 61470,
       "stadium_surface": "grass",
-      "referee": "",
+      "referee": "Andy Madley",
       "attendance": 0,
       "home_manager": "",
       "away_manager": "",
@@ -178,11 +178,11 @@
       "weather": {
         "temperature": 2,
         "description": "Partly Cloudy",
-        "wind_speed": 2,
-        "wind_direction": "WNW",
-        "humidity": 86,
+        "wind_speed": 1,
+        "wind_direction": "W",
+        "humidity": 90,
         "precipitation": 0,
-        "cloud_cover": 36
+        "cloud_cover": 40
       },
       "player_of_the_match": {
         "name": "",
@@ -226,7 +226,7 @@
       "venue_lng": -1.572278738,
       "stadium_capacity": 37645,
       "stadium_surface": "grass",
-      "referee": "",
+      "referee": "Paul Tierney",
       "attendance": 0,
       "home_manager": "",
       "away_manager": "",
@@ -260,13 +260,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 7,
-        "description": "Showers",
+        "temperature": 6,
+        "description": "Partly Cloudy",
         "wind_speed": 5,
-        "wind_direction": "WSW",
-        "humidity": 91,
-        "precipitation": 0.31,
-        "cloud_cover": 80
+        "wind_direction": "W",
+        "humidity": 89,
+        "precipitation": 0,
+        "cloud_cover": 57
       },
       "player_of_the_match": {
         "name": "",
@@ -339,13 +339,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 8,
-        "description": "Showers",
+        "temperature": 9,
+        "description": "Mostly Cloudy",
         "wind_speed": 4,
-        "wind_direction": "WSW",
-        "humidity": 88,
-        "precipitation": 0.1,
-        "cloud_cover": 62
+        "wind_direction": "SW",
+        "humidity": 89,
+        "precipitation": 0,
+        "cloud_cover": 67
       },
       "player_of_the_match": {
         "name": "",
@@ -420,13 +420,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 0,
-        "description": "",
-        "wind_speed": 0,
-        "wind_direction": "",
-        "humidity": 0,
-        "precipitation": 0,
-        "cloud_cover": 0
+        "temperature": 8,
+        "description": "Showers",
+        "wind_speed": 7,
+        "wind_direction": "WSW",
+        "humidity": 84,
+        "precipitation": 0.2,
+        "cloud_cover": 81
       },
       "player_of_the_match": {
         "name": "",
@@ -1410,6 +1410,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Jack Rudoni",
           "Taiwo Awoniyi",
           "Josh Eccles",
           "Haji Wright"
@@ -1923,6 +1924,8 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Cody Gakpo",
+          "Bradley Barcola",
           "Wataru Endo",
           "Virgil van Dijk",
           "Ryan Gravenberch",
@@ -2171,6 +2174,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Thomas Meunier",
           "Chris Rigg",
           "Brian Brobbey",
           "Alan Browne",
