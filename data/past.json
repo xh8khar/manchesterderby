@@ -176,7 +176,7 @@
         "expected_goals": {
           "title": "Expected goals (xG)",
           "home": "0.81",
-          "away": "0.44"
+          "away": "0.52"
         },
         "total_shots": {
           "title": "Total shots",
@@ -191,7 +191,7 @@
         "touches_opp_box": {
           "title": "Touches in opposition box",
           "home": 21,
-          "away": 21
+          "away": 20
         },
         "big_chance": {
           "title": "Big chances",
@@ -205,8 +205,8 @@
         },
         "accurate_passes": {
           "title": "Accurate passes",
-          "home": "301 (82%)",
-          "away": "472 (90%)"
+          "home": "309 (81%)",
+          "away": "483 (90%)"
         },
         "yellow_cards": {
           "title": "Yellow cards",
@@ -251,7 +251,7 @@
         "expected_goals_open_play": {
           "title": "xG open play",
           "home": "0.70",
-          "away": "0.44"
+          "away": "0.52"
         },
         "expected_goals_set_play": {
           "title": "xG set play",
@@ -261,7 +261,7 @@
         "expected_goals_non_penalty": {
           "title": "xG non-penalty",
           "home": "0.81",
-          "away": "0.44"
+          "away": "0.52"
         },
         "expected_goals_on_target": {
           "title": "xG on target (xGOT)",
@@ -275,23 +275,23 @@
         },
         "physical_metrics_distance_covered": {
           "title": "Distance covered",
-          "home": 109881,
-          "away": 107506
+          "home": 113954,
+          "away": 111383
         },
         "physical_metrics_running": {
           "title": "Running distance",
-          "home": 20374,
-          "away": 18869
+          "home": 21004,
+          "away": 19325
         },
         "physical_metrics_sprinting": {
           "title": "Sprinting distance",
-          "home": 2692,
-          "away": 2426
+          "home": 2740,
+          "away": 2478
         },
         "physical_metrics_number_of_sprints": {
           "title": "Number of sprints",
-          "home": 113,
-          "away": 92
+          "home": 117,
+          "away": 94
         },
         "passes": {
           "title": "Passes",
@@ -300,23 +300,23 @@
         },
         "own_half_passes": {
           "title": "Own half",
-          "home": 171,
-          "away": 233
+          "home": 172,
+          "away": 234
         },
         "opposition_half_passes": {
           "title": "Opposition half",
-          "home": 130,
-          "away": 239
+          "home": 137,
+          "away": 249
         },
         "long_balls_accurate": {
           "title": "Accurate long balls",
-          "home": "26 (47%)",
-          "away": "7 (25%)"
+          "home": "27 (45%)",
+          "away": "7 (24%)"
         },
         "accurate_crosses": {
           "title": "Accurate crosses",
           "home": "1 (6%)",
-          "away": "3 (20%)"
+          "away": "2 (13%)"
         },
         "player_throws": {
           "title": "Throws",
@@ -335,8 +335,8 @@
         },
         "matchstats.headers.tackles": {
           "title": "Tackles",
-          "home": 16,
-          "away": 7
+          "home": 17,
+          "away": 8
         },
         "interceptions": {
           "title": "Interceptions",
@@ -350,8 +350,8 @@
         },
         "clearances": {
           "title": "Clearances",
-          "home": 19,
-          "away": 31
+          "home": 21,
+          "away": 32
         },
         "keeper_saves": {
           "title": "Keeper saves",
@@ -365,23 +365,23 @@
         },
         "duel_won": {
           "title": "Duels won",
-          "home": 38,
-          "away": 29
+          "home": 42,
+          "away": 31
         },
         "ground_duels_won": {
           "title": "Ground duels won",
-          "home": "29 (59%)",
-          "away": "20 (41%)"
+          "home": "30 (58%)",
+          "away": "22 (42%)"
         },
         "aerials_won": {
           "title": "Aerial duels won",
-          "home": "9 (50%)",
-          "away": "9 (50%)"
+          "home": "12 (57%)",
+          "away": "9 (43%)"
         },
         "dribbles_succeeded": {
           "title": "Successful dribbles",
-          "home": "6 (60%)",
-          "away": "3 (33%)"
+          "home": "6 (55%)",
+          "away": "3 (30%)"
         },
         "discipline": {
           "title": "Discipline",
@@ -395,7 +395,7 @@
         },
         "fouls": {
           "title": "Fouls committed",
-          "home": 10,
+          "home": 11,
           "away": 9
         }
       },
@@ -409,10 +409,10 @@
         "cloud_cover": 19
       },
       "player_of_the_match": {
-        "name": "",
-        "team": "",
-        "rating": 0,
-        "minutes_played": 0
+        "name": "Gerónimo Rulli",
+        "team": "Manchester City",
+        "rating": 8.1,
+        "minutes_played": 90
       }
     },
     {
