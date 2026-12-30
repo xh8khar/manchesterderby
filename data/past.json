@@ -79,8 +79,8 @@
           "Erling Haaland"
         ],
         "home_subs": [
-          "Thierno Barry",
           "Hayden Hackney",
+          "Thierno Barry",
           "Merlin Röhl",
           "Mark Travers",
           "Tom King",
@@ -145,7 +145,7 @@
           "player_in": "Brennan Johnson"
         },
         {
-          "minute": 80,
+          "minute": 79,
           "type": "Substitution",
           "team": "home",
           "player_out": "Hayden Hackney",
