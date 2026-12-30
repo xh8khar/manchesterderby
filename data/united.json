@@ -105,12 +105,12 @@
       "stats": {},
       "weather": {
         "temperature": 4,
-        "description": "Showers",
+        "description": "Few Showers",
         "wind_speed": 4,
         "wind_direction": "SSW",
-        "humidity": 87,
-        "precipitation": 0.1,
-        "cloud_cover": 65
+        "humidity": 86,
+        "precipitation": 0,
+        "cloud_cover": 84
       },
       "player_of_the_match": {
         "name": "",
@@ -164,10 +164,10 @@
         "awayWins": 12
       },
       "pregame_form": {
-        "home": "DWDWW",
+        "home": "WDWWD",
         "away": "WDLLW"
       },
-      "lineup_type": "lastStarting11",
+      "lineup_type": "predicted",
       "lineups": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-2-3-1",
@@ -176,9 +176,9 @@
           "Ferdi Kadıoğlu",
           "Luka Vušković",
           "Pascal Struijk",
-          "Olivier Boscagli",
-          "Chema Andrés",
+          "Jaouen Hadjam",
           "Pascal Groß",
+          "Chema Andrés",
           "Diego Gómez",
           "Jack Hinshelwood",
           "Maxim De Cuyper",
@@ -189,7 +189,7 @@
           "Noussair Mazraoui",
           "Harry Maguire",
           "Luke Shaw",
-          "Patrick Dorgu",
+          "Diogo Dalot",
           "Youri Tielemans",
           "Kobbie Mainoo",
           "Bryan Mbeumo",
@@ -197,28 +197,8 @@
           "Mason Mount",
           "Marcus Rashford"
         ],
-        "home_subs": [
-          "Jason Steele",
-          "Costinha",
-          "Jaouen Hadjam",
-          "Mats Wieffer",
-          "Michael Svoboda",
-          "Yasin Ayari",
-          "Georginio Rutter",
-          "Ibrahim Osman",
-          "Yankuba Minteh"
-        ],
-        "away_subs": [
-          "Karl Darlow",
-          "Ayden Heaven",
-          "Diogo Dalot",
-          "Reece Munro",
-          "Andrey Santos",
-          "Tyler Fletcher",
-          "Amad Diallo",
-          "Joshua Zirkzee",
-          "Shea Lacey"
-        ],
+        "home_subs": [],
+        "away_subs": [],
         "home_missing_players": [
           "Stefanos Tzimas",
           "Lewis Dunk",
@@ -229,13 +209,10 @@
         ],
         "away_missing_players": [
           "Joshua Zirkzee",
-          "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
-          "Leny Yoro",
-          "Lisandro Martínez",
           "Matthijs de Ligt",
           "Carlos Baleba",
+          "Leny Yoro",
           "Manuel Ugarte",
           "Benjamin Šeško"
         ]
@@ -244,12 +221,12 @@
       "stats": {},
       "weather": {
         "temperature": 4,
-        "description": "Partly Cloudy",
+        "description": "Sunny",
         "wind_speed": 4,
         "wind_direction": "WNW",
-        "humidity": 84,
+        "humidity": 82,
         "precipitation": 0,
-        "cloud_cover": 46
+        "cloud_cover": 14
       },
       "player_of_the_match": {
         "name": "",
@@ -317,11 +294,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -335,13 +310,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 7,
+        "temperature": 8,
         "description": "Light Rain",
-        "wind_speed": 3,
+        "wind_speed": 4,
         "wind_direction": "SW",
-        "humidity": 90,
-        "precipitation": 0.2,
-        "cloud_cover": 94
+        "humidity": 89,
+        "precipitation": 0.16,
+        "cloud_cover": 93
       },
       "player_of_the_match": {
         "name": "",
@@ -407,6 +382,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Marco Palestra",
           "João Pedro",
           "Emanuel Emegha",
           "Aaron Anselmino",
@@ -416,11 +392,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -429,13 +403,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 9,
-        "description": "Showers",
-        "wind_speed": 4,
-        "wind_direction": "WSW",
-        "humidity": 83,
-        "precipitation": 0.1,
-        "cloud_cover": 79
+        "temperature": 10,
+        "description": "Cloudy",
+        "wind_speed": 5,
+        "wind_direction": "SW",
+        "humidity": 81,
+        "precipitation": 0,
+        "cloud_cover": 82
       },
       "player_of_the_match": {
         "name": "",
@@ -508,11 +482,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -595,11 +567,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -690,11 +660,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -792,11 +760,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -886,11 +852,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -973,16 +937,15 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
         ],
         "away_missing_players": [
+          "Marco Palestra",
           "João Pedro",
           "Emanuel Emegha",
           "Aaron Anselmino",
@@ -1067,11 +1030,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1160,19 +1121,18 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Daniel Muñoz",
+          "Xaver Schlager",
           "Jair Cunha",
           "Chris Wood",
-          "Nicolás Domínguez",
           "Nicolò Savona"
         ],
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1255,18 +1215,15 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
         ],
         "away_missing_players": [
           "Jurriën Timber",
-          "Myles Lewis-Skelly",
           "Bukayo Saka"
         ]
       },
@@ -1357,11 +1314,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1444,11 +1399,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1537,11 +1490,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1624,11 +1575,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1637,7 +1586,6 @@
           "Nobel Mendy",
           "Lewie Coyle",
           "Oli McBurnie",
-          "Ryan Giles",
           "Elliot Stroud",
           "Tim Iroegbunam",
           "Hidemasa Morita",
@@ -1720,18 +1668,15 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Emersonn",
           "Darnell Furlong",
           "Exequiel Palacios"
         ],
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1814,11 +1759,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1916,11 +1859,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -2007,11 +1948,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -2094,18 +2033,14 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
         ],
         "away_missing_players": [
-          "Anton Stach",
-          "Gabriel Gudmundsson",
           "Brenden Aaronson",
           "Mateo Joseph"
         ]
@@ -2194,11 +2129,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -2281,11 +2214,9 @@
         "home_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
