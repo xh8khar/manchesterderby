@@ -105,12 +105,12 @@
       "stats": {},
       "weather": {
         "temperature": 4,
-        "description": "Light Rain",
+        "description": "Showers",
         "wind_speed": 4,
         "wind_direction": "SSW",
         "humidity": 87,
-        "precipitation": 0.3,
-        "cloud_cover": 96
+        "precipitation": 0.1,
+        "cloud_cover": 65
       },
       "player_of_the_match": {
         "name": "",
