@@ -82,9 +82,7 @@
         "away_subs": [],
         "home_missing_players": [
           "Joshua Zirkzee",
-          "Patrick Dorgu",
           "Matheus Cunha",
-          "Lisandro Martínez",
           "Leny Yoro",
           "Matthijs de Ligt",
           "Carlos Baleba",
@@ -107,12 +105,12 @@
       "stats": {},
       "weather": {
         "temperature": 4,
-        "description": "Showers",
+        "description": "Light Rain",
         "wind_speed": 4,
         "wind_direction": "SSW",
         "humidity": 87,
-        "precipitation": 0.22,
-        "cloud_cover": 66
+        "precipitation": 0.3,
+        "cloud_cover": 96
       },
       "player_of_the_match": {
         "name": "",
