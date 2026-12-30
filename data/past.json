@@ -175,8 +175,8 @@
         },
         "expected_goals": {
           "title": "Expected goals (xG)",
-          "home": "0.81",
-          "away": "0.52"
+          "home": "0.85",
+          "away": "0.54"
         },
         "total_shots": {
           "title": "Total shots",
@@ -190,7 +190,7 @@
         },
         "touches_opp_box": {
           "title": "Touches in opposition box",
-          "home": 21,
+          "home": 20,
           "away": 20
         },
         "big_chance": {
@@ -205,8 +205,8 @@
         },
         "accurate_passes": {
           "title": "Accurate passes",
-          "home": "309 (81%)",
-          "away": "483 (90%)"
+          "home": "310 (81%)",
+          "away": "490 (90%)"
         },
         "yellow_cards": {
           "title": "Yellow cards",
@@ -250,22 +250,22 @@
         },
         "expected_goals_open_play": {
           "title": "xG open play",
-          "home": "0.70",
-          "away": "0.52"
+          "home": "0.76",
+          "away": "0.54"
         },
         "expected_goals_set_play": {
           "title": "xG set play",
-          "home": "0.10",
+          "home": "0.09",
           "away": "0.00"
         },
         "expected_goals_non_penalty": {
           "title": "xG non-penalty",
-          "home": "0.81",
-          "away": "0.52"
+          "home": "0.85",
+          "away": "0.54"
         },
         "expected_goals_on_target": {
           "title": "xG on target (xGOT)",
-          "home": "0.86",
+          "home": "0.87",
           "away": "0.01"
         },
         "physical_metrics": {
@@ -275,23 +275,23 @@
         },
         "physical_metrics_distance_covered": {
           "title": "Distance covered",
-          "home": 113954,
-          "away": 111383
+          "home": 112502,
+          "away": 109880
         },
         "physical_metrics_running": {
           "title": "Running distance",
-          "home": 21004,
-          "away": 19325
+          "home": 20599,
+          "away": 18923
         },
         "physical_metrics_sprinting": {
           "title": "Sprinting distance",
-          "home": 2740,
-          "away": 2478
+          "home": 2489,
+          "away": 2299
         },
         "physical_metrics_number_of_sprints": {
           "title": "Number of sprints",
-          "home": 117,
-          "away": 94
+          "home": 111,
+          "away": 91
         },
         "passes": {
           "title": "Passes",
@@ -300,22 +300,22 @@
         },
         "own_half_passes": {
           "title": "Own half",
-          "home": 172,
-          "away": 234
+          "home": 176,
+          "away": 241
         },
         "opposition_half_passes": {
           "title": "Opposition half",
-          "home": 137,
+          "home": 134,
           "away": 249
         },
         "long_balls_accurate": {
           "title": "Accurate long balls",
-          "home": "27 (45%)",
+          "home": "24 (42%)",
           "away": "7 (24%)"
         },
         "accurate_crosses": {
           "title": "Accurate crosses",
-          "home": "1 (6%)",
+          "home": "2 (11%)",
           "away": "2 (13%)"
         },
         "player_throws": {
@@ -336,7 +336,7 @@
         "matchstats.headers.tackles": {
           "title": "Tackles",
           "home": 17,
-          "away": 8
+          "away": 9
         },
         "interceptions": {
           "title": "Interceptions",
@@ -366,12 +366,12 @@
         "duel_won": {
           "title": "Duels won",
           "home": 42,
-          "away": 31
+          "away": 32
         },
         "ground_duels_won": {
           "title": "Ground duels won",
-          "home": "30 (58%)",
-          "away": "22 (42%)"
+          "home": "30 (57%)",
+          "away": "23 (43%)"
         },
         "aerials_won": {
           "title": "Aerial duels won",
