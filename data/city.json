@@ -37,33 +37,77 @@
       "stadium_surface": "grass",
       "referee": "Andy Madley",
       "attendance": 0,
-      "home_manager": "",
-      "away_manager": "",
+      "home_manager": "Enzo Maresca",
+      "away_manager": "Roberto De Zerbi",
       "h2h": {
         "homeWins": 20,
         "draws": 5,
         "awayWins": 13
       },
       "pregame_form": {
-        "home": "LDWWW",
-        "away": "DDLLW"
+        "home": "DWWWD",
+        "away": "DLLWD"
       },
-      "lineup_type": "unavailable",
+      "lineup_type": "lastStarting11",
       "lineups": {
-        "home_formation": "",
-        "away_formation": "",
-        "home_players": [],
-        "away_players": [],
-        "home_subs": [],
-        "away_subs": [],
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "home_players": [
+          "Gerónimo Rulli",
+          "Matheus Nunes",
+          "Rúben Dias",
+          "Marc Guéhi",
+          "Nico O'Reilly",
+          "Ayyoub Bouaddi",
+          "Elliot Anderson",
+          "Antoine Semenyo",
+          "Rayan Cherki",
+          "Jérémy Doku",
+          "Erling Haaland"
+        ],
+        "away_players": [
+          "Antonín Kinský",
+          "Archie Gray",
+          "Jan Paul van Hecke",
+          "Micky van de Ven",
+          "Andrew Robertson",
+          "Conor Gallagher",
+          "Mateus Fernandes",
+          "Pedro Porro",
+          "Lucas Bergvall",
+          "Mathys Tel",
+          "Omar Marmoush"
+        ],
+        "home_subs": [
+          "Gianluigi Donnarumma",
+          "Abdukodir Khusanov",
+          "Joško Gvardiol",
+          "Rico Lewis",
+          "Vitor Reis",
+          "Enzo Fernández",
+          "Allan",
+          "Iliman Ndiaye",
+          "Phil Foden"
+        ],
+        "away_subs": [
+          "Luca Gunter",
+          "Ben Davies",
+          "Destiny Udogie",
+          "Marcos Senesi",
+          "Dejan Kulusevski",
+          "James Maddison",
+          "Lucá Williams-Barnett",
+          "Rodrigo Bentancur",
+          "Dominic Solanke"
+        ],
         "home_missing_players": [
           "Mateo Kovačić"
         ],
         "away_missing_players": [
           "Tosin Adarabioyo",
-          "Sávio",
-          "Mykhaylo Mudryk",
           "Xavi Simons",
+          "Mykhaylo Mudryk",
+          "Sávio",
           "Wilson Odobert"
         ]
       },
@@ -73,10 +117,10 @@
         "temperature": 2,
         "description": "Partly Cloudy",
         "wind_speed": 1,
-        "wind_direction": "WNW",
-        "humidity": 88,
+        "wind_direction": "W",
+        "humidity": 91,
         "precipitation": 0,
-        "cloud_cover": 53
+        "cloud_cover": 46
       },
       "player_of_the_match": {
         "name": "",
@@ -130,8 +174,8 @@
         "awayWins": 8
       },
       "pregame_form": {
-        "home": "LWDWL",
-        "away": "LDWWW"
+        "home": "WDWLW",
+        "away": "DWWWD"
       },
       "lineup_type": "standard",
       "lineups": {
@@ -142,8 +186,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Anton Stach",
-          "Gabriel Gudmundsson",
           "Brenden Aaronson",
           "Mateo Joseph"
         ],
@@ -154,13 +196,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 6,
-        "description": "Showers",
-        "wind_speed": 5,
-        "wind_direction": "WSW",
-        "humidity": 90,
-        "precipitation": 0.1,
-        "cloud_cover": 72
+        "temperature": 5,
+        "description": "Partly Cloudy",
+        "wind_speed": 6,
+        "wind_direction": "W",
+        "humidity": 88,
+        "precipitation": 0,
+        "cloud_cover": 42
       },
       "player_of_the_match": {
         "name": "",
@@ -214,8 +256,8 @@
         "awayWins": 1
       },
       "pregame_form": {
-        "home": "WLWDL",
-        "away": "LDWWW"
+        "home": "LWDLW",
+        "away": "DWWWD"
       },
       "lineup_type": "standard",
       "lineups": {
@@ -233,13 +275,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 8,
-        "description": "Showers",
-        "wind_speed": 4,
+        "temperature": 10,
+        "description": "Cloudy",
+        "wind_speed": 5,
         "wind_direction": "WSW",
-        "humidity": 89,
-        "precipitation": 0.1,
-        "cloud_cover": 77
+        "humidity": 88,
+        "precipitation": 0,
+        "cloud_cover": 81
       },
       "player_of_the_match": {
         "name": "",
@@ -289,12 +331,12 @@
       "away_manager": "",
       "h2h": {
         "homeWins": 6,
-        "draws": 8,
+        "draws": 9,
         "awayWins": 21
       },
       "pregame_form": {
-        "home": "",
-        "away": ""
+        "home": "LWLLD",
+        "away": "DWWWD"
       },
       "lineup_type": "standard",
       "lineups": {
@@ -314,13 +356,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 8,
-        "description": "Showers",
+        "temperature": 7,
+        "description": "Partly Cloudy",
         "wind_speed": 6,
         "wind_direction": "SW",
-        "humidity": 87,
-        "precipitation": 0.2,
-        "cloud_cover": 79
+        "humidity": 83,
+        "precipitation": 0,
+        "cloud_cover": 51
       },
       "player_of_the_match": {
         "name": "",
@@ -389,9 +431,10 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Daniel Muñoz",
+          "Xaver Schlager",
           "Jair Cunha",
           "Chris Wood",
-          "Nicolás Domínguez",
           "Nicolò Savona"
         ]
       },
@@ -640,9 +683,7 @@
         "home_missing_players": [
           "Mateo Kovačić"
         ],
-        "away_missing_players": [
-          "Nuno Santos"
-        ]
+        "away_missing_players": []
       },
       "events": [],
       "stats": {},
@@ -723,7 +764,6 @@
         ],
         "away_missing_players": [
           "Jurriën Timber",
-          "Myles Lewis-Skelly",
           "Bukayo Saka"
         ]
       },
@@ -786,7 +826,7 @@
       "away_manager": "",
       "h2h": {
         "homeWins": 21,
-        "draws": 8,
+        "draws": 9,
         "awayWins": 6
       },
       "pregame_form": {
@@ -1106,13 +1146,13 @@
       "away_scorer": "",
       "home_scorers": [],
       "away_scorers": [],
-      "venue": "The MKM Stadium",
-      "venue_city": "",
-      "venue_country": "",
-      "venue_lat": 0,
-      "venue_lng": 0,
-      "stadium_capacity": 0,
-      "stadium_surface": "",
+      "venue": "MKM Stadium",
+      "venue_city": "Hull",
+      "venue_country": "England",
+      "venue_lat": 53.746239635,
+      "venue_lng": -0.367639661,
+      "stadium_capacity": 25586,
+      "stadium_surface": "grass",
       "referee": "",
       "attendance": 0,
       "home_manager": "",
@@ -1138,7 +1178,6 @@
           "Nobel Mendy",
           "Lewie Coyle",
           "Oli McBurnie",
-          "Ryan Giles",
           "Elliot Stroud",
           "Tim Iroegbunam",
           "Hidemasa Morita",
@@ -1394,11 +1433,9 @@
         "away_missing_players": [
           "Joshua Zirkzee",
           "Mason Mount",
-          "Patrick Dorgu",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Leny Yoro",
-          "Lisandro Martínez",
           "Carlos Baleba",
           "Benjamin Šeško",
           "Manuel Ugarte"
@@ -1648,6 +1685,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Marco Palestra",
           "João Pedro",
           "Emanuel Emegha",
           "Aaron Anselmino",
@@ -1905,7 +1943,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Emersonn",
           "Darnell Furlong",
           "Exequiel Palacios"
         ],
