@@ -52,23 +52,75 @@
       "lineups": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-2-3-1",
-        "home_players": ["Gerónimo Rulli", "Matheus Nunes", "Rúben Dias", "Marc Guéhi", "Nico O'Reilly", "Ayyoub Bouaddi", "Elliot Anderson", "Antoine Semenyo", "Rayan Cherki", "Jérémy Doku", "Erling Haaland"],
-        "away_players": ["Antonín Kinský", "Archie Gray", "Jan Paul van Hecke", "Micky van de Ven", "Andrew Robertson", "Conor Gallagher", "Mateus Fernandes", "Pedro Porro", "Lucas Bergvall", "Mathys Tel", "Omar Marmoush"],
-        "home_subs": ["Gianluigi Donnarumma", "Abdukodir Khusanov", "Joško Gvardiol", "Rico Lewis", "Vitor Reis", "Enzo Fernández", "Allan", "Iliman Ndiaye", "Phil Foden"],
-        "away_subs": ["Luca Gunter", "Ben Davies", "Destiny Udogie", "Marcos Senesi", "Dejan Kulusevski", "James Maddison", "Lucá Williams-Barnett", "Rodrigo Bentancur", "Dominic Solanke"],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Tosin Adarabioyo", "Xavi Simons", "Mykhaylo Mudryk", "Sávio", "Wilson Odobert"]
+        "home_players": [
+          "Gerónimo Rulli",
+          "Matheus Nunes",
+          "Rúben Dias",
+          "Marc Guéhi",
+          "Nico O'Reilly",
+          "Ayyoub Bouaddi",
+          "Elliot Anderson",
+          "Antoine Semenyo",
+          "Rayan Cherki",
+          "Jérémy Doku",
+          "Erling Haaland"
+        ],
+        "away_players": [
+          "Antonín Kinský",
+          "Archie Gray",
+          "Jan Paul van Hecke",
+          "Micky van de Ven",
+          "Andrew Robertson",
+          "Conor Gallagher",
+          "Mateus Fernandes",
+          "Pedro Porro",
+          "Lucas Bergvall",
+          "Mathys Tel",
+          "Omar Marmoush"
+        ],
+        "home_subs": [
+          "Gianluigi Donnarumma",
+          "Abdukodir Khusanov",
+          "Joško Gvardiol",
+          "Rico Lewis",
+          "Vitor Reis",
+          "Enzo Fernández",
+          "Allan",
+          "Iliman Ndiaye",
+          "Phil Foden"
+        ],
+        "away_subs": [
+          "Luca Gunter",
+          "Ben Davies",
+          "Destiny Udogie",
+          "Marcos Senesi",
+          "Dejan Kulusevski",
+          "James Maddison",
+          "Lucá Williams-Barnett",
+          "Rodrigo Bentancur",
+          "Dominic Solanke"
+        ],
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Tosin Adarabioyo",
+          "Xavi Simons",
+          "Mykhaylo Mudryk",
+          "Sávio",
+          "Wilson Odobert"
+        ]
       },
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 2,
+        "temperature": 3,
         "description": "Partly Cloudy",
-        "wind_speed": 1,
+        "wind_speed": 2,
         "wind_direction": "W",
-        "humidity": 91,
+        "humidity": 90,
         "precipitation": 0,
-        "cloud_cover": 46
+        "cloud_cover": 49
       },
       "player_of_the_match": {
         "name": "",
@@ -125,7 +177,7 @@
         "home": "WDWLW",
         "away": "DWWWD"
       },
-      "lineup_type": "standard",
+      "lineup_type": "unavailable",
       "lineups": {
         "home_formation": "",
         "away_formation": "",
@@ -133,19 +185,24 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Brenden Aaronson", "Mateo Joseph"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Brenden Aaronson",
+          "Mateo Joseph"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 5,
-        "description": "Partly Cloudy",
-        "wind_speed": 6,
+        "temperature": 6,
+        "description": "Mostly Cloudy",
+        "wind_speed": 5,
         "wind_direction": "W",
-        "humidity": 88,
+        "humidity": 90,
         "precipitation": 0,
-        "cloud_cover": 42
+        "cloud_cover": 66
       },
       "player_of_the_match": {
         "name": "",
@@ -211,18 +268,20 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [],
-        "away_missing_players": ["Mateo Kovačić"]
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 10,
-        "description": "Cloudy",
+        "temperature": 9,
+        "description": "Mostly Cloudy",
         "wind_speed": 5,
-        "wind_direction": "WSW",
-        "humidity": 88,
+        "wind_direction": "W",
+        "humidity": 87,
         "precipitation": 0,
-        "cloud_cover": 81
+        "cloud_cover": 61
       },
       "player_of_the_match": {
         "name": "",
@@ -235,7 +294,7 @@
       "match_id": 6907210,
       "league": "EFL Cup",
       "league_id": 938221,
-      "round": "1/2",
+      "round": "1",
       "kickoff_utc": "2027-01-12T20:00:00.000Z",
       "kickoff_jst": "13 JAN 2027, 05:00 AM",
       "status": "SCHEDULED",
@@ -287,19 +346,23 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Christian Nørgaard"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Christian Nørgaard"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 7,
-        "description": "Partly Cloudy",
-        "wind_speed": 6,
+        "temperature": 9,
+        "description": "Showers",
+        "wind_speed": 7,
         "wind_direction": "SW",
-        "humidity": 83,
-        "precipitation": 0,
-        "cloud_cover": 51
+        "humidity": 86,
+        "precipitation": 0.23,
+        "cloud_cover": 83
       },
       "player_of_the_match": {
         "name": "",
@@ -364,8 +427,16 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Daniel Muñoz", "Xaver Schlager", "Jair Cunha", "Chris Wood", "Nicolò Savona"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Daniel Muñoz",
+          "Xaver Schlager",
+          "Jair Cunha",
+          "Chris Wood",
+          "Nicolò Savona"
+        ]
       },
       "events": [],
       "stats": {},
@@ -441,8 +512,13 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Odsonne Édouard", "Maik Nawrocki"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Odsonne Édouard",
+          "Maik Nawrocki"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -518,8 +594,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Lewis Dunk", "Malick Junior Yalcouyé", "Zadok Yohanna", "Evan Ferguson", "Kaoru Mitoma", "Stefanos Tzimas"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Lewis Dunk",
+          "Malick Junior Yalcouyé",
+          "Zadok Yohanna",
+          "Evan Ferguson",
+          "Kaoru Mitoma",
+          "Stefanos Tzimas"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -595,7 +680,9 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
         "away_missing_players": []
       },
       "events": [],
@@ -672,8 +759,13 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Jurriën Timber", "Bukayo Saka"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Jurriën Timber",
+          "Bukayo Saka"
+        ]
       },
       "events": [],
       "stats": {},
@@ -697,7 +789,7 @@
       "match_id": 6907212,
       "league": "EFL Cup",
       "league_id": 938221,
-      "round": "1/2",
+      "round": "1",
       "kickoff_utc": "2027-02-04T20:00:00.000Z",
       "kickoff_jst": "05 FEB 2027, 05:00 AM",
       "status": "SCHEDULED",
@@ -749,8 +841,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Christian Nørgaard"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Christian Nørgaard"
+        ]
       },
       "events": [],
       "stats": {},
@@ -826,8 +922,15 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Joshua King", "Ryan Sessegnon", "Oscar Bobb", "Benjamin Lecomte"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Joshua King",
+          "Ryan Sessegnon",
+          "Oscar Bobb",
+          "Benjamin Lecomte"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -903,8 +1006,16 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Tosin Adarabioyo", "Sávio", "Mykhaylo Mudryk", "Xavi Simons", "Wilson Odobert"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Tosin Adarabioyo",
+          "Sávio",
+          "Mykhaylo Mudryk",
+          "Xavi Simons",
+          "Wilson Odobert"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -980,8 +1091,14 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Malick Thiaw", "Valentino Livramento", "Ewen Jaouen"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Malick Thiaw",
+          "Valentino Livramento",
+          "Ewen Jaouen"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1057,8 +1174,19 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Nobel Mendy", "Lewie Coyle", "Oli McBurnie", "Elliot Stroud", "Tim Iroegbunam", "Hidemasa Morita", "Matt Targett", "Eliot Matazo"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Nobel Mendy",
+          "Lewie Coyle",
+          "Oli McBurnie",
+          "Elliot Stroud",
+          "Tim Iroegbunam",
+          "Hidemasa Morita",
+          "Matt Targett",
+          "Eliot Matazo"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1134,8 +1262,12 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Christian Nørgaard"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Christian Nørgaard"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1211,8 +1343,15 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Jack Rudoni", "Taiwo Awoniyi", "Josh Eccles", "Haji Wright"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Jack Rudoni",
+          "Taiwo Awoniyi",
+          "Josh Eccles",
+          "Haji Wright"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1288,8 +1427,19 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Joshua Zirkzee", "Mason Mount", "Matheus Cunha", "Matthijs de Ligt", "Leny Yoro", "Carlos Baleba", "Benjamin Šeško", "Manuel Ugarte"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Joshua Zirkzee",
+          "Mason Mount",
+          "Matheus Cunha",
+          "Matthijs de Ligt",
+          "Leny Yoro",
+          "Carlos Baleba",
+          "Benjamin Šeško",
+          "Manuel Ugarte"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1365,8 +1515,13 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Juanlu Sánchez", "Alex Tóth"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Juanlu Sánchez",
+          "Alex Tóth"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1442,8 +1597,18 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Ben Chilwell", "Jean-Philippe Mateta", "Cheick Oumar Doucouré", "Honest Ahanor", "Quinten Timber", "Ismaïla Sarr", "Chadi Riad"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Ben Chilwell",
+          "Jean-Philippe Mateta",
+          "Cheick Oumar Doucouré",
+          "Honest Ahanor",
+          "Quinten Timber",
+          "Ismaïla Sarr",
+          "Chadi Riad"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1519,8 +1684,17 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Marco Palestra", "João Pedro", "Emanuel Emegha", "Aaron Anselmino", "Jorrel Hato", "Reece James"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Marco Palestra",
+          "João Pedro",
+          "Emanuel Emegha",
+          "Aaron Anselmino",
+          "Jorrel Hato",
+          "Reece James"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1596,8 +1770,16 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Jannik Schuster", "Callum Wilson", "Aaron Hickey", "Nathan Collins", "Rico Henry"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Jannik Schuster",
+          "Callum Wilson",
+          "Aaron Hickey",
+          "Nathan Collins",
+          "Rico Henry"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1673,8 +1855,18 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Cody Gakpo", "Bradley Barcola", "Wataru Endo", "Virgil van Dijk", "Ryan Gravenberch", "Hugo Ekitiké", "Conor Bradley"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Cody Gakpo",
+          "Bradley Barcola",
+          "Wataru Endo",
+          "Virgil van Dijk",
+          "Ryan Gravenberch",
+          "Hugo Ekitiké",
+          "Conor Bradley"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1750,8 +1942,13 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Darnell Furlong", "Exequiel Palacios"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Darnell Furlong",
+          "Exequiel Palacios"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1827,8 +2024,14 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Mateo Kovačić"],
-        "away_missing_players": ["Leon Goretzka", "Victor Nilsson Lindelöf", "Amadou Onana"]
+        "home_missing_players": [
+          "Mateo Kovačić"
+        ],
+        "away_missing_players": [
+          "Leon Goretzka",
+          "Victor Nilsson Lindelöf",
+          "Amadou Onana"
+        ]
       },
       "events": [],
       "stats": {},
@@ -1904,8 +2107,19 @@
         "away_players": [],
         "home_subs": [],
         "away_subs": [],
-        "home_missing_players": ["Thomas Meunier", "Chris Rigg", "Brian Brobbey", "Alan Browne", "Chemsdine Talbi", "Enzo Le Fée", "Granit Xhaka", "Romaine Mundle"],
-        "away_missing_players": ["Mateo Kovačić"]
+        "home_missing_players": [
+          "Thomas Meunier",
+          "Chris Rigg",
+          "Brian Brobbey",
+          "Alan Browne",
+          "Chemsdine Talbi",
+          "Enzo Le Fée",
+          "Granit Xhaka",
+          "Romaine Mundle"
+        ],
+        "away_missing_players": [
+          "Mateo Kovačić"
+        ]
       },
       "events": [],
       "stats": {},
