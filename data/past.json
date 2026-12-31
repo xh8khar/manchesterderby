@@ -263,7 +263,7 @@
         },
         "expected_goals": {
           "title": "Expected goals (xG)",
-          "home": "1.64",
+          "home": "1.57",
           "away": "0.33"
         },
         "total_shots": {
@@ -293,7 +293,7 @@
         },
         "accurate_passes": {
           "title": "Accurate passes",
-          "home": "458 (86%)",
+          "home": "463 (86%)",
           "away": "287 (80%)"
         },
         "yellow_cards": {
@@ -338,22 +338,22 @@
         },
         "expected_goals_open_play": {
           "title": "xG open play",
-          "home": "0.79",
+          "home": "0.75",
           "away": "0.12"
         },
         "expected_goals_set_play": {
           "title": "xG set play",
-          "home": "0.07",
+          "home": "0.03",
           "away": "0.21"
         },
         "expected_goals_non_penalty": {
           "title": "xG non-penalty",
-          "home": "0.85",
+          "home": "0.79",
           "away": "0.33"
         },
         "expected_goals_on_target": {
           "title": "xG on target (xGOT)",
-          "home": "2.12",
+          "home": "1.89",
           "away": "0.00"
         },
         "physical_metrics": {
@@ -389,17 +389,17 @@
         "own_half_passes": {
           "title": "Own half",
           "home": 200,
-          "away": 164
+          "away": 165
         },
         "opposition_half_passes": {
           "title": "Opposition half",
-          "home": 258,
-          "away": 123
+          "home": 263,
+          "away": 122
         },
         "long_balls_accurate": {
           "title": "Accurate long balls",
-          "home": "18 (44%)",
-          "away": "21 (39%)"
+          "home": "17 (45%)",
+          "away": "21 (38%)"
         },
         "accurate_crosses": {
           "title": "Accurate crosses",
@@ -423,13 +423,13 @@
         },
         "matchstats.headers.tackles": {
           "title": "Tackles",
-          "home": 15,
+          "home": 16,
           "away": 17
         },
         "interceptions": {
           "title": "Interceptions",
-          "home": 7,
-          "away": 7
+          "home": 6,
+          "away": 6
         },
         "shot_blocks": {
           "title": "Blocks",
@@ -438,8 +438,8 @@
         },
         "clearances": {
           "title": "Clearances",
-          "home": 30,
-          "away": 18
+          "home": 37,
+          "away": 22
         },
         "keeper_saves": {
           "title": "Keeper saves",
@@ -458,18 +458,18 @@
         },
         "ground_duels_won": {
           "title": "Ground duels won",
-          "home": "30 (42%)",
-          "away": "42 (58%)"
+          "home": "31 (44%)",
+          "away": "40 (56%)"
         },
         "aerials_won": {
           "title": "Aerial duels won",
-          "home": "25 (74%)",
-          "away": "9 (26%)"
+          "home": "24 (69%)",
+          "away": "11 (31%)"
         },
         "dribbles_succeeded": {
           "title": "Successful dribbles",
-          "home": "3 (23%)",
-          "away": "9 (50%)"
+          "home": "3 (21%)",
+          "away": "7 (41%)"
         },
         "discipline": {
           "title": "Discipline",
