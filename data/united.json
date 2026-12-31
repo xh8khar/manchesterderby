@@ -89,11 +89,11 @@
           "Zadok Yohanna"
         ],
         "away_missing_players": [
-          "Andrey Santos",
           "Matheus Cunha",
           "Matthijs de Ligt",
           "Carlos Baleba",
           "Leny Yoro",
+          "Andrey Santos",
           "Manuel Ugarte",
           "Benjamin Šeško"
         ]
@@ -104,10 +104,10 @@
         "temperature": 4,
         "description": "Partly Cloudy",
         "wind_speed": 4,
-        "wind_direction": "WNW",
-        "humidity": 84,
+        "wind_direction": "NW",
+        "humidity": 82,
         "precipitation": 0,
-        "cloud_cover": 34
+        "cloud_cover": 42
       },
       "player_of_the_match": {
         "name": "",
@@ -189,13 +189,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 6,
+        "temperature": 8,
         "description": "Light Rain",
-        "wind_speed": 4,
-        "wind_direction": "SW",
+        "wind_speed": 3,
+        "wind_direction": "WSW",
         "humidity": 94,
-        "precipitation": 0.2,
-        "cloud_cover": 95
+        "precipitation": 0.1,
+        "cloud_cover": 94
       },
       "player_of_the_match": {
         "name": "",
@@ -261,6 +261,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Danny Welbeck",
           "Marco Palestra",
           "Emanuel Emegha",
           "Aaron Anselmino",
@@ -280,13 +281,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 11,
-        "description": "Showers",
-        "wind_speed": 5,
+        "temperature": 10,
+        "description": "Cloudy",
+        "wind_speed": 4,
         "wind_direction": "SW",
-        "humidity": 82,
-        "precipitation": 0.2,
-        "cloud_cover": 79
+        "humidity": 83,
+        "precipitation": 0,
+        "cloud_cover": 80
       },
       "player_of_the_match": {
         "name": "",
@@ -357,7 +358,6 @@
           "Amadou Onana"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -534,7 +534,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -544,8 +543,9 @@
           "Manuel Ugarte"
         ],
         "away_missing_players": [
-          "Cody Gakpo",
+          "Víctor Muñoz",
           "Bradley Barcola",
+          "Cody Gakpo",
           "Wataru Endo",
           "Virgil van Dijk",
           "Ryan Gravenberch",
@@ -725,7 +725,6 @@
           "Rico Henry"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -810,7 +809,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -821,7 +819,6 @@
         ],
         "away_missing_players": [
           "Marco Palestra",
-          "João Pedro",
           "Emanuel Emegha",
           "Aaron Anselmino",
           "Jorrel Hato",
@@ -903,7 +900,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -997,13 +993,9 @@
         "away_subs": [],
         "home_missing_players": [
           "Daniel Muñoz",
-          "Xaver Schlager",
-          "Jair Cunha",
-          "Chris Wood",
           "Nicolò Savona"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1060,12 +1052,12 @@
       "home_scorers": [],
       "away_scorers": [],
       "venue": "Old Trafford",
-      "venue_city": "",
-      "venue_country": "",
-      "venue_lat": 0,
-      "venue_lng": 0,
-      "stadium_capacity": 0,
-      "stadium_surface": "",
+      "venue_city": "Manchester",
+      "venue_country": "England",
+      "venue_lat": 53.463094458,
+      "venue_lng": -2.29137361,
+      "stadium_capacity": 74244,
+      "stadium_surface": "grass",
       "referee": "",
       "attendance": 0,
       "home_manager": "",
@@ -1088,7 +1080,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1098,7 +1089,6 @@
           "Manuel Ugarte"
         ],
         "away_missing_players": [
-          "Jurriën Timber",
           "Bukayo Saka"
         ]
       },
@@ -1182,12 +1172,10 @@
           "Brian Brobbey",
           "Alan Browne",
           "Chemsdine Talbi",
-          "Enzo Le Fée",
           "Granit Xhaka",
           "Romaine Mundle"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1272,7 +1260,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1363,7 +1350,6 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1448,7 +1434,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1547,7 +1532,6 @@
           "Exequiel Palacios"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1632,7 +1616,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1726,13 +1709,11 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Jack Rudoni",
           "Taiwo Awoniyi",
           "Josh Eccles",
           "Haji Wright"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1821,7 +1802,6 @@
           "Alex Tóth"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1906,7 +1886,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -2002,7 +1981,6 @@
           "Wilson Odobert"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -2087,7 +2065,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
