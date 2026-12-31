@@ -104,6 +104,8 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Sandro Tonali",
+          "Mohammed Kudus",
           "Tosin Adarabioyo",
           "Xavi Simons",
           "Mykhaylo Mudryk",
@@ -114,13 +116,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 3,
-        "description": "Partly Cloudy",
+        "temperature": 2,
+        "description": "Showers",
         "wind_speed": 2,
-        "wind_direction": "W",
-        "humidity": 90,
-        "precipitation": 0,
-        "cloud_cover": 49
+        "wind_direction": "NW",
+        "humidity": 92,
+        "precipitation": 0.2,
+        "cloud_cover": 54
       },
       "player_of_the_match": {
         "name": "",
@@ -196,13 +198,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 6,
+        "temperature": 7,
         "description": "Mostly Cloudy",
         "wind_speed": 5,
         "wind_direction": "W",
         "humidity": 90,
         "precipitation": 0,
-        "cloud_cover": 66
+        "cloud_cover": 72
       },
       "player_of_the_match": {
         "name": "",
@@ -277,11 +279,11 @@
       "weather": {
         "temperature": 9,
         "description": "Mostly Cloudy",
-        "wind_speed": 5,
-        "wind_direction": "W",
+        "wind_speed": 4,
+        "wind_direction": "WSW",
         "humidity": 87,
         "precipitation": 0,
-        "cloud_cover": 61
+        "cloud_cover": 75
       },
       "player_of_the_match": {
         "name": "",
@@ -356,13 +358,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 9,
+        "temperature": 6,
         "description": "Showers",
-        "wind_speed": 7,
-        "wind_direction": "SW",
-        "humidity": 86,
-        "precipitation": 0.23,
-        "cloud_cover": 83
+        "wind_speed": 6,
+        "wind_direction": "WSW",
+        "humidity": 83,
+        "precipitation": 0.1,
+        "cloud_cover": 58
       },
       "player_of_the_match": {
         "name": "",
@@ -432,9 +434,6 @@
         ],
         "away_missing_players": [
           "Daniel Muñoz",
-          "Xaver Schlager",
-          "Jair Cunha",
-          "Chris Wood",
           "Nicolò Savona"
         ]
       },
@@ -763,7 +762,6 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
-          "Jurriën Timber",
           "Bukayo Saka"
         ]
       },
@@ -1095,7 +1093,6 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
-          "Malick Thiaw",
           "Valentino Livramento",
           "Ewen Jaouen"
         ]
@@ -1344,7 +1341,6 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Jack Rudoni",
           "Taiwo Awoniyi",
           "Josh Eccles",
           "Haji Wright"
@@ -1431,7 +1427,6 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
-          "Joshua Zirkzee",
           "Mason Mount",
           "Matheus Cunha",
           "Matthijs de Ligt",
@@ -1686,7 +1681,6 @@
         "away_subs": [],
         "home_missing_players": [
           "Marco Palestra",
-          "João Pedro",
           "Emanuel Emegha",
           "Aaron Anselmino",
           "Jorrel Hato",
@@ -1859,8 +1853,9 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
-          "Cody Gakpo",
+          "Víctor Muñoz",
           "Bradley Barcola",
+          "Cody Gakpo",
           "Wataru Endo",
           "Virgil van Dijk",
           "Ryan Gravenberch",
@@ -2113,7 +2108,6 @@
           "Brian Brobbey",
           "Alan Browne",
           "Chemsdine Talbi",
-          "Enzo Le Fée",
           "Granit Xhaka",
           "Romaine Mundle"
         ],
