@@ -97,12 +97,12 @@
       "stats": {},
       "weather": {
         "temperature": 2,
-        "description": "Mostly Sunny",
+        "description": "Partly Cloudy",
         "wind_speed": 2,
         "wind_direction": "NW",
         "humidity": 90,
         "precipitation": 0,
-        "cloud_cover": 29
+        "cloud_cover": 55
       },
       "player_of_the_match": {
         "name": "",
@@ -180,11 +180,11 @@
       "weather": {
         "temperature": 7,
         "description": "Mostly Cloudy",
-        "wind_speed": 6,
+        "wind_speed": 7,
         "wind_direction": "WSW",
-        "humidity": 86,
+        "humidity": 87,
         "precipitation": 0,
-        "cloud_cover": 69
+        "cloud_cover": 70
       },
       "player_of_the_match": {
         "name": "",
@@ -257,13 +257,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 7,
-        "description": "Cloudy",
+        "temperature": 8,
+        "description": "Showers",
         "wind_speed": 4,
-        "wind_direction": "WSW",
+        "wind_direction": "SW",
         "humidity": 93,
-        "precipitation": 0,
-        "cloud_cover": 81
+        "precipitation": 0.33,
+        "cloud_cover": 76
       },
       "player_of_the_match": {
         "name": "",
@@ -338,13 +338,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 8,
-        "description": "Showers",
+        "temperature": 7,
+        "description": "Mostly Cloudy",
         "wind_speed": 6,
-        "wind_direction": "WSW",
-        "humidity": 87,
-        "precipitation": 0.2,
-        "cloud_cover": 65
+        "wind_direction": "SW",
+        "humidity": 85,
+        "precipitation": 0,
+        "cloud_cover": 79
       },
       "player_of_the_match": {
         "name": "",
@@ -422,13 +422,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 0,
-        "description": "",
-        "wind_speed": 0,
-        "wind_direction": "",
-        "humidity": 0,
-        "precipitation": 0,
-        "cloud_cover": 0
+        "temperature": 9,
+        "description": "Light Rain",
+        "wind_speed": 5,
+        "wind_direction": "SW",
+        "humidity": 87,
+        "precipitation": 0.3,
+        "cloud_cover": 80
       },
       "player_of_the_match": {
         "name": "",
