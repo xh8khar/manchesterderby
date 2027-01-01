@@ -48,7 +48,7 @@
         "home": "DWWWD",
         "away": "DLLWD"
       },
-      "lineup_type": "lastStarting11",
+      "lineup_type": "predicted",
       "lineups": {
         "home_formation": "4-2-3-1",
         "away_formation": "4-2-3-1",
@@ -76,38 +76,18 @@
           "Pedro Porro",
           "Lucas Bergvall",
           "Mathys Tel",
-          "Omar Marmoush"
-        ],
-        "home_subs": [
-          "Gianluigi Donnarumma",
-          "Abdukodir Khusanov",
-          "Joško Gvardiol",
-          "Rico Lewis",
-          "Vitor Reis",
-          "Enzo Fernández",
-          "Allan",
-          "Iliman Ndiaye",
-          "Phil Foden"
-        ],
-        "away_subs": [
-          "Luca Gunter",
-          "Ben Davies",
-          "Destiny Udogie",
-          "Marcos Senesi",
-          "Dejan Kulusevski",
-          "James Maddison",
-          "Lucá Williams-Barnett",
-          "Rodrigo Bentancur",
           "Dominic Solanke"
         ],
+        "home_subs": [],
+        "away_subs": [],
         "home_missing_players": [
           "Mateo Kovačić"
         ],
         "away_missing_players": [
           "Sandro Tonali",
-          "Mohammed Kudus",
           "Tosin Adarabioyo",
           "Xavi Simons",
+          "Mohammed Kudus",
           "Mykhaylo Mudryk",
           "Sávio",
           "Wilson Odobert"
@@ -117,12 +97,12 @@
       "stats": {},
       "weather": {
         "temperature": 2,
-        "description": "Showers",
+        "description": "Mostly Sunny",
         "wind_speed": 2,
         "wind_direction": "NW",
-        "humidity": 92,
-        "precipitation": 0.2,
-        "cloud_cover": 54
+        "humidity": 90,
+        "precipitation": 0,
+        "cloud_cover": 29
       },
       "player_of_the_match": {
         "name": "",
@@ -200,11 +180,11 @@
       "weather": {
         "temperature": 7,
         "description": "Mostly Cloudy",
-        "wind_speed": 5,
-        "wind_direction": "W",
-        "humidity": 90,
+        "wind_speed": 6,
+        "wind_direction": "WSW",
+        "humidity": 86,
         "precipitation": 0,
-        "cloud_cover": 72
+        "cloud_cover": 69
       },
       "player_of_the_match": {
         "name": "",
@@ -277,13 +257,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 9,
-        "description": "Mostly Cloudy",
+        "temperature": 7,
+        "description": "Cloudy",
         "wind_speed": 4,
         "wind_direction": "WSW",
-        "humidity": 87,
+        "humidity": 93,
         "precipitation": 0,
-        "cloud_cover": 75
+        "cloud_cover": 81
       },
       "player_of_the_match": {
         "name": "",
@@ -358,13 +338,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 6,
+        "temperature": 8,
         "description": "Showers",
         "wind_speed": 6,
         "wind_direction": "WSW",
-        "humidity": 83,
-        "precipitation": 0.1,
-        "cloud_cover": 58
+        "humidity": 87,
+        "precipitation": 0.2,
+        "cloud_cover": 65
       },
       "player_of_the_match": {
         "name": "",
@@ -433,6 +413,8 @@
           "Mateo Kovačić"
         ],
         "away_missing_players": [
+          "Ousmane Diomande",
+          "Dan Ndoye",
           "Daniel Muñoz",
           "Nicolò Savona"
         ]
