@@ -987,6 +987,8 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Sandro Tonali",
+          "Mohammed Kudus",
           "Tosin Adarabioyo",
           "Sávio",
           "Mykhaylo Mudryk",
@@ -1493,6 +1495,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "James Hill",
           "Juanlu Sánchez",
           "Alex Tóth"
         ],
@@ -1662,6 +1665,7 @@
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
+          "Danny Welbeck",
           "Marco Palestra",
           "Emanuel Emegha",
           "Aaron Anselmino",
