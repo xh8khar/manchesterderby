@@ -57,11 +57,11 @@
           "Ferdi Kadıoğlu",
           "Luka Vušković",
           "Pascal Struijk",
-          "Jaouen Hadjam",
-          "Pascal Groß",
+          "Olivier Boscagli",
           "Chema Andrés",
+          "Pascal Groß",
           "Diego Gómez",
-          "Jack Hinshelwood",
+          "Yasin Ayari",
           "Maxim De Cuyper",
           "Charalampos Kostoulas"
         ],
@@ -70,22 +70,22 @@
           "Noussair Mazraoui",
           "Harry Maguire",
           "Luke Shaw",
-          "Patrick Dorgu",
-          "Tyler Fletcher",
+          "Diogo Dalot",
+          "Youri Tielemans",
           "Kobbie Mainoo",
           "Bryan Mbeumo",
-          "Youri Tielemans",
           "Bruno Fernandes",
+          "Patrick Dorgu",
           "Marcus Rashford"
         ],
         "home_subs": [],
         "away_subs": [],
         "home_missing_players": [
-          "Stefanos Tzimas",
           "Lewis Dunk",
           "Malick Junior Yalcouyé",
           "Evan Ferguson",
           "Kaoru Mitoma",
+          "Stefanos Tzimas",
           "Zadok Yohanna"
         ],
         "away_missing_players": [
@@ -103,12 +103,12 @@
       "stats": {},
       "weather": {
         "temperature": 4,
-        "description": "Mostly Sunny",
+        "description": "Partly Cloudy",
         "wind_speed": 4,
         "wind_direction": "NW",
-        "humidity": 84,
+        "humidity": 86,
         "precipitation": 0,
-        "cloud_cover": 29
+        "cloud_cover": 39
       },
       "player_of_the_match": {
         "name": "",
@@ -191,13 +191,13 @@
       "events": [],
       "stats": {},
       "weather": {
-        "temperature": 6,
-        "description": "Showers",
-        "wind_speed": 4,
+        "temperature": 5,
+        "description": "Few Showers",
+        "wind_speed": 3,
         "wind_direction": "W",
-        "humidity": 89,
-        "precipitation": 0.15,
-        "cloud_cover": 62
+        "humidity": 88,
+        "precipitation": 0.1,
+        "cloud_cover": 61
       },
       "player_of_the_match": {
         "name": "",
@@ -289,7 +289,7 @@
         "wind_direction": "WSW",
         "humidity": 81,
         "precipitation": 0,
-        "cloud_cover": 75
+        "cloud_cover": 73
       },
       "player_of_the_match": {
         "name": "",
