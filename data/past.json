@@ -113,24 +113,9 @@
           "Felix Scott",
           "Malick Fofana"
         ],
-        "home_missing_players": [
-          "Mason Mount",
-          "Matheus Cunha",
-          "Leny Yoro",
-          "Matthijs de Ligt",
-          "Carlos Baleba",
-          "Manuel Ugarte",
-          "Benjamin Šeško"
-        ],
+        "home_missing_players": [],
         "away_missing_players": [
-          "Thomas Meunier",
-          "Alan Browne",
-          "Chris Rigg",
-          "Granit Xhaka",
-          "Brian Brobbey",
-          "Chemsdine Talbi",
-          "Nilson Angulo",
-          "Romaine Mundle"
+          "Nilson Angulo"
         ]
       },
       "events": [
